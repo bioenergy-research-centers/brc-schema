@@ -1,5 +1,5 @@
 # metamodel_version: 1.7.0
-# version: 0.2.3
+# version: 0.2.4
 BASE <https://w3id.org/brc/>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
@@ -121,6 +121,13 @@ linkml:Sparqlpath xsd:string
              ror:00zbfm828 <https://w3id.org/brc/RepositoryEnum#Yoda> <https://w3id.org/brc/RepositoryEnum#Zenodo> ] ? ;
           dcterms:bibliographicCitation @linkml:Uri ? ;
           schema1:identifier @linkml:String ;
+          <product_type> [ <https://w3id.org/brc/ProductTypeEnum#AR> <https://w3id.org/brc/ProductTypeEnum#B>
+             <https://w3id.org/brc/ProductTypeEnum#CO> schema1:Dataset <https://w3id.org/brc/ProductTypeEnum#FS>
+             <http://purl.obolibrary.org/obo/IAO_0000013> <https://w3id.org/brc/ProductTypeEnum#MI>
+             <https://w3id.org/brc/ProductTypeEnum#OT> <http://purl.obolibrary.org/obo/IAO_0000313>
+             <https://w3id.org/brc/ProductTypeEnum#PA> <https://w3id.org/brc/ProductTypeEnum#PD>
+             <https://w3id.org/brc/ProductTypeEnum#SM> schema1:Thesis <http://purl.obolibrary.org/obo/IAO_0000088> ] ? ;
+          <product_type_other> @linkml:String ? ;
           <has_related_ids> @linkml:Uriorcurie * ;
           <species> @<Organism> * ;
           <plasmid_features> @<Plasmid> * ;
@@ -171,6 +178,13 @@ linkml:Sparqlpath xsd:string
           <conference_title> @linkml:String ? ;
           <conference_location> @linkml:String ? ;
           <conference_date> @linkml:String ? ;
+          <peer_reviewed_flag> @linkml:Boolean ? ;
+          <edition> @linkml:String ? ;
+          <product_size> @linkml:String ? ;
+          dcterms:language @linkml:String * ;
+          <patent_assignee> @linkml:String ? ;
+          <patent_file_date> @linkml:Date ? ;
+          <patent_priority_date> @linkml:Date ? ;
           <media> @<MediaSet> * ;
           dcterms:spatial @<Geolocation> *
        ) ;

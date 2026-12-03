@@ -207,7 +207,17 @@
                     ]
                 }
             ],
-            "description": "A body of structured information describing some topic or topics of interest. This includes metadata about the dataset.",
+            "description": "A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis. As in an OSTI E-Link 2.0 record, the product_type slot tells the two apart: a record with no product_type, or with product_type DA, is a dataset, and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.",
+            "if": {
+                "properties": {
+                    "product_type": {
+                        "const": "OT"
+                    }
+                },
+                "required": [
+                    "product_type"
+                ]
+            },
             "properties": {
                 "abstract": {
                     "description": "\"A brief abstract summarizing the dataset. This will generally be longer and more detailed than the description but should not exceed a single paragraph.\"",
@@ -256,7 +266,7 @@
                     "type": "string"
                 },
                 "bibliographicCitation": {
-                    "description": "Citation for the dataset.",
+                    "description": "Persistent identifier for citing this dataset or publication, given as a URI. Use the DOI as a resolvable URL (https://doi.org/...) where one exists. This is not a formatted citation string. When converting to OSTI, the DOI is taken from this value. The landing page for the record belongs in dataset_url instead.",
                     "format": "uri",
                     "type": [
                         "string",
@@ -355,10 +365,10 @@
                 },
                 "datasetType": {
                     "$ref": "#/$defs/DatasetTypeCodes",
-                    "description": "High-level type of the main content of the dataset."
+                    "description": "High-level type of the main content of the dataset. Applies only to datasets (product_type DA or absent); this is the dataset sub-type, not the product type."
                 },
                 "dataset_url": {
-                    "description": "URL for the dataset landing page.",
+                    "description": "URL of the landing page for this dataset or publication: the page a person should visit to view or obtain it, such as a repository record or a journal article page. This may be the same as the resolved DOI in bibliographicCitation, or a more direct link.",
                     "format": "uri",
                     "type": [
                         "string",
@@ -372,6 +382,14 @@
                 },
                 "description": {
                     "description": "A detailed description of the dataset.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "edition": {
+                    "description": "Edition of a book or other publication, if applicable.",
+                    "pattern": "^.{1,10}$",
                     "type": [
                         "string",
                         "null"
@@ -470,6 +488,16 @@
                         "null"
                     ]
                 },
+                "languages": {
+                    "description": "Languages of the dataset or publication, by name or code, as given in the OSTI record.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "media": {
                     "description": "Media bundles and file-package metadata associated with the dataset.",
                     "items": {
@@ -500,6 +528,36 @@
                         "null"
                     ]
                 },
+                "patent_assignee": {
+                    "description": "Holder of the property rights to a patent (product_type P or PA).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "patent_file_date": {
+                    "description": "Date the patent or patent application was filed with the patent office.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "patent_priority_date": {
+                    "description": "Priority date of the patent: the filing date of the earliest application the patent claims priority from.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "peer_reviewed_flag": {
+                    "description": "Indicates whether the work was peer reviewed, as for a journal article or conference paper. Leave empty when not known.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
                 "plasmid_features": {
                     "description": "Description of plasmid features, if applicable. This is a multivalued field.",
                     "items": {
@@ -507,6 +565,26 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "product_size": {
+                    "description": "Size of the product, such as the page count of a report, thesis, or book. Free text, up to 50 characters, as in OSTI.",
+                    "pattern": "^.{1,50}$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "product_type": {
+                    "$ref": "#/$defs/ProductTypeEnum",
+                    "description": "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes. DA is a dataset; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids."
+                },
+                "product_type_other": {
+                    "description": "Short description of the product type, required when product_type is OT (Other), for example \"Preprint\". Matches product_type_other in OSTI E-Link 2.0, which allows up to 200 characters.",
+                    "pattern": "^.{1,200}$",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -584,15 +662,23 @@
                 "identifier",
                 "topic"
             ],
+            "then": {
+                "properties": {
+                    "product_type_other": {}
+                },
+                "required": [
+                    "product_type_other"
+                ]
+            },
             "title": "Dataset",
             "type": "object"
         },
         "DatasetCollection": {
             "additionalProperties": false,
-            "description": "Container class for defining a collection of datasets.",
+            "description": "Container class for defining a collection of research products: datasets and publications. The class and its datasets slot keep their historical names for compatibility with existing data feeds.",
             "properties": {
                 "datasets": {
-                    "description": "List of datasets in the collection.",
+                    "description": "List of research products in the collection. Each entry is a dataset unless its product_type says otherwise (for example, JA for a journal article).",
                     "items": {
                         "$ref": "#/$defs/Dataset"
                     },
@@ -1327,6 +1413,27 @@
             "title": "Plasmid",
             "type": "object"
         },
+        "ProductTypeEnum": {
+            "description": "The type of research product a record describes. The codes and their meanings match the ProductType of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; all other codes are publications or other non-dataset products.",
+            "enum": [
+                "AR",
+                "B",
+                "CO",
+                "DA",
+                "FS",
+                "JA",
+                "MI",
+                "OT",
+                "P",
+                "PA",
+                "PD",
+                "SM",
+                "TD",
+                "TR"
+            ],
+            "title": "ProductTypeEnum",
+            "type": "string"
+        },
         "RelatedItem": {
             "additionalProperties": false,
             "description": "A related publication or item, including cited publications.",
@@ -1406,11 +1513,11 @@
     "$id": "https://w3id.org/brc/brc_schema",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
     "additionalProperties": true,
-    "description": "Container class for defining a collection of datasets.",
+    "description": "Container class for defining a collection of research products: datasets and publications. The class and its datasets slot keep their historical names for compatibility with existing data feeds.",
     "metamodel_version": "1.7.0",
     "properties": {
         "datasets": {
-            "description": "List of datasets in the collection.",
+            "description": "List of research products in the collection. Each entry is a dataset unless its product_type says otherwise (for example, JA for a journal article).",
             "items": {
                 "$ref": "#/$defs/Dataset"
             },
@@ -1429,5 +1536,5 @@
     },
     "title": "brc_schema",
     "type": "object",
-    "version": "0.2.3"
+    "version": "0.2.4"
 }
