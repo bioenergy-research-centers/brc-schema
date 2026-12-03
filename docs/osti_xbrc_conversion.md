@@ -139,7 +139,7 @@ Key mappings include:
 | `description` | `description` | Direct mapping. |
 | `date` | `publication_date`, `released_to_osti_date` | The same xBRC date is used for both OSTI fields. |
 | `identifier` | `osti_id` | Only extracted when the identifier contains `osti.gov/biblio/`. |
-| `product_type`, `product_type_other` | `product_type`, `product_type_other` | Direct mapping. A record with no `product_type` is exported as `DA` (Dataset). `SW` is kept as is, and `transmit-osti` skips `SW` records with a warning, since E-Link has no software type. |
+| `product_type`, `product_type_other` | `product_type`, `product_type_other` | Direct mapping. A record with no `product_type` is exported as `DA` (Dataset). `SW` is kept as is rather than relabeled; E-Link has no software type, and how to send software records onward is open (#154). |
 | `peer_reviewed_flag`, `edition`, `product_size`, `languages`, `patent_assignee`, `patent_file_date`, `patent_priority_date` | same names | Direct mapping of publication fields. |
 | `bibliographicCitation` | `doi` | Supports `https://doi.org/...` and `doi:...` forms. |
 | `brc` | `site_ownership_code` | Direct BRC code passthrough. |

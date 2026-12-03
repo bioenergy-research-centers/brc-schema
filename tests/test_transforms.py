@@ -1516,7 +1516,7 @@ class TestTransformations:
         })
 
         records = result['records']
-        # SW is kept as is, so transmit-osti can skip it rather than send DA.
+        # SW is kept as is rather than falling back to DA (see #154).
         assert [r['product_type'] for r in records] == ['JA', 'OT', 'DA', 'SW']
         assert records[1]['product_type_other'] == 'Preprint'
         assert 'product_type_other' not in records[0]

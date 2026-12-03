@@ -747,8 +747,9 @@ OSTI_PRODUCT_TYPES = {
     "TR": "Technical Report",
 }
 
-# Product types the BRC schema adds to OSTI's list. These records are not
-# sent to OSTI E-Link: software is handled by the separate DOE CODE service.
+# Product types the BRC schema adds to OSTI's list. OSTI E-Link has no code
+# for them: software is handled by the separate DOE CODE service. How to send
+# these records onward is open work (issue #154).
 BRC_ONLY_PRODUCT_TYPES = {
     "SW": "Software",
 }
@@ -814,8 +815,9 @@ def build_brc_product_type_other(product_type, product_type_other):
 def build_osti_product_type(product_type):
     """Build the OSTI product_type code from a BRC record, defaulting to DA.
 
-    BRC-only codes such as SW pass through unchanged, so that transmit-osti
-    can recognize and skip those records rather than send them as datasets.
+    BRC-only codes such as SW pass through unchanged rather than falling back
+    to DA, so software is never sent to OSTI labeled as a dataset. How
+    transmit-osti should handle SW records is open work (issue #154).
     """
     return _product_type_code(product_type) or DEFAULT_PRODUCT_TYPE
 

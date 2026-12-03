@@ -19,54 +19,54 @@ brc:DatasetCollection a sh:NodeShape ;
     rdfs:comment "Container class for defining a collection of research products: datasets and publications. The class and its datasets slot keep their historical names for compatibility with existing data feeds." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
+    sh:property [ sh:class schema1:Dataset ;
+            sh:description "List of research products in the collection. Each entry is a dataset unless its product_type says otherwise (for example, JA for a journal article)." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 0 ;
+            sh:path brc:datasets ],
+        [ sh:datatype xsd:string ;
             sh:description "Version of the schema used for the collection." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 1 ;
-            sh:path brc:schema_version ],
-        [ sh:class schema1:Dataset ;
-            sh:description "List of research products in the collection. Each entry is a dataset unless its product_type says otherwise (for example, JA for a journal article)." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 0 ;
-            sh:path brc:datasets ] ;
+            sh:path brc:schema_version ] ;
     sh:targetClass brc:DatasetCollection .
 
 dcterms:Location a sh:NodeShape ;
     rdfs:comment "A geographic location associated with a dataset: a single point, a bounding box, or a polygon. Coordinates are WGS 84 decimal degrees. This mirrors the OSTI E-Link 2.0 Geolocation structure, adding optional accuracy values. Many legacy coordinates were backfilled from place names or site descriptions, so leave the accuracy slots empty when the accuracy is not known rather than guessing." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Place name for this location or set of points." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path rdfs:label ],
-        [ sh:datatype xsd:float ;
+    sh:property [ sh:datatype xsd:float ;
             sh:description "Vertical accuracy of the altitude values, in meters. Applies to every point in this geolocation that has an altitude. Not part of the OSTI schema, so it is not carried over to OSTI records." ;
             sh:maxCount 1 ;
             sh:minInclusive 0 ;
             sh:nodeKind sh:Literal ;
             sh:order 4 ;
             sh:path brc:vertical_accuracy ],
-        [ sh:description "The shape of this geolocation. Optional, as the shape can be determined from the points: one point is a POINT; two points, the northwest and southeast corners, are a BOX; four or more points are a POLYGON. A POLYGON should begin and end on the same point, so that the shape is closed." ;
-            sh:in ( "POINT" "BOX" "POLYGON" ) ;
-            sh:maxCount 1 ;
-            sh:order 0 ;
-            sh:path brc:geolocation_type ],
-        [ sh:class schema1:GeoCoordinates ;
-            sh:description "The points defining this location, in order. One point for a POINT, two (northwest corner, then southeast corner) for a BOX, and four or more for a POLYGON, with the first point repeated as the last." ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 2 ;
-            sh:path brc:points ],
         [ sh:datatype xsd:float ;
             sh:description "Horizontal accuracy of the coordinates, in meters: the radius within which the true location is expected to lie. Applies to every point in this geolocation. Not part of the OSTI schema, so it is not carried over to OSTI records." ;
             sh:maxCount 1 ;
             sh:minInclusive 0 ;
             sh:nodeKind sh:Literal ;
             sh:order 3 ;
-            sh:path brc:horizontal_accuracy ] ;
+            sh:path brc:horizontal_accuracy ],
+        [ sh:description "The shape of this geolocation. Optional, as the shape can be determined from the points: one point is a POINT; two points, the northwest and southeast corners, are a BOX; four or more points are a POLYGON. A POLYGON should begin and end on the same point, so that the shape is closed." ;
+            sh:in ( "POINT" "BOX" "POLYGON" ) ;
+            sh:maxCount 1 ;
+            sh:order 0 ;
+            sh:path brc:geolocation_type ],
+        [ sh:datatype xsd:string ;
+            sh:description "Place name for this location or set of points." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path rdfs:label ],
+        [ sh:class schema1:GeoCoordinates ;
+            sh:description "The points defining this location, in order. One point for a POINT, two (northwest corner, then southeast corner) for a BOX, and four or more for a POLYGON, with the first point repeated as the last." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 2 ;
+            sh:path brc:points ] ;
     sh:targetClass dcterms:Location .
 
 schema1:GeoCoordinates a sh:NodeShape ;
@@ -74,6 +74,12 @@ schema1:GeoCoordinates a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:property [ sh:datatype xsd:float ;
+            sh:description "Altitude in meters above mean sea level. Negative values are below sea level. Not part of the OSTI schema, so it is not carried over to OSTI records." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path brc:altitude ],
+        [ sh:datatype xsd:float ;
             sh:description "Longitude in decimal degrees (WGS 84), from -180 to 180 inclusive. Positive values are east of the prime meridian." ;
             sh:maxCount 1 ;
             sh:maxInclusive 180 ;
@@ -82,12 +88,6 @@ schema1:GeoCoordinates a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 1 ;
             sh:path schema1:longitude ],
-        [ sh:datatype xsd:float ;
-            sh:description "Altitude in meters above mean sea level. Negative values are below sea level. Not part of the OSTI schema, so it is not carried over to OSTI records." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path brc:altitude ],
         [ sh:datatype xsd:float ;
             sh:description "Latitude in decimal degrees (WGS 84), from -90 to 90 inclusive. Positive values are north of the equator." ;
             sh:maxCount 1 ;
@@ -103,55 +103,71 @@ schema1:Person a sh:NodeShape ;
     rdfs:comment "An individual involved in the dataset." ;
     sh:closed true ;
     sh:ignoredProperties ( brc:contributorType rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Name of the individual." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path schema1:name ],
+    sh:property [ sh:description "Roles this individual holds for the dataset, such as first author, contributing author, or corresponding author. More than one individual may hold the same role (e.g., co-first authors), and one individual may hold several roles (e.g., a first author who is also the corresponding author). When no creator is explicitly marked FirstAuthor, the first creator in the list is taken to be the first author. These roles have no equivalent in the OSTI E-Link 2.0 schema, so they are not carried over to OSTI records; author order is preserved there through list order." ;
+            sh:in ( "FirstAuthor" "ContributingAuthor" "CorrespondingAuthor" ) ;
+            sh:order 6 ;
+            sh:path brc:individual_roles ],
         [ sh:description "ORCID for the individual. This should include the full URI with prefix, e.g., https://orcid.org/0000-0002-1825-0097." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:order 5 ;
             sh:path brc:orcid ],
-        [ sh:description "Roles this individual holds for the dataset, such as first author, contributing author, or corresponding author. More than one individual may hold the same role (e.g., co-first authors), and one individual may hold several roles (e.g., a first author who is also the corresponding author). When no creator is explicitly marked FirstAuthor, the first creator in the list is taken to be the first author. These roles have no equivalent in the OSTI E-Link 2.0 schema, so they are not carried over to OSTI records; author order is preserved there through list order." ;
-            sh:in ( "FirstAuthor" "ContributingAuthor" "CorrespondingAuthor" ) ;
-            sh:order 6 ;
-            sh:path brc:individual_roles ],
-        [ sh:datatype xsd:string ;
-            sh:description "Email address of the individual." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path schema1:email ],
-        [ sh:class brc:BRCOrganization ;
-            sh:description "All affiliations of the individual, in the order given by the source record. Affiliations may be any organization, not only a Bioenergy Research Center: for example, a GLBRC member may list both Great Lakes Bioenergy Research Center and University of Michigan. Matches the affiliations of a Person in OSTI E-Link 2.0 (name and ROR ID)." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path brc:affiliations ],
         [ sh:datatype xsd:string ;
             sh:description "Name of the individual's affiliation." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 3 ;
             sh:path brc:affiliation ],
+        [ sh:datatype xsd:string ;
+            sh:description "Name of the individual." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path schema1:name ],
         [ sh:datatype xsd:boolean ;
             sh:description "Indicates if the individual is a primary contact." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 2 ;
-            sh:path brc:primaryContact ] ;
+            sh:path brc:primaryContact ],
+        [ sh:class brc:BRCOrganization ;
+            sh:description "All affiliations of the individual, in the order given by the source record. Affiliations may be any organization, not only a Bioenergy Research Center: for example, a GLBRC member may list both Great Lakes Bioenergy Research Center and University of Michigan. Matches the affiliations of a Person in OSTI E-Link 2.0 (name and ROR ID)." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 4 ;
+            sh:path brc:affiliations ],
+        [ sh:datatype xsd:string ;
+            sh:description "Email address of the individual." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path schema1:email ] ;
     sh:targetClass schema1:Person .
 
 brc:Contributor a sh:NodeShape ;
     rdfs:comment "An individual who contributed to the dataset in some manner, not necessarily as an author." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:description "ORCID for the individual. This should include the full URI with prefix, e.g., https://orcid.org/0000-0002-1825-0097." ;
+    sh:property [ sh:description "The contribution type." ;
+            sh:in ( "ContactPerson" "DataCollector" "DataCurator" "DataManager" "Distributor" "Editor" "HostingInstitution" "Producer" "ProjectLeader" "ProjectManager" "ProjectMember" "RegistrationAgency" "RegistrationAuthority" "RelatedPerson" "Researcher" "ResearchGroup" "RightsHolder" "Sponsor" "Supervisor" "WorkPackageLeader" "Other" ) ;
             sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 6 ;
-            sh:path brc:orcid ],
+            sh:order 0 ;
+            sh:path brc:contributorType ],
+        [ sh:datatype xsd:string ;
+            sh:description "Email address of the individual." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path schema1:email ],
+        [ sh:description "Roles this individual holds for the dataset, such as first author, contributing author, or corresponding author. More than one individual may hold the same role (e.g., co-first authors), and one individual may hold several roles (e.g., a first author who is also the corresponding author). When no creator is explicitly marked FirstAuthor, the first creator in the list is taken to be the first author. These roles have no equivalent in the OSTI E-Link 2.0 schema, so they are not carried over to OSTI records; author order is preserved there through list order." ;
+            sh:in ( "FirstAuthor" "ContributingAuthor" "CorrespondingAuthor" ) ;
+            sh:order 7 ;
+            sh:path brc:individual_roles ],
+        [ sh:datatype xsd:string ;
+            sh:description "Name of the individual." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path schema1:name ],
         [ sh:datatype xsd:boolean ;
             sh:description "Indicates if the individual is a primary contact." ;
             sh:maxCount 1 ;
@@ -159,44 +175,34 @@ brc:Contributor a sh:NodeShape ;
             sh:order 3 ;
             sh:path brc:primaryContact ],
         [ sh:datatype xsd:string ;
-            sh:description "Email address of the individual." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path schema1:email ],
-        [ sh:datatype xsd:string ;
             sh:description "Name of the individual's affiliation." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 4 ;
             sh:path brc:affiliation ],
-        [ sh:description "The contribution type." ;
-            sh:in ( "ContactPerson" "DataCollector" "DataCurator" "DataManager" "Distributor" "Editor" "HostingInstitution" "Producer" "ProjectLeader" "ProjectManager" "ProjectMember" "RegistrationAgency" "RegistrationAuthority" "RelatedPerson" "Researcher" "ResearchGroup" "RightsHolder" "Sponsor" "Supervisor" "WorkPackageLeader" "Other" ) ;
-            sh:maxCount 1 ;
-            sh:order 0 ;
-            sh:path brc:contributorType ],
         [ sh:class brc:BRCOrganization ;
             sh:description "All affiliations of the individual, in the order given by the source record. Affiliations may be any organization, not only a Bioenergy Research Center: for example, a GLBRC member may list both Great Lakes Bioenergy Research Center and University of Michigan. Matches the affiliations of a Person in OSTI E-Link 2.0 (name and ROR ID)." ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:order 5 ;
             sh:path brc:affiliations ],
-        [ sh:datatype xsd:string ;
-            sh:description "Name of the individual." ;
+        [ sh:description "ORCID for the individual. This should include the full URI with prefix, e.g., https://orcid.org/0000-0002-1825-0097." ;
             sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path schema1:name ],
-        [ sh:description "Roles this individual holds for the dataset, such as first author, contributing author, or corresponding author. More than one individual may hold the same role (e.g., co-first authors), and one individual may hold several roles (e.g., a first author who is also the corresponding author). When no creator is explicitly marked FirstAuthor, the first creator in the list is taken to be the first author. These roles have no equivalent in the OSTI E-Link 2.0 schema, so they are not carried over to OSTI records; author order is preserved there through list order." ;
-            sh:in ( "FirstAuthor" "ContributingAuthor" "CorrespondingAuthor" ) ;
-            sh:order 7 ;
-            sh:path brc:individual_roles ] ;
+            sh:nodeKind sh:IRI ;
+            sh:order 6 ;
+            sh:path brc:orcid ] ;
     sh:targetClass brc:Contributor .
 
 brc:Funding a sh:NodeShape ;
     rdfs:comment "Funding source for the dataset. Each item corresponds to a single award or grant." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:description "URI for the award. This may be a DOI. Include prefix." ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Title of the award." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path brc:awardTitle ],
+        [ sh:description "URI for the award. This may be a DOI. Include prefix." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:order 3 ;
@@ -207,12 +213,6 @@ brc:Funding a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 1 ;
             sh:path brc:awardNumber ],
-        [ sh:datatype xsd:string ;
-            sh:description "Title of the award." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path brc:awardTitle ],
         [ sh:class brc:BRCOrganization ;
             sh:description "Details of the funding entity." ;
             sh:maxCount 1 ;
@@ -225,42 +225,18 @@ brc:MediaFile a sh:NodeShape ;
     rdfs:comment "Metadata about a particular file or off-site resource associated with a dataset. This mirrors the OSTI media-file structure to preserve file-level details." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Local file name or off-site URL." ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:description "Identifier of the parent media set." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path brc:url ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Number of video tracks for audio-visual media." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 13 ;
-            sh:path brc:video_tracks ],
-        [ sh:datatype xsd:string ;
-            sh:description "PDF/A conformance level, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 15 ;
-            sh:path brc:pdfa_conformance ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Identifier of the parent media file, if this file is derived." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path brc:parent_media_file_id ],
+            sh:order 1 ;
+            sh:path brc:media_id ],
         [ sh:datatype xsd:dateTime ;
             sh:description "Date this media file was created." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 18 ;
             sh:path brc:date_file_added ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Page count for document-based media, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 11 ;
-            sh:path brc:document_page_count ],
         [ sh:datatype xsd:integer ;
             sh:description "Duration in seconds for audio-visual media." ;
             sh:maxCount 1 ;
@@ -273,60 +249,12 @@ brc:MediaFile a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 9 ;
             sh:path brc:file_size_bytes ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Unique identifier for this media file." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path brc:media_file_id ],
-        [ sh:datatype xsd:dateTime ;
-            sh:description "Date this media file was last modified." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 19 ;
-            sh:path brc:date_file_updated ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Revision number of this media file." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path brc:revision ],
         [ sh:datatype xsd:string ;
-            sh:description "Checksum value for the file, if known." ;
+            sh:description "PDF/A conformance level, if applicable." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path brc:checksum ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Identifier of the parent media set." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path brc:media_id ],
-        [ sh:datatype xsd:string ;
-            sh:description "Type code for this media file." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path brc:media_type ],
-        [ sh:datatype xsd:string ;
-            sh:description "PDF/A part number, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 16 ;
-            sh:path brc:pdfa_part ],
-        [ sh:datatype xsd:string ;
-            sh:description "MIME type describing this media file." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path brc:mime_type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Number of subtitle tracks for audio-visual media." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 12 ;
-            sh:path brc:subtitle_tracks ],
+            sh:order 15 ;
+            sh:path brc:pdfa_conformance ],
         [ sh:datatype xsd:string ;
             sh:description "PDF version, if this file is a PDF." ;
             sh:maxCount 1 ;
@@ -339,76 +267,108 @@ brc:MediaFile a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 8 ;
             sh:path brc:media_source ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Revision number of this media file." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path brc:revision ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "Date this media file was last modified." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 19 ;
+            sh:path brc:date_file_updated ],
         [ sh:datatype xsd:string ;
             sh:description "PDF/UA part number, if applicable." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 17 ;
-            sh:path brc:pdfua_part ] ;
+            sh:path brc:pdfua_part ],
+        [ sh:datatype xsd:string ;
+            sh:description "Checksum value for the file, if known." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path brc:checksum ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of video tracks for audio-visual media." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 13 ;
+            sh:path brc:video_tracks ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Unique identifier for this media file." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path brc:media_file_id ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Identifier of the parent media file, if this file is derived." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path brc:parent_media_file_id ],
+        [ sh:datatype xsd:string ;
+            sh:description "Local file name or off-site URL." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path brc:url ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of subtitle tracks for audio-visual media." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 12 ;
+            sh:path brc:subtitle_tracks ],
+        [ sh:datatype xsd:string ;
+            sh:description "MIME type describing this media file." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path brc:mime_type ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Page count for document-based media, if applicable." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 11 ;
+            sh:path brc:document_page_count ],
+        [ sh:datatype xsd:string ;
+            sh:description "Type code for this media file." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path brc:media_type ],
+        [ sh:datatype xsd:string ;
+            sh:description "PDF/A part number, if applicable." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 16 ;
+            sh:path brc:pdfa_part ] ;
     sh:targetClass brc:MediaFile .
 
 brc:MediaSet a sh:NodeShape ;
     rdfs:comment "Metadata about a group of files associated with this dataset. This mirrors the OSTI media-set structure to preserve package-level details." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "Number of pages detected in the media set, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path brc:document_page_count ],
-        [ sh:datatype xsd:string ;
-            sh:description "Optional title for the media set." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path brc:media_title ],
-        [ sh:datatype xsd:dateTime ;
-            sh:description "Date when the media association ended, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 10 ;
-            sh:path brc:date_valid_end ],
-        [ sh:datatype xsd:string ;
-            sh:description "Access limitation codes associated with this media set." ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path brc:access_limitations ],
-        [ sh:datatype xsd:string ;
+    sh:property [ sh:datatype xsd:string ;
             sh:description "Primary source of the media set." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 7 ;
             sh:path brc:media_source ],
         [ sh:datatype xsd:dateTime ;
-            sh:description "Date the media set was most recently modified." ;
+            sh:description "Date when the media association ended, if applicable." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 9 ;
-            sh:path brc:date_updated ],
-        [ sh:class brc:MediaFile ;
-            sh:description "Files associated with this media set." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 11 ;
-            sh:path brc:files ],
+            sh:order 10 ;
+            sh:path brc:date_valid_end ],
         [ sh:datatype xsd:integer ;
             sh:description "Unique identifier for this media set." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 0 ;
             sh:path brc:media_id ],
-        [ sh:datatype xsd:string ;
-            sh:description "MIME type description for the primary media content." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path brc:mime_type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Revision number of this media set." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path brc:revision ],
         [ sh:datatype xsd:dateTime ;
             sh:description "Date the media set was first created." ;
             sh:maxCount 1 ;
@@ -420,7 +380,47 @@ brc:MediaSet a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 3 ;
-            sh:path brc:osti_id ] ;
+            sh:path brc:osti_id ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Revision number of this media set." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path brc:revision ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "Date the media set was most recently modified." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path brc:date_updated ],
+        [ sh:datatype xsd:string ;
+            sh:description "MIME type description for the primary media content." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path brc:mime_type ],
+        [ sh:datatype xsd:string ;
+            sh:description "Optional title for the media set." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path brc:media_title ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of pages detected in the media set, if applicable." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path brc:document_page_count ],
+        [ sh:class brc:MediaFile ;
+            sh:description "Files associated with this media set." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 11 ;
+            sh:path brc:files ],
+        [ sh:datatype xsd:string ;
+            sh:description "Access limitation codes associated with this media set." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path brc:access_limitations ] ;
     sh:targetClass brc:MediaSet .
 
 brc:OntologyAnnotation a sh:NodeShape ;
@@ -428,57 +428,58 @@ brc:OntologyAnnotation a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:property [ sh:datatype xsd:string ;
-            sh:description "Preferred display name for this ontology annotation in BRC metadata." ;
+            sh:description "Canonical label used for this term in its source ontology." ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path skos:prefLabel ],
+            sh:order 2 ;
+            sh:path rdfs:label ],
         [ sh:description "Ontology term identifier in CURIE format, such as BERVO:8000232." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:order 0 ;
             sh:path brc:term_id ],
         [ sh:datatype xsd:string ;
-            sh:description "Canonical label used for this term in its source ontology." ;
+            sh:description "Preferred display name for this ontology annotation in BRC metadata." ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path rdfs:label ] ;
+            sh:order 1 ;
+            sh:path skos:prefLabel ] ;
     sh:targetClass brc:OntologyAnnotation .
 
 brc:Plasmid a sh:NodeShape ;
     rdfs:comment "Description of plasmid or other molecular vector features." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Promoters for the plasmid, e.g., T7." ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path brc:promoters ],
+    sh:property [ sh:class brc:Organism ;
+            sh:description "Host organism for the plasmid, e.g., E. coli. Includes both the scientific name and NCBI Taxonomy ID." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 3 ;
+            sh:path brc:host ],
+        [ sh:class brc:Organism ;
+            sh:description "Organism(s) in which the plasmid replicates. Includes both the scientific name and NCBI Taxonomy ID." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 6 ;
+            sh:path brc:replicates_in ],
         [ sh:datatype xsd:string ;
-            sh:description "Unique identifier for the plasmid. This must be unique within the dataset." ;
+            sh:description "Description of the plasmid, including any relevant features not captured in other fields." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path brc:id ],
-        [ sh:datatype xsd:string ;
-            sh:description "Selection markers for the plasmid, e.g, kan." ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path brc:selection_markers ],
+            sh:order 1 ;
+            sh:path brc:description ],
         [ sh:datatype xsd:string ;
             sh:description "Name of the backbone of the plasmid, e.g., pUC19." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 2 ;
             sh:path brc:backbone ],
-        [ sh:class brc:Organism ;
-            sh:description "Organism(s) in which the plasmid replicates. Includes both the scientific name and NCBI Taxonomy ID." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 6 ;
-            sh:path brc:replicates_in ],
+        [ sh:datatype xsd:string ;
+            sh:description "Promoters for the plasmid, e.g., T7." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path brc:promoters ],
         [ sh:datatype xsd:string ;
             sh:description "Origin of replication for the plasmid, e.g., ColE1." ;
             sh:maxCount 1 ;
@@ -486,17 +487,16 @@ brc:Plasmid a sh:NodeShape ;
             sh:order 4 ;
             sh:path brc:ori ],
         [ sh:datatype xsd:string ;
-            sh:description "Description of the plasmid, including any relevant features not captured in other fields." ;
+            sh:description "Selection markers for the plasmid, e.g, kan." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path brc:selection_markers ],
+        [ sh:datatype xsd:string ;
+            sh:description "Unique identifier for the plasmid. This must be unique within the dataset." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path brc:description ],
-        [ sh:class brc:Organism ;
-            sh:description "Host organism for the plasmid, e.g., E. coli. Includes both the scientific name and NCBI Taxonomy ID." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 3 ;
-            sh:path brc:host ] ;
+            sh:order 0 ;
+            sh:path brc:id ] ;
     sh:targetClass brc:Plasmid .
 
 brc:RelatedItem a sh:NodeShape ;
@@ -525,104 +525,22 @@ schema1:Dataset a sh:NodeShape ;
     rdfs:comment "A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type slot tells them apart: a record with no product_type, or with product_type DA, is a dataset; SW is software; and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:date ;
-            sh:description "Date the patent or patent application was filed with the patent office." ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Date or date range for the conference." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 52 ;
-            sh:path brc:patent_file_date ],
-        [ sh:datatype xsd:string ;
-            sh:description "Indicates whether the journal is open access." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 34 ;
-            sh:path brc:journal_open_access_flag ],
-        [ sh:datatype xsd:string ;
-            sh:description "Location of the conference." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 45 ;
-            sh:path brc:conference_location ],
-        [ sh:class brc:Contributor ;
-            sh:description "Contributors to the dataset who are not necessarily authors." ;
+            sh:order 46 ;
+            sh:path brc:conference_date ],
+        [ sh:class schema1:Person ;
+            sh:description "List of individual creators (authors) involved in the dataset, where one must be the primary contact. The list is ordered: creators appear in author order, matching the order of AUTHOR persons in the corresponding OSTI record. Use individual_roles on each creator to label first, contributing, and corresponding authors explicitly, for example when there are co-first authors. A dataset must have creator, organizational_creators, or both." ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 7 ;
-            sh:path brc:contributors ],
-        [ sh:datatype xsd:string ;
-            sh:description "Version of the software (product_type SW) that this record describes." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 57 ;
-            sh:path brc:software_version ],
-        [ sh:description "Additional Bioenergy Research Center affiliations. This is a list of one or more additional BRC names, for instances in which the dataset is associated with multiple centers." ;
-            sh:in ( "CABBI" "CBI" "GLBRC" "JBEI" ) ;
-            sh:order 9 ;
-            sh:path prov:wasAttributedTo ],
-        [ sh:datatype xsd:string ;
-            sh:description "Edition of a book or other publication, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 48 ;
-            sh:path brc:edition ;
-            sh:pattern "^.{1,10}$" ],
-        [ sh:description "URL of the landing page for this dataset or publication: the page a person should visit to view or obtain it, such as a repository record or a journal article page. This may be the same as the resolved DOI in bibliographicCitation, or a more direct link." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 30 ;
-            sh:path schema1:url ],
-        [ sh:datatype xsd:string ;
-            sh:description "The title of the dataset." ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path dcterms:title ],
-        [ sh:datatype xsd:string ;
-            sh:description "Human-readable country of publication, if available." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 41 ;
-            sh:path brc:country_publication ],
-        [ sh:datatype xsd:string ;
-            sh:description "A detailed description of the dataset." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 23 ;
-            sh:path dcterms:description ],
-        [ sh:datatype xsd:string ;
-            sh:description "Unique identifier for the dataset." ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 12 ;
-            sh:path schema1:identifier ],
+            sh:order 5 ;
+            sh:path dcterms:creator ],
         [ sh:class brc:BRCOrganization ;
             sh:description "Organizations credited as authors of the dataset, such as consortia, collaborations, or institutions. The list is ordered, and is kept separate from creator, matching OSTI E-Link 2.0, which lists organizations with type AUTHOR apart from AUTHOR persons. A dataset must have creator, organizational_creators, or both." ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:order 6 ;
             sh:path dcterms:creator ],
-        [ sh:description "The repository where the dataset is stored." ;
-            sh:in ( "AmeriFlux" ror:04pvg6f08 ror:00x6h5n95 "EDI Data Portal" "European Nucleotide Archive" ror:041mxqs23 "GenBank" "GEO" "GitHub" "GLBRC Land Atlas" "GLBRC Sustainability" "Iowa State University FigShare" "ICE" "Illinois Data Bank" "Interactive Tree of Life" "iProX" "JGI Data Portal" "JGI Gold" "JGI Genome Portal" "JGI MycoCosm" "JGI Phytozome" "jPOST" "MassIVE" ror:01t2a8a42 "MetaboLights" "Metabolomics Workbench" ror:05cwx3318 "NCBI BioProject" "NCBI SRA" "Open Science Framework" "ORNL DAAC" ror:031478740 "PanoramaPublic" "PeptideAtlas" "PISCES" "PRIDE" "Princeton Data Commons" "Protein Data Bank" "Protocols.io" ror:00zbfm828 "Yoda" "Zenodo" ) ;
-            sh:maxCount 1 ;
-            sh:order 10 ;
-            sh:path brc:repository ],
-        [ sh:description "\"Related identifiers for the dataset. These should be identifiers to records in other repositories, and these records may be the same data or components of the dataset.\"" ;
-            sh:nodeKind sh:IRI ;
-            sh:order 15 ;
-            sh:path brc:has_related_ids ],
-        [ sh:defaultValue "DA" ;
-            sh:description "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software, such as an entry in DOE CODE; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids." ;
-            sh:in ( "AR" "B" "CO" schema1:Dataset "FS" IAO:0000013 "MI" "OT" IAO:0000313 "PA" "PD" "SM" schema1:Thesis IAO:0000088 IAO:0000010 ) ;
-            sh:maxCount 1 ;
-            sh:order 13 ;
-            sh:path brc:product_type ],
-        [ sh:datatype xsd:date ;
-            sh:description "The date the dataset was created or published." ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path dcterms:date ],
         [ sh:datatype xsd:boolean ;
             sh:description "Indicates whether the work was peer reviewed, as for a journal article or conference paper. Leave empty when not known." ;
             sh:maxCount 1 ;
@@ -635,94 +553,63 @@ schema1:Dataset a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 28 ;
             sh:path brc:datasetName ],
-        [ sh:class schema1:Person ;
-            sh:description "List of individual creators (authors) involved in the dataset, where one must be the primary contact. The list is ordered: creators appear in author order, matching the order of AUTHOR persons in the corresponding OSTI record. Use individual_roles on each creator to label first, contributing, and corresponding authors explicitly, for example when there are co-first authors. A dataset must have creator, organizational_creators, or both." ;
+        [ sh:datatype xsd:string ;
+            sh:description "Unique identifier for the dataset." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 12 ;
+            sh:path schema1:identifier ],
+        [ sh:class brc:Contributor ;
+            sh:description "Contributors to the dataset who are not necessarily authors." ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path dcterms:creator ],
-        [ sh:datatype xsd:string ;
-            sh:description "Code representing the type of conference-related work." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 43 ;
-            sh:path brc:conference_type ],
-        [ sh:datatype xsd:string ;
-            sh:description "Holder of the property rights to a patent (product_type P or PA)." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 51 ;
-            sh:path brc:patent_assignee ],
-        [ sh:class brc:Organism ;
-            sh:description "Species information for the organism(s) studied." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 16 ;
-            sh:path brc:species ],
-        [ sh:datatype xsd:string ;
-            sh:description "Category of the dataset. This is specific to the BRCs and is not intended to be an exhaustive list of categories." ;
-            sh:nodeKind sh:Literal ;
-            sh:order 22 ;
-            sh:path brc:category ],
-        [ sh:datatype xsd:string ;
-            sh:description "Name of the journal publishing this information." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 33 ;
-            sh:path brc:journal_name ],
+            sh:order 7 ;
+            sh:path brc:contributors ],
         [ sh:description "Persistent identifier for citing this dataset or publication, given as a URI. Use the DOI as a resolvable URL (https://doi.org/...) where one exists. This is not a formatted citation string. When converting to OSTI, the DOI is taken from this value. The landing page for the record belongs in dataset_url instead." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:order 11 ;
             sh:path dcterms:bibliographicCitation ],
         [ sh:datatype xsd:string ;
-            sh:description "Title of the conference." ;
+            sh:description "General conference information related to the dataset." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 44 ;
-            sh:path brc:conference_title ],
-        [ sh:description "Unique identifier for the dataset, assigned prior to inclusion in bioenergy.org." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 0 ;
-            sh:path schema1:identifier ],
+            sh:order 42 ;
+            sh:path brc:conference_information ],
         [ sh:datatype xsd:string ;
-            sh:description "Country code for the publication venue, if applicable." ;
+            sh:description "Name of the journal publishing this information." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 40 ;
-            sh:path brc:country_publication_code ],
+            sh:order 33 ;
+            sh:path brc:journal_name ],
         [ sh:datatype xsd:string ;
-            sh:description "International Standard Serial Number for the journal, if known." ;
+            sh:description "Human-readable country of publication, if available." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 36 ;
-            sh:path brc:journal_issn ],
-        [ sh:datatype xsd:string ;
-            sh:description "Specific sub-type of the journal article." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 35 ;
-            sh:path brc:journal_type ],
-        [ sh:class brc:RelatedItem ;
-            sh:description "Related publications or items." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 25 ;
-            sh:path brc:relatedItem ],
-        [ sh:description "High-level type of the main content of the dataset. Applies only to datasets (product_type DA or absent); this is the dataset sub-type, not the product type." ;
-            sh:in ( "AS" "GD" "IM" "ND" "IP" "FP" "SM" "MM" "I" ) ;
-            sh:maxCount 1 ;
-            sh:order 19 ;
-            sh:path brc:datasetType ],
+            sh:order 41 ;
+            sh:path brc:country_publication ],
         [ sh:datatype xsd:string ;
             sh:description "URL for information regarding the journal license." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 32 ;
             sh:path brc:journal_license_url ],
-        [ sh:class brc:Funding ;
-            sh:description "Funding source(s) for the dataset." ;
+        [ sh:datatype xsd:string ;
+            sh:description "Specific sub-type of the journal article." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 35 ;
+            sh:path brc:journal_type ],
+        [ sh:description "High-level type of the main content of the dataset. Applies only to datasets (product_type DA or absent); this is the dataset sub-type, not the product type." ;
+            sh:in ( "AS" "GD" "IM" "ND" "IP" "FP" "SM" "MM" "I" ) ;
+            sh:maxCount 1 ;
+            sh:order 19 ;
+            sh:path brc:datasetType ],
+        [ sh:class brc:MediaSet ;
+            sh:description "Media bundles and file-package metadata associated with the dataset." ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 29 ;
-            sh:path brc:funding ],
+            sh:order 58 ;
+            sh:path brc:media ],
         [ sh:datatype xsd:boolean ;
             sh:description "Indicates whether availability of the dataset has encountered some inconsistency. This is a boolean field - true indicates alert, false indicates no alert. For example, if we have a Dataset object but the Dataset is missing from its source feed, this should be set to true." ;
             sh:maxCount 1 ;
@@ -735,90 +622,17 @@ schema1:Dataset a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 24 ;
             sh:path schema1:abstract ],
-        [ sh:class brc:MediaSet ;
-            sh:description "Media bundles and file-package metadata associated with the dataset." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 58 ;
-            sh:path brc:media ],
-        [ sh:description "High-level theme areas for the dataset. This is specific to the research themes of the BRCs." ;
-            sh:in ( "Feedstock Development" "Deconstruction and Separation" "Conversion" "Sustainability" ) ;
-            sh:order 21 ;
-            sh:path brc:theme ],
-        [ sh:description "High-level topic area for the dataset. This is specific to the BRCs and is not intended to be an exhaustive list of topics." ;
-            sh:in ( "Genetic Engineering" "Plant Biology" "Microbiology" "Analytics & Methods" "Enzymes & Proteins" "Biomass & Feedstock" "Bioenergy Production" "Process Engineering" "Environmental Science & Sustainability" "Chemistry" "Materials Science & Bioproducts" "Computational Biology & Modeling" "Microscopy & Imaging" "Other" "Unknown" ) ;
-            sh:minCount 1 ;
-            sh:order 20 ;
-            sh:path brc:topic ],
-        [ sh:datatype xsd:string ;
-            sh:description "Languages of the dataset or publication, by name or code, as given in the OSTI record." ;
-            sh:nodeKind sh:Literal ;
-            sh:order 50 ;
-            sh:path dcterms:language ],
-        [ sh:datatype xsd:string ;
-            sh:description "Size of the product, such as the page count of a report, thesis, or book. Free text, up to 50 characters, as in OSTI." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 49 ;
-            sh:path brc:product_size ;
-            sh:pattern "^.{1,50}$" ],
-        [ sh:datatype xsd:boolean ;
-            sh:defaultValue true ;
-            sh:description "Indicates whether the dataset is active or inactive. This is a boolean field - true indicates active, false indicates inactive." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path brc:active ],
-        [ sh:class brc:OntologyAnnotation ;
-            sh:description "Structured ontology term annotations that align this dataset with controlled vocabulary or ontology classes." ;
-            sh:nodeKind sh:IRI ;
-            sh:order 27 ;
-            sh:path dcterms:subject ],
-        [ sh:datatype xsd:string ;
-            sh:description "Issue number for a journal or other venue, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 31 ;
-            sh:path brc:issue ],
         [ sh:datatype xsd:string ;
             sh:description "Keywords associated with the dataset." ;
             sh:nodeKind sh:Literal ;
             sh:order 26 ;
             sh:path dcat:keyword ],
         [ sh:datatype xsd:string ;
-            sh:description "Short description of the product type, required when product_type is OT (Other), for example \"Preprint\". Matches product_type_other in OSTI E-Link 2.0, which allows up to 200 characters." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 14 ;
-            sh:path brc:product_type_other ;
-            sh:pattern "^.{1,200}$" ],
-        [ sh:class dcterms:Location ;
-            sh:description "Geographic locations associated with the dataset, such as field sites, sampling locations, or study areas. Each entry is a single point, a bounding box, or a polygon, so a dataset collected at several sites lists one entry per site. Matches the geolocations of an OSTI E-Link 2.0 record, which supports lists of points, boxes, and polygons; accuracy and altitude are BRC additions." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 59 ;
-            sh:path dcterms:spatial ],
-        [ sh:datatype xsd:string ;
-            sh:description "Publisher-specific information, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 39 ;
-            sh:path brc:publisher_information ],
-        [ sh:datatype xsd:string ;
             sh:description "Textual representation of the publication date, if used." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 38 ;
             sh:path brc:publication_date_text ],
-        [ sh:datatype xsd:string ;
-            sh:description "General conference information related to the dataset." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 42 ;
-            sh:path brc:conference_information ],
-        [ sh:datatype xsd:string ;
-            sh:description "Programming languages the software (product_type SW) is written in, as named by its source, such as DOE CODE." ;
-            sh:nodeKind sh:Literal ;
-            sh:order 55 ;
-            sh:path brc:programming_languages ],
         [ sh:defaultValue "not specified"^^xsd:string ;
             sh:description "The type of analysis performed on the dataset." ;
             sh:maxCount 1 ;
@@ -827,44 +641,230 @@ schema1:Dataset a sh:NodeShape ;
             sh:order 18 ;
             sh:path brc:analysisType ],
         [ sh:datatype xsd:string ;
-            sh:description "Date or date range for the conference." ;
+            sh:description "A detailed description of the dataset." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 46 ;
-            sh:path brc:conference_date ],
-        [ sh:datatype xsd:string ;
-            sh:description "Volume number for a journal or book, if applicable." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 37 ;
-            sh:path brc:volume ],
-        [ sh:description "The primary Bioenergy Research Center affiliation. This is a single BRC name. Legacy datasets from the BioEnergy Science Center (BESC) use CBI, as CBI is BESC's successor." ;
+            sh:order 23 ;
+            sh:path dcterms:description ],
+        [ sh:description "\"Related identifiers for the dataset. These should be identifiers to records in other repositories, and these records may be the same data or components of the dataset.\"" ;
+            sh:nodeKind sh:IRI ;
+            sh:order 15 ;
+            sh:path brc:has_related_ids ],
+        [ sh:description "Additional Bioenergy Research Center affiliations. This is a list of one or more additional BRC names, for instances in which the dataset is associated with multiple centers." ;
             sh:in ( "CABBI" "CBI" "GLBRC" "JBEI" ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 8 ;
+            sh:order 9 ;
             sh:path prov:wasAttributedTo ],
+        [ sh:datatype xsd:string ;
+            sh:description "International Standard Serial Number for the journal, if known." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 36 ;
+            sh:path brc:journal_issn ],
+        [ sh:datatype xsd:string ;
+            sh:description "Short description of the product type, required when product_type is OT (Other), for example \"Preprint\". Matches product_type_other in OSTI E-Link 2.0, which allows up to 200 characters." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 14 ;
+            sh:path brc:product_type_other ;
+            sh:pattern "^.{1,200}$" ],
+        [ sh:datatype xsd:string ;
+            sh:description "Licenses under which the software (product_type SW) is released, by name or SPDX identifier, as given by its source, such as DOE CODE." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 56 ;
+            sh:path brc:licenses ],
+        [ sh:datatype xsd:string ;
+            sh:description "Indicates whether the journal is open access." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 34 ;
+            sh:path brc:journal_open_access_flag ],
+        [ sh:datatype xsd:string ;
+            sh:description "Edition of a book or other publication, if applicable." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 48 ;
+            sh:path brc:edition ;
+            sh:pattern "^.{1,10}$" ],
+        [ sh:description "Unique identifier for the dataset, assigned prior to inclusion in bioenergy.org." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 0 ;
+            sh:path schema1:identifier ],
+        [ sh:datatype xsd:string ;
+            sh:description "Languages of the dataset or publication, by name or code, as given in the OSTI record." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 50 ;
+            sh:path dcterms:language ],
+        [ sh:description "The repository where the dataset is stored." ;
+            sh:in ( "AmeriFlux" ror:04pvg6f08 ror:00x6h5n95 "EDI Data Portal" "European Nucleotide Archive" ror:041mxqs23 "GenBank" "GEO" "GitHub" "GLBRC Land Atlas" "GLBRC Sustainability" "Iowa State University FigShare" "ICE" "Illinois Data Bank" "Interactive Tree of Life" "iProX" "JGI Data Portal" "JGI Gold" "JGI Genome Portal" "JGI MycoCosm" "JGI Phytozome" "jPOST" "MassIVE" ror:01t2a8a42 "MetaboLights" "Metabolomics Workbench" ror:05cwx3318 "NCBI BioProject" "NCBI SRA" "Open Science Framework" "ORNL DAAC" ror:031478740 "PanoramaPublic" "PeptideAtlas" "PISCES" "PRIDE" "Princeton Data Commons" "Protein Data Bank" "Protocols.io" ror:00zbfm828 "Yoda" "Zenodo" ) ;
+            sh:maxCount 1 ;
+            sh:order 10 ;
+            sh:path brc:repository ],
+        [ sh:datatype xsd:string ;
+            sh:description "Size of the product, such as the page count of a report, thesis, or book. Free text, up to 50 characters, as in OSTI." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 49 ;
+            sh:path brc:product_size ;
+            sh:pattern "^.{1,50}$" ],
+        [ sh:class dcterms:Location ;
+            sh:description "Geographic locations associated with the dataset, such as field sites, sampling locations, or study areas. Each entry is a single point, a bounding box, or a polygon, so a dataset collected at several sites lists one entry per site. Matches the geolocations of an OSTI E-Link 2.0 record, which supports lists of points, boxes, and polygons; accuracy and altitude are BRC additions." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 59 ;
+            sh:path dcterms:spatial ],
+        [ sh:datatype xsd:string ;
+            sh:description "Location of the conference." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 45 ;
+            sh:path brc:conference_location ],
+        [ sh:class brc:RelatedItem ;
+            sh:description "Related publications or items." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 25 ;
+            sh:path brc:relatedItem ],
+        [ sh:datatype xsd:string ;
+            sh:description "Version of the software (product_type SW) that this record describes." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 57 ;
+            sh:path brc:software_version ],
+        [ sh:datatype xsd:string ;
+            sh:description "Title of the conference." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 44 ;
+            sh:path brc:conference_title ],
+        [ sh:datatype xsd:string ;
+            sh:description "Category of the dataset. This is specific to the BRCs and is not intended to be an exhaustive list of categories." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 22 ;
+            sh:path brc:category ],
+        [ sh:description "High-level topic area for the dataset. This is specific to the BRCs and is not intended to be an exhaustive list of topics." ;
+            sh:in ( "Genetic Engineering" "Plant Biology" "Microbiology" "Analytics & Methods" "Enzymes & Proteins" "Biomass & Feedstock" "Bioenergy Production" "Process Engineering" "Environmental Science & Sustainability" "Chemistry" "Materials Science & Bioproducts" "Computational Biology & Modeling" "Microscopy & Imaging" "Other" "Unknown" ) ;
+            sh:minCount 1 ;
+            sh:order 20 ;
+            sh:path brc:topic ],
+        [ sh:description "URL of the public source code repository for software (product_type SW), such as a GitHub or GitLab project. The landing page for the software belongs in dataset_url." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 54 ;
+            sh:path brc:code_repository_url ],
+        [ sh:datatype xsd:string ;
+            sh:description "Holder of the property rights to a patent (product_type P or PA)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 51 ;
+            sh:path brc:patent_assignee ],
+        [ sh:datatype xsd:string ;
+            sh:description "Programming languages the software (product_type SW) is written in, as named by its source, such as DOE CODE." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 55 ;
+            sh:path brc:programming_languages ],
+        [ sh:class brc:Plasmid ;
+            sh:description "Description of plasmid features, if applicable. This is a multivalued field." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 17 ;
+            sh:path brc:plasmid_features ],
+        [ sh:class brc:Organism ;
+            sh:description "Species information for the organism(s) studied." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 16 ;
+            sh:path brc:species ],
+        [ sh:description "High-level theme areas for the dataset. This is specific to the research themes of the BRCs." ;
+            sh:in ( "Feedstock Development" "Deconstruction and Separation" "Conversion" "Sustainability" ) ;
+            sh:order 21 ;
+            sh:path brc:theme ],
         [ sh:datatype xsd:date ;
             sh:description "Priority date of the patent: the filing date of the earliest application the patent claims priority from." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 53 ;
             sh:path brc:patent_priority_date ],
-        [ sh:datatype xsd:string ;
-            sh:description "Licenses under which the software (product_type SW) is released, by name or SPDX identifier, as given by its source, such as DOE CODE." ;
+        [ sh:datatype xsd:date ;
+            sh:description "Date the patent or patent application was filed with the patent office." ;
+            sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:order 56 ;
-            sh:path brc:licenses ],
-        [ sh:description "URL of the public source code repository for software (product_type SW), such as a GitHub or GitLab project. The landing page for the software belongs in dataset_url." ;
+            sh:order 52 ;
+            sh:path brc:patent_file_date ],
+        [ sh:datatype xsd:boolean ;
+            sh:defaultValue true ;
+            sh:description "Indicates whether the dataset is active or inactive. This is a boolean field - true indicates active, false indicates inactive." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path brc:active ],
+        [ sh:description "The primary Bioenergy Research Center affiliation. This is a single BRC name. Legacy datasets from the BioEnergy Science Center (BESC) use CBI, as CBI is BESC's successor." ;
+            sh:in ( "CABBI" "CBI" "GLBRC" "JBEI" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 8 ;
+            sh:path prov:wasAttributedTo ],
+        [ sh:datatype xsd:string ;
+            sh:description "Country code for the publication venue, if applicable." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 40 ;
+            sh:path brc:country_publication_code ],
+        [ sh:class brc:Funding ;
+            sh:description "Funding source(s) for the dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 29 ;
+            sh:path brc:funding ],
+        [ sh:datatype xsd:string ;
+            sh:description "Issue number for a journal or other venue, if applicable." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 31 ;
+            sh:path brc:issue ],
+        [ sh:description "URL of the landing page for this dataset or publication: the page a person should visit to view or obtain it, such as a repository record or a journal article page. This may be the same as the resolved DOI in bibliographicCitation, or a more direct link." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
-            sh:order 54 ;
-            sh:path brc:code_repository_url ],
-        [ sh:class brc:Plasmid ;
-            sh:description "Description of plasmid features, if applicable. This is a multivalued field." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 17 ;
-            sh:path brc:plasmid_features ] ;
+            sh:order 30 ;
+            sh:path schema1:url ],
+        [ sh:datatype xsd:string ;
+            sh:description "The title of the dataset." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path dcterms:title ],
+        [ sh:datatype xsd:date ;
+            sh:description "The date the dataset was created or published." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path dcterms:date ],
+        [ sh:class brc:OntologyAnnotation ;
+            sh:description "Structured ontology term annotations that align this dataset with controlled vocabulary or ontology classes." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 27 ;
+            sh:path dcterms:subject ],
+        [ sh:datatype xsd:string ;
+            sh:description "Code representing the type of conference-related work." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 43 ;
+            sh:path brc:conference_type ],
+        [ sh:defaultValue "DA" ;
+            sh:description "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software, such as an entry in DOE CODE; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids." ;
+            sh:in ( "AR" "B" "CO" schema1:Dataset "FS" IAO:0000013 "MI" "OT" IAO:0000313 "PA" "PD" "SM" schema1:Thesis IAO:0000088 IAO:0000010 ) ;
+            sh:maxCount 1 ;
+            sh:order 13 ;
+            sh:path brc:product_type ],
+        [ sh:datatype xsd:string ;
+            sh:description "Volume number for a journal or book, if applicable." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 37 ;
+            sh:path brc:volume ],
+        [ sh:datatype xsd:string ;
+            sh:description "Publisher-specific information, if applicable." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 39 ;
+            sh:path brc:publisher_information ] ;
     sh:targetClass schema1:Dataset .
 
 brc:Organism a sh:NodeShape ;
@@ -872,6 +872,17 @@ brc:Organism a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:property [ sh:datatype xsd:string ;
+            sh:description "Name of one or more strains of the organism." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path brc:strains ],
+        [ sh:datatype xsd:integer ;
+            sh:description "NCBI Taxonomy ID for the organism, as a bare integer (e.g., 3694 for Populus trichocarpa)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path brc:NCBITaxID ],
+        [ sh:datatype xsd:string ;
             sh:description "Scientific name of the organism." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
@@ -882,36 +893,25 @@ brc:Organism a sh:NodeShape ;
             sh:nodeKind sh:Literal ;
             sh:order 2 ;
             sh:path brc:taxon_ids ;
-            sh:pattern "^(GOLD:G[a-z][0-9]+|IMG\\.TAXON:[0-9]+)$" ],
-        [ sh:datatype xsd:string ;
-            sh:description "Name of one or more strains of the organism." ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path brc:strains ],
-        [ sh:datatype xsd:integer ;
-            sh:description "NCBI Taxonomy ID for the organism, as a bare integer (e.g., 3694 for Populus trichocarpa)." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path brc:NCBITaxID ] ;
+            sh:pattern "^(GOLD:G[a-z][0-9]+|IMG\\.TAXON:[0-9]+)$" ] ;
     sh:targetClass brc:Organism .
 
 brc:BRCOrganization a sh:NodeShape ;
     rdfs:comment "An organization involved in the dataset, such as a funder, an affiliation, or an organizational author. This may be any organization (a university, national laboratory, consortium, or agency), not only a Bioenergy Research Center. The name denotes that this is the BRC schema's model of an organization, rather than the one defined by OSTI, though the classes are similar." ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:class brc:BRCOrganization ;
-            sh:description "Higher-level parent of this organization." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 1 ;
-            sh:path brc:parentOrganization ],
-        [ sh:datatype xsd:string ;
+    sh:property [ sh:datatype xsd:string ;
             sh:description "Name of the organization." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:order 0 ;
             sh:path schema1:name ],
+        [ sh:class brc:BRCOrganization ;
+            sh:description "Higher-level parent of this organization." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path brc:parentOrganization ],
         [ sh:description "ROR identifier for the organization." ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;

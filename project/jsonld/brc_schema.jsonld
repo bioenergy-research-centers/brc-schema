@@ -665,7 +665,7 @@
         },
         {
           "text": "SW",
-          "description": "Software: source code or a software package, such as an entry in DOE CODE (https://www.osti.gov/doecode/). This is a BRC addition: OSTI E-Link 2.0 has no product type for software, which OSTI handles through the separate DOE CODE service, so SW records are not sent to E-Link. The public OSTI.GOV search lists DOE CODE entries with the product type name \"Software\".",
+          "description": "Software: source code or a software package, such as an entry in DOE CODE (https://www.osti.gov/doecode/). This is a BRC addition: OSTI E-Link 2.0 has no product type for software, which OSTI handles through the separate DOE CODE service. The BRC to OSTI transform keeps SW as is rather than relabel it. The public OSTI.GOV search lists DOE CODE entries with the product type name \"Software\".",
           "meaning": "IAO:0000010",
           "annotations": [
             {
@@ -5708,9 +5708,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "brc_schema.yaml",
-  "source_file_date": "2026-12-03T16:06:44",
-  "source_file_size": 58232,
-  "generation_date": "2026-12-03T16:09:13",
+  "source_file_date": "2026-12-03T16:20:26",
+  "source_file_size": 58269,
+  "generation_date": "2026-12-03T16:20:27",
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/brc_schema.context.jsonld",

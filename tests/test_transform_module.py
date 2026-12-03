@@ -98,7 +98,7 @@ def test_product_type_helpers_accept_codes_and_names():
 
     assert build_osti_product_type(None) == "DA"
     assert build_osti_product_type("TR") == "TR"
-    # SW passes through so transmit-osti can skip it, not send it as DA.
+    # SW passes through rather than falling back to DA (see #154).
     assert build_osti_product_type("SW") == "SW"
 
 
@@ -124,10 +124,3 @@ def test_publication_field_helpers():
     assert build_brc_optional_date("7/6/2022") is None
     assert build_brc_optional_date(None) is None
 
-
-def test_brc_only_product_types_match_transmit_skip_list():
-    """transmit-osti must skip exactly the product types OSTI E-Link lacks."""
-    from brc_schema.transform import BRC_ONLY_PRODUCT_TYPES
-    from brc_schema.util.elink import BRC_ONLY_PRODUCT_TYPES as SKIPPED
-
-    assert set(BRC_ONLY_PRODUCT_TYPES) == set(SKIPPED)

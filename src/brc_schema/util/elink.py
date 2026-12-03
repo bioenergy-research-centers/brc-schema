@@ -15,11 +15,6 @@ from elinkapi import Elink, Record, exceptions
 
 logger = logging.getLogger(__name__)
 
-# BRC product types that OSTI E-Link 2.0 has no code for; transmit-osti skips
-# them. Keep in step with BRC_ONLY_PRODUCT_TYPES in brc_schema.transform
-# (a test checks this).
-BRC_ONLY_PRODUCT_TYPES = frozenset({"SW"})
-
 OSTI_DOI_PREFIX = "10.11578/"
 OSTI_PUBLIC_API_RECORDS_URL = "https://www.osti.gov/api/v1/records"
 OSTI_LEGACY_ELINK_API_URL = "https://www.osti.gov/elink/2416api"
@@ -869,14 +864,6 @@ class OSTIRecordTransmitter:
 
             if not record:
                 logger.error(f"Error processing empty record {idx}.")
-
-            # Skip product types OSTI E-Link has no place for, such as
-            # software (SW), which belongs in the separate DOE CODE service.
-            if record.get('product_type') in BRC_ONLY_PRODUCT_TYPES:
-                logger.warning(
-                    f"Skipping record with product type '{record.get('product_type')}', which OSTI E-Link does not accept. Title: '{record.get('title', '?')}'")
-                self.summary.add_skip(idx, record)
-                continue
 
             # Skip records matching filter value
             if self.skip_urls and record.get('site_url') and self.skip_urls.casefold() in record.get('site_url', '').casefold():

@@ -1,5 +1,5 @@
 # Auto generated from brc_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-03T16:09:13
+# Generation date: 2026-12-03T16:20:28
 # Schema: brc_schema
 #
 # id: https://w3id.org/brc/brc_schema
@@ -1032,7 +1032,7 @@ class ProductTypeEnum(EnumDefinitionImpl):
         meaning=IAO["0000088"])
     SW = PermissibleValue(
         text="SW",
-        description="""Software: source code or a software package, such as an entry in DOE CODE (https://www.osti.gov/doecode/). This is a BRC addition: OSTI E-Link 2.0 has no product type for software, which OSTI handles through the separate DOE CODE service, so SW records are not sent to E-Link. The public OSTI.GOV search lists DOE CODE entries with the product type name \"Software\".""",
+        description="""Software: source code or a software package, such as an entry in DOE CODE (https://www.osti.gov/doecode/). This is a BRC addition: OSTI E-Link 2.0 has no product type for software, which OSTI handles through the separate DOE CODE service. The BRC to OSTI transform keeps SW as is rather than relabel it. The public OSTI.GOV search lists DOE CODE entries with the product type name \"Software\".""",
         meaning=IAO["0000010"])
 
     _defn = EnumDefinition(
