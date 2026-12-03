@@ -599,7 +599,7 @@
     {
       "name": "ProductTypeEnum",
       "definition_uri": "https://w3id.org/brc/ProductTypeEnum",
-      "description": "The type of research product a record describes. The codes and their meanings match the ProductType of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; all other codes are publications or other non-dataset products.",
+      "description": "The type of research product a record describes. Apart from SW, the codes and their meanings match the ProductType of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; SW is software; all other codes are publications or other non-dataset products.",
       "from_schema": "https://w3id.org/brc/brc_schema",
       "permissible_values": [
         {
@@ -662,6 +662,17 @@
           "text": "TR",
           "description": "Technical Report",
           "meaning": "IAO:0000088"
+        },
+        {
+          "text": "SW",
+          "description": "Software: source code or a software package, such as an entry in DOE CODE (https://www.osti.gov/doecode/). This is a BRC addition: OSTI E-Link 2.0 has no product type for software, which OSTI handles through the separate DOE CODE service, so SW records are not sent to E-Link. The public OSTI.GOV search lists DOE CODE entries with the product type name \"Software\".",
+          "meaning": "IAO:0000010",
+          "annotations": [
+            {
+              "tag": "osti_elink_code",
+              "value": "false"
+            }
+          ]
         }
       ]
     },
@@ -1889,7 +1900,7 @@
     },
     {
       "name": "dataset__product_type",
-      "description": "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes. DA is a dataset; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids.",
+      "description": "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software, such as an entry in DOE CODE; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids.",
       "examples": [
         {
           "value": "JA",
@@ -2626,6 +2637,96 @@
         "Dataset"
       ],
       "range": "date",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__code_repository_url",
+      "description": "URL of the public source code repository for software (product_type SW), such as a GitHub or GitLab project. The landing page for the software belongs in dataset_url.",
+      "examples": [
+        {
+          "value": "https://github.com/shih-lab/ADhunter",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/brc/brc_schema",
+      "close_mappings": [
+        "http://schema.org/codeRepository"
+      ],
+      "slot_uri": "https://w3id.org/brc/code_repository_url",
+      "alias": "code_repository_url",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "uri",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__programming_languages",
+      "description": "Programming languages the software (product_type SW) is written in, as named by its source, such as DOE CODE.",
+      "examples": [
+        {
+          "value": "Python",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/brc/brc_schema",
+      "close_mappings": [
+        "http://schema.org/programmingLanguage"
+      ],
+      "slot_uri": "https://w3id.org/brc/programming_languages",
+      "alias": "programming_languages",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "string",
+      "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__licenses",
+      "description": "Licenses under which the software (product_type SW) is released, by name or SPDX identifier, as given by its source, such as DOE CODE.",
+      "examples": [
+        {
+          "value": "BSD 3-clause \"New\" or \"Revised\" License",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/brc/brc_schema",
+      "close_mappings": [
+        "http://schema.org/license"
+      ],
+      "slot_uri": "https://w3id.org/brc/licenses",
+      "alias": "licenses",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "string",
+      "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__software_version",
+      "description": "Version of the software (product_type SW) that this record describes.",
+      "examples": [
+        {
+          "value": "2.0",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/brc/brc_schema",
+      "close_mappings": [
+        "http://schema.org/softwareVersion"
+      ],
+      "slot_uri": "https://w3id.org/brc/software_version",
+      "alias": "software_version",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "string",
       "@type": "SlotDefinition"
     },
     {
@@ -3884,7 +3985,7 @@
         "jbei"
       ],
       "definition_uri": "https://w3id.org/brc/Dataset",
-      "description": "A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis. As in an OSTI E-Link 2.0 record, the product_type slot tells the two apart: a record with no product_type, or with product_type DA, is a dataset, and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.",
+      "description": "A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type slot tells them apart: a record with no product_type, or with product_type DA, is a dataset; SW is software; and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.",
       "from_schema": "https://w3id.org/brc/brc_schema",
       "mappings": [
         "schema:Dataset"
@@ -3951,6 +4052,10 @@
         "dataset__patent_assignee",
         "dataset__patent_file_date",
         "dataset__patent_priority_date",
+        "dataset__code_repository_url",
+        "dataset__programming_languages",
+        "dataset__licenses",
+        "dataset__software_version",
         "dataset__media",
         "dataset__geolocations"
       ],
@@ -4077,7 +4182,7 @@
         },
         {
           "name": "product_type",
-          "description": "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes. DA is a dataset; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids.",
+          "description": "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software, such as an entry in DOE CODE; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids.",
           "examples": [
             {
               "value": "JA",
@@ -4505,6 +4610,68 @@
             "osti:patent_priority_date"
           ],
           "range": "date",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "code_repository_url",
+          "description": "URL of the public source code repository for software (product_type SW), such as a GitHub or GitLab project. The landing page for the software belongs in dataset_url.",
+          "examples": [
+            {
+              "value": "https://github.com/shih-lab/ADhunter",
+              "@type": "Example"
+            }
+          ],
+          "close_mappings": [
+            "schema:codeRepository"
+          ],
+          "range": "uri",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "programming_languages",
+          "description": "Programming languages the software (product_type SW) is written in, as named by its source, such as DOE CODE.",
+          "examples": [
+            {
+              "value": "Python",
+              "@type": "Example"
+            }
+          ],
+          "close_mappings": [
+            "schema:programmingLanguage"
+          ],
+          "range": "string",
+          "multivalued": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "licenses",
+          "description": "Licenses under which the software (product_type SW) is released, by name or SPDX identifier, as given by its source, such as DOE CODE.",
+          "examples": [
+            {
+              "value": "BSD 3-clause \"New\" or \"Revised\" License",
+              "@type": "Example"
+            }
+          ],
+          "close_mappings": [
+            "schema:license"
+          ],
+          "range": "string",
+          "multivalued": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "software_version",
+          "description": "Version of the software (product_type SW) that this record describes.",
+          "examples": [
+            {
+              "value": "2.0",
+              "@type": "Example"
+            }
+          ],
+          "close_mappings": [
+            "schema:softwareVersion"
+          ],
+          "range": "string",
           "@type": "SlotDefinition"
         },
         {
@@ -5541,9 +5708,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "brc_schema.yaml",
-  "source_file_date": "2026-12-03T15:57:24",
-  "source_file_size": 56166,
-  "generation_date": "2026-12-03T15:57:30",
+  "source_file_date": "2026-12-03T16:06:44",
+  "source_file_size": 58232,
+  "generation_date": "2026-12-03T16:09:13",
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/brc_schema.context.jsonld",

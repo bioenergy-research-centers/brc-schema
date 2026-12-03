@@ -126,7 +126,8 @@ linkml:Sparqlpath xsd:string
              <http://purl.obolibrary.org/obo/IAO_0000013> <https://w3id.org/brc/ProductTypeEnum#MI>
              <https://w3id.org/brc/ProductTypeEnum#OT> <http://purl.obolibrary.org/obo/IAO_0000313>
              <https://w3id.org/brc/ProductTypeEnum#PA> <https://w3id.org/brc/ProductTypeEnum#PD>
-             <https://w3id.org/brc/ProductTypeEnum#SM> schema1:Thesis <http://purl.obolibrary.org/obo/IAO_0000088> ] ? ;
+             <https://w3id.org/brc/ProductTypeEnum#SM> schema1:Thesis <http://purl.obolibrary.org/obo/IAO_0000088>
+             <http://purl.obolibrary.org/obo/IAO_0000010> ] ? ;
           <product_type_other> @linkml:String ? ;
           <has_related_ids> @linkml:Uriorcurie * ;
           <species> @<Organism> * ;
@@ -185,6 +186,10 @@ linkml:Sparqlpath xsd:string
           <patent_assignee> @linkml:String ? ;
           <patent_file_date> @linkml:Date ? ;
           <patent_priority_date> @linkml:Date ? ;
+          <code_repository_url> @linkml:Uri ? ;
+          <programming_languages> @linkml:String * ;
+          <licenses> @linkml:String * ;
+          <software_version> @linkml:String ? ;
           <media> @<MediaSet> * ;
           dcterms:spatial @<Geolocation> *
        ) ;

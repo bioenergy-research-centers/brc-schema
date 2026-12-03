@@ -161,6 +161,10 @@
       "category": {
          "@id": "category"
       },
+      "code_repository_url": {
+         "@type": "xsd:anyURI",
+         "@id": "code_repository_url"
+      },
       "conference_date": {
          "@id": "conference_date"
       },
@@ -257,6 +261,9 @@
       "languages": {
          "@id": "dcterms:language"
       },
+      "licenses": {
+         "@id": "licenses"
+      },
       "media": {
          "@type": "@id",
          "@id": "media"
@@ -302,6 +309,9 @@
       "product_type_other": {
          "@id": "product_type_other"
       },
+      "programming_languages": {
+         "@id": "programming_languages"
+      },
       "publication_date_text": {
          "@id": "publication_date_text"
       },
@@ -319,6 +329,9 @@
             "meaning": "@id"
          },
          "@id": "repository"
+      },
+      "software_version": {
+         "@id": "software_version"
       },
       "species": {
          "@type": "@id",

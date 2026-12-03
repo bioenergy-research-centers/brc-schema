@@ -1,5 +1,5 @@
 # Auto generated from brc_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-03T15:57:31
+# Generation date: 2026-12-03T16:09:13
 # Schema: brc_schema
 #
 # id: https://w3id.org/brc/brc_schema
@@ -162,9 +162,10 @@ class Dataset(YAMLRoot):
     """
     A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured
     information describing some topic or topics of interest. A record may instead describe a publication, such as a
-    journal article, report, or thesis. As in an OSTI E-Link 2.0 record, the product_type slot tells the two apart: a
-    record with no product_type, or with product_type DA, is a dataset, and any other product_type is a publication or
-    other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.
+    journal article, report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type slot
+    tells them apart: a record with no product_type, or with product_type DA, is a dataset; SW is software; and any
+    other product_type is a publication or other non-dataset product. The class keeps the name Dataset for
+    compatibility with existing data feeds.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -227,6 +228,10 @@ class Dataset(YAMLRoot):
     patent_assignee: Optional[str] = None
     patent_file_date: Optional[Union[str, XSDDate]] = None
     patent_priority_date: Optional[Union[str, XSDDate]] = None
+    code_repository_url: Optional[Union[str, URI]] = None
+    programming_languages: Optional[Union[str, list[str]]] = empty_list()
+    licenses: Optional[Union[str, list[str]]] = empty_list()
+    software_version: Optional[str] = None
     media: Optional[Union[Union[dict, "MediaSet"], list[Union[dict, "MediaSet"]]]] = empty_list()
     geolocations: Optional[Union[Union[dict, "Geolocation"], list[Union[dict, "Geolocation"]]]] = empty_list()
 
@@ -415,6 +420,20 @@ class Dataset(YAMLRoot):
 
         if self.patent_priority_date is not None and not isinstance(self.patent_priority_date, XSDDate):
             self.patent_priority_date = XSDDate(self.patent_priority_date)
+
+        if self.code_repository_url is not None and not isinstance(self.code_repository_url, URI):
+            self.code_repository_url = URI(self.code_repository_url)
+
+        if not isinstance(self.programming_languages, list):
+            self.programming_languages = [self.programming_languages] if self.programming_languages is not None else []
+        self.programming_languages = [v if isinstance(v, str) else str(v) for v in self.programming_languages]
+
+        if not isinstance(self.licenses, list):
+            self.licenses = [self.licenses] if self.licenses is not None else []
+        self.licenses = [v if isinstance(v, str) else str(v) for v in self.licenses]
+
+        if self.software_version is not None and not isinstance(self.software_version, str):
+            self.software_version = str(self.software_version)
 
         if not isinstance(self.media, list):
             self.media = [self.media] if self.media is not None else []
@@ -960,9 +979,9 @@ class GeoPoint(YAMLRoot):
 # Enumerations
 class ProductTypeEnum(EnumDefinitionImpl):
     """
-    The type of research product a record describes. The codes and their meanings match the ProductType of OSTI E-Link
-    2.0 (https://www.osti.gov/elink2api/). DA is a dataset; all other codes are publications or other non-dataset
-    products.
+    The type of research product a record describes. Apart from SW, the codes and their meanings match the ProductType
+    of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; SW is software; all other codes are
+    publications or other non-dataset products.
     """
     AR = PermissibleValue(
         text="AR",
@@ -1011,10 +1030,14 @@ class ProductTypeEnum(EnumDefinitionImpl):
         text="TR",
         description="Technical Report",
         meaning=IAO["0000088"])
+    SW = PermissibleValue(
+        text="SW",
+        description="""Software: source code or a software package, such as an entry in DOE CODE (https://www.osti.gov/doecode/). This is a BRC addition: OSTI E-Link 2.0 has no product type for software, which OSTI handles through the separate DOE CODE service, so SW records are not sent to E-Link. The public OSTI.GOV search lists DOE CODE entries with the product type name \"Software\".""",
+        meaning=IAO["0000010"])
 
     _defn = EnumDefinition(
         name="ProductTypeEnum",
-        description="""The type of research product a record describes. The codes and their meanings match the ProductType of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; all other codes are publications or other non-dataset products.""",
+        description="""The type of research product a record describes. Apart from SW, the codes and their meanings match the ProductType of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; SW is software; all other codes are publications or other non-dataset products.""",
     )
 
 class AnalysisType(EnumDefinitionImpl):
@@ -1733,6 +1756,18 @@ slots.dataset__patent_file_date = Slot(uri=BRC.patent_file_date, name="dataset__
 
 slots.dataset__patent_priority_date = Slot(uri=BRC.patent_priority_date, name="dataset__patent_priority_date", curie=BRC.curie('patent_priority_date'),
                    model_uri=BRC.dataset__patent_priority_date, domain=None, range=Optional[Union[str, XSDDate]])
+
+slots.dataset__code_repository_url = Slot(uri=BRC.code_repository_url, name="dataset__code_repository_url", curie=BRC.curie('code_repository_url'),
+                   model_uri=BRC.dataset__code_repository_url, domain=None, range=Optional[Union[str, URI]])
+
+slots.dataset__programming_languages = Slot(uri=BRC.programming_languages, name="dataset__programming_languages", curie=BRC.curie('programming_languages'),
+                   model_uri=BRC.dataset__programming_languages, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.dataset__licenses = Slot(uri=BRC.licenses, name="dataset__licenses", curie=BRC.curie('licenses'),
+                   model_uri=BRC.dataset__licenses, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.dataset__software_version = Slot(uri=BRC.software_version, name="dataset__software_version", curie=BRC.curie('software_version'),
+                   model_uri=BRC.dataset__software_version, domain=None, range=Optional[str])
 
 slots.dataset__media = Slot(uri=BRC.media, name="dataset__media", curie=BRC.curie('media'),
                    model_uri=BRC.dataset__media, domain=None, range=Optional[Union[Union[dict, MediaSet], list[Union[dict, MediaSet]]]])

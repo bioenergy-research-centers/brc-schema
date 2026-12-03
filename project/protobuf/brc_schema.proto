@@ -22,7 +22,7 @@ message Contributor
  repeated  individualRoleEnum individualRoles = 0
   contributorTypeCodes contributorType = 0
  }
-// A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis. As in an OSTI E-Link 2.0 record, the product_type slot tells the two apart: a record with no product_type, or with product_type DA, is a dataset, and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.
+// A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type slot tells them apart: a record with no product_type, or with product_type DA, is a dataset; SW is software; and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.
 message Dataset
  {
   uriorcurie id = 0
@@ -79,6 +79,10 @@ message Dataset
   string patentAssignee = 0
   date patentFileDate = 0
   date patentPriorityDate = 0
+  uri codeRepositoryUrl = 0
+ repeated  string programmingLanguages = 0
+ repeated  string licenses = 0
+  string softwareVersion = 0
  repeated  mediaSet media = 0
  repeated  geolocation geolocations = 0
  }

@@ -207,7 +207,7 @@
                     ]
                 }
             ],
-            "description": "A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis. As in an OSTI E-Link 2.0 record, the product_type slot tells the two apart: a record with no product_type, or with product_type DA, is a dataset, and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.",
+            "description": "A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type slot tells them apart: a record with no product_type, or with product_type DA, is a dataset; SW is software; and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.",
             "if": {
                 "properties": {
                     "product_type": {
@@ -284,6 +284,14 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "code_repository_url": {
+                    "description": "URL of the public source code repository for software (product_type SW), such as a GitHub or GitLab project. The landing page for the software belongs in dataset_url.",
+                    "format": "uri",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -498,6 +506,16 @@
                         "null"
                     ]
                 },
+                "licenses": {
+                    "description": "Licenses under which the software (product_type SW) is released, by name or SPDX identifier, as given by its source, such as DOE CODE.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "media": {
                     "description": "Media bundles and file-package metadata associated with the dataset.",
                     "items": {
@@ -578,13 +596,23 @@
                 },
                 "product_type": {
                     "$ref": "#/$defs/ProductTypeEnum",
-                    "description": "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes. DA is a dataset; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids."
+                    "description": "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software, such as an entry in DOE CODE; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids."
                 },
                 "product_type_other": {
                     "description": "Short description of the product type, required when product_type is OT (Other), for example \"Preprint\". Matches product_type_other in OSTI E-Link 2.0, which allows up to 200 characters.",
                     "pattern": "^.{1,200}$",
                     "type": [
                         "string",
+                        "null"
+                    ]
+                },
+                "programming_languages": {
+                    "description": "Programming languages the software (product_type SW) is written in, as named by its source, such as DOE CODE.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
                         "null"
                     ]
                 },
@@ -615,6 +643,13 @@
                 "repository": {
                     "$ref": "#/$defs/RepositoryEnum",
                     "description": "The repository where the dataset is stored."
+                },
+                "software_version": {
+                    "description": "Version of the software (product_type SW) that this record describes.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "species": {
                     "description": "Species information for the organism(s) studied.",
@@ -1414,7 +1449,7 @@
             "type": "object"
         },
         "ProductTypeEnum": {
-            "description": "The type of research product a record describes. The codes and their meanings match the ProductType of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; all other codes are publications or other non-dataset products.",
+            "description": "The type of research product a record describes. Apart from SW, the codes and their meanings match the ProductType of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; SW is software; all other codes are publications or other non-dataset products.",
             "enum": [
                 "AR",
                 "B",
@@ -1429,7 +1464,8 @@
                 "PD",
                 "SM",
                 "TD",
-                "TR"
+                "TR",
+                "SW"
             ],
             "title": "ProductTypeEnum",
             "type": "string"

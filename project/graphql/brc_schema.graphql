@@ -132,6 +132,7 @@ enum ProductTypeEnum
     SM
     TD
     TR
+    SW
   }
 
 enum RepositoryEnum
@@ -256,6 +257,10 @@ type Dataset
     patentAssignee: String
     patentFileDate: String
     patentPriorityDate: String
+    codeRepositoryUrl: String
+    programmingLanguages: [String]
+    licenses: [String]
+    softwareVersion: String
     media: [MediaSet]
     geolocations: [Geolocation]
   }
