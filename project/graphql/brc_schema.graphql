@@ -1,5 +1,5 @@
 # metamodel_version: 1.7.0
-# version: 0.2.3
+# version: 0.2.4
 enum AnalysisType
   {
     affinity_purification
@@ -116,6 +116,25 @@ enum IndividualRoleEnum
     CorrespondingAuthor
   }
 
+enum ProductTypeEnum
+  {
+    AR
+    B
+    CO
+    DA
+    FS
+    JA
+    MI
+    OT
+    P
+    PA
+    PD
+    SM
+    TD
+    TR
+    SW
+  }
+
 enum RepositoryEnum
   {
     AmeriFlux
@@ -197,6 +216,8 @@ type Dataset
     repository: RepositoryEnum
     bibliographicCitation: String
     identifier: String!
+    productType: ProductTypeEnum
+    productTypeOther: String
     hasRelatedIds: [String]
     species: [Organism]
     plasmidFeatures: [Plasmid]
@@ -229,6 +250,17 @@ type Dataset
     conferenceTitle: String
     conferenceLocation: String
     conferenceDate: String
+    peerReviewedFlag: Boolean
+    edition: String
+    productSize: String
+    languages: [String]
+    patentAssignee: String
+    patentFileDate: String
+    patentPriorityDate: String
+    codeRepositoryUrl: String
+    programmingLanguages: [String]
+    licenses: [String]
+    softwareVersion: String
     media: [MediaSet]
     geolocations: [Geolocation]
   }

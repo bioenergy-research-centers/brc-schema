@@ -161,6 +161,10 @@
       "category": {
          "@id": "category"
       },
+      "code_repository_url": {
+         "@type": "xsd:anyURI",
+         "@id": "code_repository_url"
+      },
       "conference_date": {
          "@id": "conference_date"
       },
@@ -212,6 +216,9 @@
       "description": {
          "@id": "description"
       },
+      "edition": {
+         "@id": "edition"
+      },
       "funding": {
          "@type": "@id",
          "@id": "funding"
@@ -251,6 +258,12 @@
       "keywords": {
          "@id": "dcat:keyword"
       },
+      "languages": {
+         "@id": "dcterms:language"
+      },
+      "licenses": {
+         "@id": "licenses"
+      },
       "media": {
          "@type": "@id",
          "@id": "media"
@@ -263,9 +276,41 @@
          "@type": "@id",
          "@id": "dcterms:creator"
       },
+      "patent_assignee": {
+         "@id": "patent_assignee"
+      },
+      "patent_file_date": {
+         "@type": "xsd:date",
+         "@id": "patent_file_date"
+      },
+      "patent_priority_date": {
+         "@type": "xsd:date",
+         "@id": "patent_priority_date"
+      },
+      "peer_reviewed_flag": {
+         "@type": "xsd:boolean",
+         "@id": "peer_reviewed_flag"
+      },
       "plasmid_features": {
          "@type": "@id",
          "@id": "plasmid_features"
+      },
+      "product_size": {
+         "@id": "product_size"
+      },
+      "product_type": {
+         "@context": {
+            "text": "skos:notation",
+            "description": "skos:prefLabel",
+            "meaning": "@id"
+         },
+         "@id": "product_type"
+      },
+      "product_type_other": {
+         "@id": "product_type_other"
+      },
+      "programming_languages": {
+         "@id": "programming_languages"
       },
       "publication_date_text": {
          "@id": "publication_date_text"
@@ -284,6 +329,9 @@
             "meaning": "@id"
          },
          "@id": "repository"
+      },
+      "software_version": {
+         "@id": "software_version"
       },
       "species": {
          "@type": "@id",

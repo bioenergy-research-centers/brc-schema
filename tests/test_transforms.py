@@ -1466,3 +1466,93 @@ class TestTransformations:
             }]
         })
         assert 'geolocations' not in result['datasets'][0]
+
+    def test_osti_to_brc_maps_product_types(self, tmp_path):
+        """OSTI product types become BRC product_type codes, from codes or names."""
+        person = [{"type": "AUTHOR", "first_name": "Avery", "last_name": "Chen"}]
+        base = {"title": "Typed Record", "publication_date": "2025-04-01",
+                "site_ownership_code": "JBEI", "persons": person}
+        result = self._run_transform(tmp_path, 'osti_to_brc', {
+            "records": [
+                {**base, "osti_id": "1", "product_type": "DA"},
+                {**base, "osti_id": "2", "product_type": "JA"},
+                # The public OSTI.GOV API gives names rather than codes.
+                {**base, "osti_id": "3", "product_type": "Technical Report"},
+                {**base, "osti_id": "4", "product_type": "OT",
+                 "product_type_other": "Preprint"},
+                # An unrecognized type becomes OT, keeping the original text.
+                {**base, "osti_id": "5", "product_type": "Poster"},
+                # No product type: the record stays a dataset by default.
+                {**base, "osti_id": "6"},
+                # Only the deprecated, journal-article-only article_type.
+                {**base, "osti_id": "7", "article_type": "Accepted Manuscript"},
+            ]
+        })
+
+        datasets = result['datasets']
+        assert [d.get('product_type') for d in datasets] == [
+            'DA', 'JA', 'TR', 'OT', 'OT', None, 'JA']
+        assert datasets[3]['product_type_other'] == 'Preprint'
+        assert datasets[4]['product_type_other'] == 'Poster'
+        assert 'product_type_other' not in datasets[1]
+        assert self._brc_validation_errors(result) == []
+
+    def test_brc_to_osti_exports_product_types(self, tmp_path):
+        """BRC product_type exports to OSTI; a record without one is a dataset."""
+        base = {"date": "2024-01-15", "brc": "JBEI",
+                "creator": [{"name": "Avery Chen", "primaryContact": True}],
+                "active": True}
+        result = self._run_transform(tmp_path, 'brc_to_osti', {
+            "datasets": [
+                {**base, "title": "Article", "product_type": "JA"},
+                {**base, "title": "Preprint", "product_type": "OT",
+                 "product_type_other": "Preprint"},
+                {**base, "title": "Untyped"},
+                {**base, "title": "Code", "product_type": "SW",
+                 "code_repository_url": "https://github.com/example/code",
+                 "programming_languages": ["Python"], "licenses": ["MIT"],
+                 "software_version": "1.0"},
+            ]
+        })
+
+        records = result['records']
+        # SW is kept as is rather than falling back to DA (see #154).
+        assert [r['product_type'] for r in records] == ['JA', 'OT', 'DA', 'SW']
+        assert records[1]['product_type_other'] == 'Preprint'
+        assert 'product_type_other' not in records[0]
+
+    def test_publication_fields_round_trip(self, tmp_path):
+        """Publication fields carry from OSTI to BRC and back again."""
+        brc = self._run_transform(tmp_path, 'osti_to_brc', {
+            "records": [{
+                "osti_id": "2584703", "title": "Patent", "publication_date": "2024-11-05",
+                "site_ownership_code": "JBEI", "product_type": "P",
+                "persons": [{"type": "AUTHOR", "first_name": "Avery", "last_name": "Chen"}],
+                "peer_reviewed_flag": "N", "edition": "2", "product_size": "12 pages",
+                # Only the legacy language field, as in older records.
+                "language": ["English"],
+                "patent_assignee": "The Regents of the University of California",
+                "patent_file_date": "2023-02-17T00:00:00Z",
+                # Not an ISO date, so it is dropped rather than failing validation.
+                "patent_priority_date": "March 2022",
+            }]
+        })
+        dataset = brc['datasets'][0]
+        assert dataset['peer_reviewed_flag'] is False
+        assert dataset['edition'] == '2'
+        assert dataset['product_size'] == '12 pages'
+        assert dataset['languages'] == ['English']
+        assert dataset['patent_assignee'] == 'The Regents of the University of California'
+        assert dataset['patent_file_date'] == '2023-02-17'
+        assert 'patent_priority_date' not in dataset
+        assert self._brc_validation_errors(brc) == []
+
+        osti = self._run_transform(tmp_path, 'brc_to_osti', brc)
+        record = osti['records'][0]
+        assert record['product_type'] == 'P'
+        assert record['peer_reviewed_flag'] is False
+        assert record['edition'] == '2'
+        assert record['product_size'] == '12 pages'
+        assert record['languages'] == ['English']
+        assert record['patent_assignee'] == 'The Regents of the University of California'
+        assert str(record['patent_file_date']) == '2023-02-17'

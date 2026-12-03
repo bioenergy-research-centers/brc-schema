@@ -1,7 +1,7 @@
--- # Class: DatasetCollection Description: Container class for defining a collection of datasets.
+-- # Class: DatasetCollection Description: Container class for defining a collection of research products: datasets and publications. The class and its datasets slot keep their historical names for compatibility with existing data feeds.
 --     * Slot: id
 --     * Slot: schema_version Description: Version of the schema used for the collection.
--- # Class: Dataset Description: A body of structured information describing some topic or topics of interest. This includes metadata about the dataset.
+-- # Class: Dataset Description: A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type slot tells them apart: a record with no product_type, or with product_type DA, is a dataset; SW is software; and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.
 --     * Slot: uid
 --     * Slot: id Description: Unique identifier for the dataset, assigned prior to inclusion in bioenergy.org.
 --     * Slot: active Description: Indicates whether the dataset is active or inactive. This is a boolean field - true indicates active, false indicates inactive.
@@ -10,14 +10,16 @@
 --     * Slot: date Description: The date the dataset was created or published.
 --     * Slot: brc Description: The primary Bioenergy Research Center affiliation. This is a single BRC name. Legacy datasets from the BioEnergy Science Center (BESC) use CBI, as CBI is BESC's successor.
 --     * Slot: repository Description: The repository where the dataset is stored.
---     * Slot: bibliographicCitation Description: Citation for the dataset.
+--     * Slot: bibliographicCitation Description: Persistent identifier for citing this dataset or publication, given as a URI. Use the DOI as a resolvable URL (https://doi.org/...) where one exists. This is not a formatted citation string. When converting to OSTI, the DOI is taken from this value. The landing page for the record belongs in dataset_url instead.
 --     * Slot: identifier Description: Unique identifier for the dataset.
+--     * Slot: product_type Description: The type of research product this record describes, using the OSTI E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software, such as an entry in DOE CODE; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids.
+--     * Slot: product_type_other Description: Short description of the product type, required when product_type is OT (Other), for example "Preprint". Matches product_type_other in OSTI E-Link 2.0, which allows up to 200 characters.
 --     * Slot: analysisType Description: The type of analysis performed on the dataset.
---     * Slot: datasetType Description: High-level type of the main content of the dataset.
+--     * Slot: datasetType Description: High-level type of the main content of the dataset. Applies only to datasets (product_type DA or absent); this is the dataset sub-type, not the product type.
 --     * Slot: description Description: A detailed description of the dataset.
 --     * Slot: abstract Description: "A brief abstract summarizing the dataset. This will generally be longer and more detailed than the description but should not exceed a single paragraph."
 --     * Slot: datasetName Description: "Name of a overall dataset to which this data entry belongs."
---     * Slot: dataset_url Description: URL for the dataset landing page.
+--     * Slot: dataset_url Description: URL of the landing page for this dataset or publication: the page a person should visit to view or obtain it, such as a repository record or a journal article page. This may be the same as the resolved DOI in bibliographicCitation, or a more direct link.
 --     * Slot: issue Description: Issue number for a journal or other venue, if applicable.
 --     * Slot: journal_license_url Description: URL for information regarding the journal license.
 --     * Slot: journal_name Description: Name of the journal publishing this information.
@@ -34,6 +36,14 @@
 --     * Slot: conference_title Description: Title of the conference.
 --     * Slot: conference_location Description: Location of the conference.
 --     * Slot: conference_date Description: Date or date range for the conference.
+--     * Slot: peer_reviewed_flag Description: Indicates whether the work was peer reviewed, as for a journal article or conference paper. Leave empty when not known.
+--     * Slot: edition Description: Edition of a book or other publication, if applicable.
+--     * Slot: product_size Description: Size of the product, such as the page count of a report, thesis, or book. Free text, up to 50 characters, as in OSTI.
+--     * Slot: patent_assignee Description: Holder of the property rights to a patent (product_type P or PA).
+--     * Slot: patent_file_date Description: Date the patent or patent application was filed with the patent office.
+--     * Slot: patent_priority_date Description: Priority date of the patent: the filing date of the earliest application the patent claims priority from.
+--     * Slot: code_repository_url Description: URL of the public source code repository for software (product_type SW), such as a GitHub or GitLab project. The landing page for the software belongs in dataset_url.
+--     * Slot: software_version Description: Version of the software (product_type SW) that this record describes.
 --     * Slot: DatasetCollection_id Description: Autocreated FK slot
 -- # Class: Individual Description: An individual involved in the dataset.
 --     * Slot: id
@@ -167,6 +177,15 @@
 -- # Class: Dataset_funding
 --     * Slot: Dataset_uid Description: Autocreated FK slot
 --     * Slot: funding_id Description: Funding source(s) for the dataset.
+-- # Class: Dataset_languages
+--     * Slot: Dataset_uid Description: Autocreated FK slot
+--     * Slot: languages Description: Languages of the dataset or publication, by name or code, as given in the OSTI record.
+-- # Class: Dataset_programming_languages
+--     * Slot: Dataset_uid Description: Autocreated FK slot
+--     * Slot: programming_languages Description: Programming languages the software (product_type SW) is written in, as named by its source, such as DOE CODE.
+-- # Class: Dataset_licenses
+--     * Slot: Dataset_uid Description: Autocreated FK slot
+--     * Slot: licenses Description: Licenses under which the software (product_type SW) is released, by name or SPDX identifier, as given by its source, such as DOE CODE.
 -- # Class: Individual_individual_roles
 --     * Slot: Individual_id Description: Autocreated FK slot
 --     * Slot: individual_roles Description: Roles this individual holds for the dataset, such as first author, contributing author, or corresponding author. More than one individual may hold the same role (e.g., co-first authors), and one individual may hold several roles (e.g., a first author who is also the corresponding author). When no creator is explicitly marked FirstAuthor, the first creator in the list is taken to be the first author. These roles have no equivalent in the OSTI E-Link 2.0 schema, so they are not carried over to OSTI records; author order is preserved there through list order.
@@ -227,6 +246,8 @@ CREATE TABLE "Dataset" (
 	repository VARCHAR(42),
 	"bibliographicCitation" TEXT,
 	identifier TEXT NOT NULL,
+	product_type VARCHAR(2),
+	product_type_other TEXT,
 	"analysisType" TEXT,
 	"datasetType" VARCHAR(2),
 	description TEXT,
@@ -249,6 +270,14 @@ CREATE TABLE "Dataset" (
 	conference_title TEXT,
 	conference_location TEXT,
 	conference_date TEXT,
+	peer_reviewed_flag BOOLEAN,
+	edition TEXT,
+	product_size TEXT,
+	patent_assignee TEXT,
+	patent_file_date DATE,
+	patent_priority_date DATE,
+	code_repository_url TEXT,
+	software_version TEXT,
 	"DatasetCollection_id" INTEGER,
 	PRIMARY KEY (uid),
 	FOREIGN KEY("DatasetCollection_id") REFERENCES "DatasetCollection" (id)
@@ -273,8 +302,8 @@ CREATE TABLE "Organism_taxon_ids" (
 	PRIMARY KEY ("Organism_id", taxon_ids),
 	FOREIGN KEY("Organism_id") REFERENCES "Organism" (id)
 );
-CREATE INDEX "ix_Organism_taxon_ids_Organism_id" ON "Organism_taxon_ids" ("Organism_id");
 CREATE INDEX "ix_Organism_taxon_ids_taxon_ids" ON "Organism_taxon_ids" (taxon_ids);
+CREATE INDEX "ix_Organism_taxon_ids_Organism_id" ON "Organism_taxon_ids" ("Organism_id");
 
 CREATE TABLE "Organism_strains" (
 	"Organism_id" INTEGER,
@@ -387,8 +416,8 @@ CREATE TABLE "Dataset_plasmid_features" (
 	FOREIGN KEY("Dataset_uid") REFERENCES "Dataset" (uid),
 	FOREIGN KEY(plasmid_features_uid) REFERENCES "Plasmid" (uid)
 );
-CREATE INDEX "ix_Dataset_plasmid_features_Dataset_uid" ON "Dataset_plasmid_features" ("Dataset_uid");
 CREATE INDEX "ix_Dataset_plasmid_features_plasmid_features_uid" ON "Dataset_plasmid_features" (plasmid_features_uid);
+CREATE INDEX "ix_Dataset_plasmid_features_Dataset_uid" ON "Dataset_plasmid_features" ("Dataset_uid");
 
 CREATE TABLE "Dataset_topic" (
 	"Dataset_uid" INTEGER,
@@ -396,8 +425,8 @@ CREATE TABLE "Dataset_topic" (
 	PRIMARY KEY ("Dataset_uid", topic),
 	FOREIGN KEY("Dataset_uid") REFERENCES "Dataset" (uid)
 );
-CREATE INDEX "ix_Dataset_topic_Dataset_uid" ON "Dataset_topic" ("Dataset_uid");
 CREATE INDEX "ix_Dataset_topic_topic" ON "Dataset_topic" (topic);
+CREATE INDEX "ix_Dataset_topic_Dataset_uid" ON "Dataset_topic" ("Dataset_uid");
 
 CREATE TABLE "Dataset_theme" (
 	"Dataset_uid" INTEGER,
@@ -405,8 +434,8 @@ CREATE TABLE "Dataset_theme" (
 	PRIMARY KEY ("Dataset_uid", theme),
 	FOREIGN KEY("Dataset_uid") REFERENCES "Dataset" (uid)
 );
-CREATE INDEX "ix_Dataset_theme_Dataset_uid" ON "Dataset_theme" ("Dataset_uid");
 CREATE INDEX "ix_Dataset_theme_theme" ON "Dataset_theme" (theme);
+CREATE INDEX "ix_Dataset_theme_Dataset_uid" ON "Dataset_theme" ("Dataset_uid");
 
 CREATE TABLE "Dataset_category" (
 	"Dataset_uid" INTEGER,
@@ -414,8 +443,8 @@ CREATE TABLE "Dataset_category" (
 	PRIMARY KEY ("Dataset_uid", category),
 	FOREIGN KEY("Dataset_uid") REFERENCES "Dataset" (uid)
 );
-CREATE INDEX "ix_Dataset_category_category" ON "Dataset_category" (category);
 CREATE INDEX "ix_Dataset_category_Dataset_uid" ON "Dataset_category" ("Dataset_uid");
+CREATE INDEX "ix_Dataset_category_category" ON "Dataset_category" (category);
 
 CREATE TABLE "Dataset_relatedItem" (
 	"Dataset_uid" INTEGER,
@@ -424,8 +453,8 @@ CREATE TABLE "Dataset_relatedItem" (
 	FOREIGN KEY("Dataset_uid") REFERENCES "Dataset" (uid),
 	FOREIGN KEY("relatedItem_id") REFERENCES "RelatedItem" (id)
 );
-CREATE INDEX "ix_Dataset_relatedItem_Dataset_uid" ON "Dataset_relatedItem" ("Dataset_uid");
 CREATE INDEX "ix_Dataset_relatedItem_relatedItem_id" ON "Dataset_relatedItem" ("relatedItem_id");
+CREATE INDEX "ix_Dataset_relatedItem_Dataset_uid" ON "Dataset_relatedItem" ("Dataset_uid");
 
 CREATE TABLE "Dataset_keywords" (
 	"Dataset_uid" INTEGER,
@@ -435,6 +464,33 @@ CREATE TABLE "Dataset_keywords" (
 );
 CREATE INDEX "ix_Dataset_keywords_Dataset_uid" ON "Dataset_keywords" ("Dataset_uid");
 CREATE INDEX "ix_Dataset_keywords_keywords" ON "Dataset_keywords" (keywords);
+
+CREATE TABLE "Dataset_languages" (
+	"Dataset_uid" INTEGER,
+	languages TEXT,
+	PRIMARY KEY ("Dataset_uid", languages),
+	FOREIGN KEY("Dataset_uid") REFERENCES "Dataset" (uid)
+);
+CREATE INDEX "ix_Dataset_languages_Dataset_uid" ON "Dataset_languages" ("Dataset_uid");
+CREATE INDEX "ix_Dataset_languages_languages" ON "Dataset_languages" (languages);
+
+CREATE TABLE "Dataset_programming_languages" (
+	"Dataset_uid" INTEGER,
+	programming_languages TEXT,
+	PRIMARY KEY ("Dataset_uid", programming_languages),
+	FOREIGN KEY("Dataset_uid") REFERENCES "Dataset" (uid)
+);
+CREATE INDEX "ix_Dataset_programming_languages_Dataset_uid" ON "Dataset_programming_languages" ("Dataset_uid");
+CREATE INDEX "ix_Dataset_programming_languages_programming_languages" ON "Dataset_programming_languages" (programming_languages);
+
+CREATE TABLE "Dataset_licenses" (
+	"Dataset_uid" INTEGER,
+	licenses TEXT,
+	PRIMARY KEY ("Dataset_uid", licenses),
+	FOREIGN KEY("Dataset_uid") REFERENCES "Dataset" (uid)
+);
+CREATE INDEX "ix_Dataset_licenses_Dataset_uid" ON "Dataset_licenses" ("Dataset_uid");
+CREATE INDEX "ix_Dataset_licenses_licenses" ON "Dataset_licenses" (licenses);
 
 CREATE TABLE "Plasmid_promoters" (
 	"Plasmid_uid" INTEGER,
@@ -461,8 +517,8 @@ CREATE TABLE "Plasmid_selection_markers" (
 	PRIMARY KEY ("Plasmid_uid", selection_markers),
 	FOREIGN KEY("Plasmid_uid") REFERENCES "Plasmid" (uid)
 );
-CREATE INDEX "ix_Plasmid_selection_markers_selection_markers" ON "Plasmid_selection_markers" (selection_markers);
 CREATE INDEX "ix_Plasmid_selection_markers_Plasmid_uid" ON "Plasmid_selection_markers" ("Plasmid_uid");
+CREATE INDEX "ix_Plasmid_selection_markers_selection_markers" ON "Plasmid_selection_markers" (selection_markers);
 
 CREATE TABLE "BRCOrganization" (
 	id INTEGER NOT NULL,
@@ -535,8 +591,8 @@ CREATE TABLE "Contributor_individual_roles" (
 	PRIMARY KEY ("Contributor_id", individual_roles),
 	FOREIGN KEY("Contributor_id") REFERENCES "Contributor" (id)
 );
-CREATE INDEX "ix_Contributor_individual_roles_individual_roles" ON "Contributor_individual_roles" (individual_roles);
 CREATE INDEX "ix_Contributor_individual_roles_Contributor_id" ON "Contributor_individual_roles" ("Contributor_id");
+CREATE INDEX "ix_Contributor_individual_roles_individual_roles" ON "Contributor_individual_roles" (individual_roles);
 
 CREATE TABLE "MediaSet_access_limitations" (
 	"MediaSet_id" INTEGER,
@@ -544,8 +600,8 @@ CREATE TABLE "MediaSet_access_limitations" (
 	PRIMARY KEY ("MediaSet_id", access_limitations),
 	FOREIGN KEY("MediaSet_id") REFERENCES "MediaSet" (id)
 );
-CREATE INDEX "ix_MediaSet_access_limitations_MediaSet_id" ON "MediaSet_access_limitations" ("MediaSet_id");
 CREATE INDEX "ix_MediaSet_access_limitations_access_limitations" ON "MediaSet_access_limitations" (access_limitations);
+CREATE INDEX "ix_MediaSet_access_limitations_MediaSet_id" ON "MediaSet_access_limitations" ("MediaSet_id");
 
 CREATE TABLE "Funding" (
 	id INTEGER NOT NULL,

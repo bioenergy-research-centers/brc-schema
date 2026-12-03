@@ -24,469 +24,78 @@ brc:DatasetCollection a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "DatasetCollection" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom brc:Dataset ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:datasets ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:schema_version ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
             owl:onProperty brc:schema_version ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:datasets ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
             owl:onProperty brc:schema_version ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:schema_version ] ;
-    skos:definition "Container class for defining a collection of datasets." ;
+            owl:allValuesFrom brc:Dataset ;
+            owl:onProperty brc:datasets ] ;
+    skos:definition "Container class for defining a collection of research products: datasets and publications. The class and its datasets slot keep their historical names for compatibility with existing data feeds." ;
     skos:inScheme brc:brc_schema .
 
 brc:Contributor a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "Contributor" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:contributorType ],
         [ a owl:Restriction ;
             owl:allValuesFrom brc:ContributorTypeCodes ;
             owl:onProperty brc:contributorType ],
         [ a owl:Restriction ;
-            owl:minCardinality 0 ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:contributorType ],
         brc:Individual ;
     skos:definition "An individual who contributed to the dataset in some manner, not necessarily as an author." ;
-    skos:inScheme brc:brc_schema .
-
-brc:Dataset a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "Dataset" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:country_publication ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty brc:date ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:journal_open_access_flag ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:publisher_information ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:journal_license_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty brc:active ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:country_publication ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:country_publication ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:conference_date ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:conference_information ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:datasetName ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:publisher_information ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:journal_open_access_flag ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:country_publication_code ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:publication_date_text ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:creator ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:title ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:identifier ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:datasetName ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:dataset_url ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:datasetName ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:Individual ;
-            owl:onProperty brc:creator ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:RelatedItem ;
-            owl:onProperty brc:relatedItem ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:geolocations ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Uriorcurie ;
-            owl:onProperty brc:has_related_ids ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Uri ;
-            owl:onProperty brc:bibliographicCitation ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:repository ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:category ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:journal_type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:date ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:publisher_information ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:media ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:DatasetTopicEnum ;
-            owl:onProperty brc:topic ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:publication_date_text ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:keywords ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:journal_issn ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:journal_type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:alert ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:RepositoryEnum ;
-            owl:onProperty brc:repository ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:conference_location ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty brc:identifier ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Uri ;
-            owl:onProperty brc:dataset_url ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:datasetType ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:journal_name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:description ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:country_publication_code ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:issue ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:datasetType ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:journal_name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:publication_date_text ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:conference_information ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:abstract ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:conference_title ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:relatedItem ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:conference_type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:dataset_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:Organism ;
-            owl:onProperty brc:species ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:species ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:MediaSet ;
-            owl:onProperty brc:media ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:DatasetTypeCodes ;
-            owl:onProperty brc:datasetType ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:contributors ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:description ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:abstract ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:additional_brcs ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:alert ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:funding ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:conference_date ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:OntologyAnnotation ;
-            owl:onProperty brc:ontology_annotations ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:brc ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:Funding ;
-            owl:onProperty brc:funding ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:issue ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:Contributor ;
-            owl:onProperty brc:contributors ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:ontology_annotations ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:volume ],
-        [ owl:unionOf ( [ a owl:Restriction ;
-                        owl:allValuesFrom owl:Thing ;
-                        owl:onProperty brc:creator ] [ a owl:Restriction ;
-                        owl:allValuesFrom owl:Thing ;
-                        owl:onProperty brc:organizational_creators ] ) ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty brc:topic ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:journal_issn ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:Plasmid ;
-            owl:onProperty brc:plasmid_features ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:category ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:conference_location ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:analysisType ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:BRCOrganization ;
-            owl:onProperty brc:organizational_creators ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:conference_title ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:journal_license_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:BRCEnum ;
-            owl:onProperty brc:additional_brcs ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:date ;
-            owl:onProperty brc:date ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty brc:brc ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:conference_location ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:bibliographicCitation ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:conference_date ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:journal_type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:country_publication_code ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:volume ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:active ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:DatasetThemeEnum ;
-            owl:onProperty brc:theme ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:description ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:abstract ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:conference_title ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:BRCEnum ;
-            owl:onProperty brc:brc ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:title ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:Geolocation ;
-            owl:onProperty brc:geolocations ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:bibliographicCitation ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:conference_type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:issue ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:organizational_creators ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:repository ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:journal_name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:conference_type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:theme ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty brc:title ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty brc:alert ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:conference_information ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:plasmid_features ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:identifier ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:journal_open_access_flag ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:has_related_ids ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:analysisType ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:keywords ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:active ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:journal_license_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Uriorcurie ;
-            owl:onProperty brc:id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:volume ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:unionOf ( brc:AnalysisType linkml:String ) ] ;
-            owl:onProperty brc:analysisType ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:journal_issn ] ;
-    skos:closeMatch dcat:Catalog ;
-    skos:definition "A body of structured information describing some topic or topics of interest. This includes metadata about the dataset." ;
-    skos:exactMatch schema1:Dataset,
-        dcat:Dataset,
-        bald:Container ;
     skos:inScheme brc:brc_schema .
 
 brc:Funding a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "Funding" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:awardNumber ],
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:awardTitle ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:awardNumber ],
+            owl:onProperty brc:awardURI ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:awardTitle ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:awardTitle ],
+            owl:onProperty brc:fundingOrganization ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:awardNumber ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:fundingOrganization ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
+            owl:onProperty brc:awardNumber ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:awardURI ],
         [ a owl:Restriction ;
             owl:allValuesFrom brc:BRCOrganization ;
             owl:onProperty brc:fundingOrganization ],
         [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Uriorcurie ;
+            owl:onProperty brc:awardURI ],
+        [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
             owl:onProperty brc:awardTitle ],
         [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:fundingOrganization ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:fundingOrganization ],
-        [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:awardNumber ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:awardURI ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Uriorcurie ;
-            owl:onProperty brc:awardURI ] ;
+            owl:onProperty brc:awardNumber ] ;
     skos:closeMatch schema1:Grant,
         osti:award ;
     skos:definition "Funding source for the dataset. Each item corresponds to a single award or grant." ;
@@ -497,18 +106,7 @@ brc:GeoPoint a owl:Class,
     rdfs:label "GeoPoint" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:latitude ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
             owl:onProperty brc:altitude ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:Float [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:integer ;
-                                owl:withRestrictions ( [ xsd:minInclusive -90 ] ) ] [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:integer ;
-                                owl:withRestrictions ( [ xsd:maxInclusive 90 ] ) ] ) ] ;
-            owl:onProperty brc:latitude ],
         [ a owl:Restriction ;
             owl:allValuesFrom [ a rdfs:Datatype ;
                     owl:intersectionOf ( linkml:Float [ a rdfs:Datatype ;
@@ -519,18 +117,29 @@ brc:GeoPoint a owl:Class,
             owl:onProperty brc:longitude ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
+            owl:onProperty brc:latitude ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty brc:latitude ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
             owl:onProperty brc:longitude ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:altitude ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:Float ;
             owl:onProperty brc:altitude ],
         [ a owl:Restriction ;
-            owl:minCardinality 1 ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:longitude ],
         [ a owl:Restriction ;
-            owl:minCardinality 1 ;
+            owl:allValuesFrom [ a rdfs:Datatype ;
+                    owl:intersectionOf ( linkml:Float [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive -90 ] ) ] [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 90 ] ) ] ) ] ;
             owl:onProperty brc:latitude ] ;
     skos:definition "A single geographic point, in WGS 84 decimal degrees, with an optional altitude. Mirrors the point structure of OSTI E-Link 2.0, which has latitude and longitude only." ;
     skos:exactMatch schema1:GeoCoordinates ;
@@ -540,185 +149,185 @@ brc:MediaFile a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "MediaFile" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:url ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:mime_type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:media_file_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:media_file_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:duration_seconds ],
-        [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:date_file_updated ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
             owl:onProperty brc:revision ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:file_size_bytes ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:document_page_count ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:media_type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:pdfua_part ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:revision ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:document_page_count ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:pdf_version ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:pdfa_conformance ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:checksum ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:subtitle_tracks ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:pdf_version ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:parent_media_file_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:pdfua_part ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:pdf_version ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:pdfa_conformance ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:media_source ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:pdfa_part ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:date_file_added ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:pdfa_conformance ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:media_file_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:video_tracks ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:parent_media_file_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:duration_seconds ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:pdfua_part ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:subtitle_tracks ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:pdfa_part ],
-        [ a owl:Restriction ;
             owl:allValuesFrom linkml:Datetime ;
             owl:onProperty brc:date_file_updated ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
+            owl:allValuesFrom linkml:Integer ;
             owl:onProperty brc:subtitle_tracks ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:revision ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:duration_seconds ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:mime_type ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:parent_media_file_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:duration_seconds ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:revision ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:url ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:pdfa_part ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:media_source ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:video_tracks ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:date_file_added ],
+            owl:minCardinality 0 ;
+            owl:onProperty brc:media_id ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:duration_seconds ],
+            owl:onProperty brc:video_tracks ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:file_size_bytes ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:pdf_version ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:pdf_version ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:pdfua_part ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:document_page_count ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:url ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:pdfa_part ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:parent_media_file_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:pdfa_conformance ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:media_source ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
             owl:onProperty brc:mime_type ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:media_source ],
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:file_size_bytes ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:pdf_version ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:media_file_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:media_source ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:media_type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:document_page_count ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:file_size_bytes ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:parent_media_file_id ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:media_id ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:media_type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:media_source ],
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:pdfua_part ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:pdfa_part ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:file_size_bytes ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
             owl:onProperty brc:document_page_count ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:subtitle_tracks ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:Datetime ;
             owl:onProperty brc:date_file_added ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:date_file_updated ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:checksum ],
+            owl:onProperty brc:date_file_added ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:file_size_bytes ],
+            owl:onProperty brc:mime_type ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
             owl:onProperty brc:checksum ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:parent_media_file_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:video_tracks ],
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:media_type ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
+            owl:onProperty brc:media_type ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:pdfa_part ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:url ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:duration_seconds ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:pdfua_part ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:date_file_updated ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:date_file_updated ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:pdfa_conformance ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:media_file_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:subtitle_tracks ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:Integer ;
             owl:onProperty brc:media_id ],
         [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:media_id ],
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:pdfa_conformance ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:revision ],
+            owl:onProperty brc:video_tracks ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:mime_type ] ;
+            owl:onProperty brc:date_file_added ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:media_file_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:checksum ] ;
     skos:definition "Metadata about a particular file or off-site resource associated with a dataset. This mirrors the OSTI media-file structure to preserve file-level details." ;
     skos:inScheme brc:brc_schema .
 
@@ -726,107 +335,107 @@ brc:MediaSet a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "MediaSet" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:date_added ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:access_limitations ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:document_page_count ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Datetime ;
+            owl:onProperty brc:date_added ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:mime_type ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:document_page_count ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:osti_id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:media_id ],
+        [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:media_title ],
         [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Datetime ;
+            owl:onProperty brc:date_valid_end ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:media_source ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:access_limitations ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Datetime ;
+            owl:onProperty brc:date_updated ],
+        [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:media_id ],
+            owl:onProperty brc:mime_type ],
         [ a owl:Restriction ;
             owl:allValuesFrom brc:MediaFile ;
             owl:onProperty brc:files ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:revision ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:revision ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:media_title ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:date_updated ],
-        [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:media_id ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Datetime ;
-            owl:onProperty brc:date_valid_end ],
+            owl:minCardinality 0 ;
+            owl:onProperty brc:date_updated ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:mime_type ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:osti_id ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:media_title ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:media_source ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:document_page_count ],
-        [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:date_added ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:mime_type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:date_valid_end ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:access_limitations ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:mime_type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:osti_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:document_page_count ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:access_limitations ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:mime_type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:media_source ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:document_page_count ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
             owl:onProperty brc:date_valid_end ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:date_added ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:revision ],
+            owl:onProperty brc:date_valid_end ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:files ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:osti_id ],
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:revision ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:media_id ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:date_updated ],
+            owl:onProperty brc:media_source ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:media_title ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:media_source ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:media_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Datetime ;
-            owl:onProperty brc:date_added ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:osti_id ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Datetime ;
-            owl:onProperty brc:date_updated ] ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:date_updated ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:revision ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:revision ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:document_page_count ] ;
     skos:definition "Metadata about a group of files associated with this dataset. This mirrors the OSTI media-set structure to preserve package-level details." ;
     skos:inScheme brc:brc_schema .
 
@@ -835,31 +444,31 @@ brc:OntologyAnnotation a owl:Class,
     rdfs:label "OntologyAnnotation" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:preferred_name ],
+            owl:onProperty brc:canonical_name ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:preferred_name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:term_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
+            owl:minCardinality 1 ;
             owl:onProperty brc:canonical_name ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:Uriorcurie ;
             owl:onProperty brc:term_id ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
+            owl:onProperty brc:term_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:preferred_name ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:term_id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
             owl:onProperty brc:preferred_name ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:canonical_name ],
         [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty brc:canonical_name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty brc:term_id ] ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:preferred_name ] ;
     skos:definition "A structured reference to an ontology term used to annotate a dataset. This captures both the local display name used in BRC metadata and the canonical label used by the source ontology." ;
     skos:inScheme brc:brc_schema .
 
@@ -867,13 +476,13 @@ brc:Plasmid a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "Plasmid" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:description ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:backbone ],
+            owl:minCardinality 0 ;
+            owl:onProperty brc:promoters ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
+            owl:onProperty brc:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:ori ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
@@ -882,35 +491,23 @@ brc:Plasmid a owl:Class,
             owl:minCardinality 0 ;
             owl:onProperty brc:replicates_in ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
+            owl:allValuesFrom brc:Organism ;
             owl:onProperty brc:host ],
         [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:promoters ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:ori ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:backbone ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:promoters ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:ori ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:Organism ;
-            owl:onProperty brc:replicates_in ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:host ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:id ],
+            owl:onProperty brc:host ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:ori ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:description ],
@@ -919,16 +516,28 @@ brc:Plasmid a owl:Class,
             owl:onProperty brc:selection_markers ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:selection_markers ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:backbone ],
+            owl:onProperty brc:description ],
         [ a owl:Restriction ;
             owl:allValuesFrom brc:Organism ;
-            owl:onProperty brc:host ],
+            owl:onProperty brc:replicates_in ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:id ] ;
+            owl:onProperty brc:promoters ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:backbone ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:backbone ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:selection_markers ] ;
     skos:definition "Description of plasmid or other molecular vector features." ;
     skos:inScheme brc:brc_schema .
 
@@ -936,31 +545,31 @@ brc:RelatedItem a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "RelatedItem" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:title ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:relatedItemIdentifier ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:relatedItemType ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:relatedItemType ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:relatedItemIdentifier ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Uriorcurie ;
-            owl:onProperty brc:relatedItemIdentifier ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:title ],
-        [ a owl:Restriction ;
             owl:allValuesFrom brc:CitedItemType ;
             owl:onProperty brc:relatedItemType ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
+            owl:onProperty brc:relatedItemType ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Uriorcurie ;
+            owl:onProperty brc:relatedItemIdentifier ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:title ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:relatedItemIdentifier ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:relatedItemIdentifier ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:relatedItemType ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:title ] ;
     skos:definition "A related publication or item, including cited publications." ;
     skos:inScheme brc:brc_schema .
@@ -978,30 +587,6 @@ ERO:0001660 a owl:Class,
     rdfs:label "shotgun_proteomics" ;
     dcterms:title "shotgun proteomics" ;
     rdfs:subClassOf brc:AnalysisType .
-
-IAO:0000010 a owl:Class,
-        brc:CitedItemType ;
-    rdfs:label "Software" ;
-    rdfs:subClassOf brc:CitedItemType ;
-    skos:definition "Software" .
-
-IAO:0000013 a owl:Class,
-        brc:CitedItemType ;
-    rdfs:label "JournalArticle" ;
-    rdfs:subClassOf brc:CitedItemType ;
-    skos:definition "Journal article" .
-
-IAO:0000088 a owl:Class,
-        brc:CitedItemType ;
-    rdfs:label "Report" ;
-    rdfs:subClassOf brc:CitedItemType ;
-    skos:definition "Report" .
-
-IAO:0000313 a owl:Class,
-        brc:CitedItemType ;
-    rdfs:label "Patent" ;
-    rdfs:subClassOf brc:CitedItemType ;
-    skos:definition "Patent" .
 
 MI:0004 a owl:Class,
         brc:AnalysisType ;
@@ -1055,6 +640,12 @@ schema1:Publication a owl:Class,
     rdfs:label "Preprint" ;
     rdfs:subClassOf brc:CitedItemType ;
     skos:definition "Preprint" .
+
+schema1:Thesis a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "TD" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Thesis/Dissertation" .
 
 schema1:WebApplication a owl:Class,
         brc:CitedItemType ;
@@ -1302,6 +893,514 @@ ror:05cwx3318 a owl:Class,
     rdfs:subClassOf brc:ContributorTypeCodes ;
     skos:definition "A Work Package is a recognized data product, not all of which is included in publication." .
 
+brc:Dataset a owl:Class,
+        linkml:ClassDefinition ;
+    rdfs:label "Dataset" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:abstract ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:MediaSet ;
+            owl:onProperty brc:media ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:publisher_information ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:journal_name ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:bibliographicCitation ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:licenses ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:volume ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:date ;
+            owl:onProperty brc:patent_priority_date ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:product_type_other ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:bibliographicCitation ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:issue ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:OntologyAnnotation ;
+            owl:onProperty brc:ontology_annotations ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:alert ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Uriorcurie ;
+            owl:onProperty brc:id ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:BRCEnum ;
+            owl:onProperty brc:additional_brcs ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:publication_date_text ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:publisher_information ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:geolocations ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:country_publication_code ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:conference_type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:DatasetThemeEnum ;
+            owl:onProperty brc:theme ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a rdfs:Datatype ;
+                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:string ;
+                                owl:withRestrictions ( [ xsd:pattern "^.{1,10}$" ] ) ] ) ] ;
+            owl:onProperty brc:edition ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:identifier ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:Plasmid ;
+            owl:onProperty brc:plasmid_features ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:conference_title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:product_size ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:BRCEnum ;
+            owl:onProperty brc:brc ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:DatasetTypeCodes ;
+            owl:onProperty brc:datasetType ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:languages ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:datasetType ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:relatedItem ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:product_type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a rdfs:Datatype ;
+                    owl:unionOf ( brc:AnalysisType linkml:String ) ] ;
+            owl:onProperty brc:analysisType ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:additional_brcs ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:conference_type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:abstract ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty brc:date ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:software_version ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:organizational_creators ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:date ;
+            owl:onProperty brc:patent_file_date ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:programming_languages ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:patent_assignee ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:contributors ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:id ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:patent_file_date ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:code_repository_url ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty brc:title ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:licenses ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Boolean ;
+            owl:onProperty brc:alert ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:country_publication ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:peer_reviewed_flag ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:languages ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:creator ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:description ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:country_publication ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:journal_name ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:description ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:conference_information ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:repository ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:patent_assignee ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:conference_location ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:patent_priority_date ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:ontology_annotations ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty brc:identifier ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:Geolocation ;
+            owl:onProperty brc:geolocations ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:dataset_url ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:repository ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty brc:brc ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:programming_languages ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:Organism ;
+            owl:onProperty brc:species ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a rdfs:Datatype ;
+                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:string ;
+                                owl:withRestrictions ( [ xsd:pattern "^.{1,50}$" ] ) ] ) ] ;
+            owl:onProperty brc:product_size ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:BRCOrganization ;
+            owl:onProperty brc:organizational_creators ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:alert ],
+        [ owl:unionOf ( [ a owl:Restriction ;
+                        owl:allValuesFrom owl:Thing ;
+                        owl:onProperty brc:creator ] [ a owl:Restriction ;
+                        owl:allValuesFrom owl:Thing ;
+                        owl:onProperty brc:organizational_creators ] ) ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:conference_date ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:active ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:journal_issn ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:description ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:publication_date_text ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:conference_date ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:analysisType ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:conference_title ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:media ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:journal_type ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:has_related_ids ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:software_version ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:Contributor ;
+            owl:onProperty brc:contributors ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:publisher_information ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:Funding ;
+            owl:onProperty brc:funding ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:datasetName ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:product_size ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:patent_assignee ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:Individual ;
+            owl:onProperty brc:creator ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty brc:topic ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:RelatedItem ;
+            owl:onProperty brc:relatedItem ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:issue ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:journal_license_url ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:analysisType ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:date ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:journal_license_url ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:conference_location ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:DatasetTopicEnum ;
+            owl:onProperty brc:topic ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:patent_priority_date ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:conference_date ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:journal_type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Uri ;
+            owl:onProperty brc:bibliographicCitation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:volume ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:theme ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:datasetName ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:code_repository_url ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:brc ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:category ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:conference_location ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:date ;
+            owl:onProperty brc:date ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:category ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:product_type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a rdfs:Datatype ;
+                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:string ;
+                                owl:withRestrictions ( [ xsd:pattern "^.{1,200}$" ] ) ] ) ] ;
+            owl:onProperty brc:product_type_other ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:journal_open_access_flag ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Boolean ;
+            owl:onProperty brc:active ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:peer_reviewed_flag ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:journal_license_url ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:keywords ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:journal_open_access_flag ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:keywords ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:active ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Uriorcurie ;
+            owl:onProperty brc:has_related_ids ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:journal_name ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:dataset_url ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:country_publication_code ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Uri ;
+            owl:onProperty brc:code_repository_url ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:journal_issn ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:conference_information ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:software_version ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:abstract ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:issue ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:conference_information ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:datasetType ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:plasmid_features ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:funding ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:datasetName ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:country_publication ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:journal_issn ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:conference_title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:conference_type ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Uri ;
+            owl:onProperty brc:dataset_url ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:country_publication_code ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:product_type_other ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:volume ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:patent_file_date ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:journal_open_access_flag ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:edition ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:publication_date_text ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Boolean ;
+            owl:onProperty brc:peer_reviewed_flag ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:journal_type ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:edition ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:identifier ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:species ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:RepositoryEnum ;
+            owl:onProperty brc:repository ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:ProductTypeEnum ;
+            owl:onProperty brc:product_type ] ;
+    skos:closeMatch dcat:Catalog ;
+    skos:definition "A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type slot tells them apart: a record with no product_type, or with product_type DA, is a dataset; SW is software; and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds." ;
+    skos:exactMatch schema1:Dataset,
+        dcat:Dataset,
+        bald:Container ;
+    skos:inScheme brc:brc_schema .
+
 <https://w3id.org/brc/DatasetThemeEnum#Conversion> a owl:Class,
         brc:DatasetThemeEnum ;
     rdfs:label "Conversion" ;
@@ -1505,53 +1604,38 @@ brc:Individual a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "Individual" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:email ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:primaryContact ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:orcid ],
-        [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:name ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:email ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:affiliation ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Uriorcurie ;
-            owl:onProperty brc:orcid ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:affiliations ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:IndividualRoleEnum ;
-            owl:onProperty brc:individual_roles ],
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:name ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:Boolean ;
+            owl:onProperty brc:primaryContact ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:primaryContact ],
         [ a owl:Restriction ;
             owl:allValuesFrom brc:BRCOrganization ;
             owl:onProperty brc:affiliations ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:individual_roles ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
+            owl:allValuesFrom linkml:String ;
             owl:onProperty brc:email ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:name ],
+            owl:minCardinality 0 ;
+            owl:onProperty brc:email ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:affiliation ],
+            owl:allValuesFrom linkml:Uriorcurie ;
+            owl:onProperty brc:orcid ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:IndividualRoleEnum ;
+            owl:onProperty brc:individual_roles ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:orcid ],
@@ -1559,8 +1643,23 @@ brc:Individual a owl:Class,
             owl:allValuesFrom linkml:String ;
             owl:onProperty brc:affiliation ],
         [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:primaryContact ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:orcid ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:name ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:affiliations ],
+        [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:primaryContact ] ;
+            owl:onProperty brc:affiliation ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:individual_roles ] ;
     skos:definition "An individual involved in the dataset." ;
     skos:exactMatch schema1:Person,
         osti:author ;
@@ -1583,6 +1682,60 @@ brc:Individual a owl:Class,
     rdfs:label "FirstAuthor" ;
     rdfs:subClassOf brc:IndividualRoleEnum ;
     skos:definition "An author credited as a first author. By default this is the first creator in the author list, but several creators may share this role when they are designated co-first authors." .
+
+<https://w3id.org/brc/ProductTypeEnum#AR> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "AR" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Accomplishment Report" .
+
+<https://w3id.org/brc/ProductTypeEnum#B> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "B" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Book" .
+
+<https://w3id.org/brc/ProductTypeEnum#CO> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "CO" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Conference (a conference paper, presentation, or poster)" .
+
+<https://w3id.org/brc/ProductTypeEnum#FS> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "FS" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Factsheet" .
+
+<https://w3id.org/brc/ProductTypeEnum#MI> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "MI" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Miscellaneous" .
+
+<https://w3id.org/brc/ProductTypeEnum#OT> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "OT" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Other. Describe the product in product_type_other." .
+
+<https://w3id.org/brc/ProductTypeEnum#PA> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "PA" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Patent Application" .
+
+<https://w3id.org/brc/ProductTypeEnum#PD> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "PD" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Program Document" .
+
+<https://w3id.org/brc/ProductTypeEnum#SM> a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "SM" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Software Manual. Not the same as SM (Specialized Mix) in DatasetTypeCodes." .
 
 <https://w3id.org/brc/RepositoryEnum#AmeriFlux> a owl:Class,
         brc:RepositoryEnum ;
@@ -1869,7 +2022,7 @@ brc:contributors a owl:ObjectProperty,
 brc:datasets a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "datasets" ;
-    skos:definition "List of datasets in the collection." ;
+    skos:definition "List of research products in the collection. Each entry is a dataset unless its product_type says otherwise (for example, JA for a journal article)." ;
     skos:inScheme brc:brc_schema .
 
 brc:files a owl:ObjectProperty,
@@ -1913,6 +2066,21 @@ brc:keywords a owl:ObjectProperty,
         osti:keywords ;
     skos:inScheme brc:brc_schema .
 
+brc:languages a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "languages" ;
+    skos:definition "Languages of the dataset or publication, by name or code, as given in the OSTI record." ;
+    skos:exactMatch schema1:inLanguage,
+        osti:languages ;
+    skos:inScheme brc:brc_schema .
+
+brc:licenses a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "licenses" ;
+    skos:closeMatch schema1:license ;
+    skos:definition "Licenses under which the software (product_type SW) is released, by name or SPDX identifier, as given by its source, such as DOE CODE." ;
+    skos:inScheme brc:brc_schema .
+
 brc:media a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "media" ;
@@ -1930,6 +2098,13 @@ brc:plasmid_features a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "plasmid_features" ;
     skos:definition "Description of plasmid features, if applicable. This is a multivalued field." ;
+    skos:inScheme brc:brc_schema .
+
+brc:programming_languages a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "programming_languages" ;
+    skos:closeMatch schema1:programmingLanguage ;
+    skos:definition "Programming languages the software (product_type SW) is written in, as named by its source, such as DOE CODE." ;
     skos:inScheme brc:brc_schema .
 
 brc:promoters a owl:ObjectProperty,
@@ -1986,6 +2161,12 @@ brc:topic a owl:ObjectProperty,
     skos:definition "High-level topic area for the dataset. This is specific to the BRCs and is not intended to be an exhaustive list of topics." ;
     skos:inScheme brc:brc_schema .
 
+schema1:Dataset a owl:Class,
+        brc:ProductTypeEnum ;
+    rdfs:label "DA" ;
+    rdfs:subClassOf brc:ProductTypeEnum ;
+    skos:definition "Dataset" .
+
 brc:NCBITaxID a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "NCBITaxID" ;
@@ -1996,38 +2177,38 @@ brc:Organism a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "Organism" ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:scientificName ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:NCBITaxID ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:taxon_ids ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:scientificName ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:Integer ;
+            owl:onProperty brc:NCBITaxID ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:NCBITaxID ],
+        [ a owl:Restriction ;
             owl:allValuesFrom [ a rdfs:Datatype ;
                     owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
                                 owl:onDatatype xsd:string ;
                                 owl:withRestrictions ( [ xsd:pattern "^(GOLD:G[a-z][0-9]+|IMG\\.TAXON:[0-9]+)$" ] ) ] ) ] ;
             owl:onProperty brc:taxon_ids ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:strains ],
-        [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:scientificName ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:NCBITaxID ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:strains ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:scientificName ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:scientificName ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:NCBITaxID ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty brc:NCBITaxID ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:taxon_ids ] ;
+            owl:onProperty brc:strains ] ;
     skos:definition "An organism studied in the dataset." ;
     skos:inScheme brc:brc_schema .
 
@@ -2095,7 +2276,7 @@ brc:backbone a owl:ObjectProperty,
 brc:bibliographicCitation a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "bibliographicCitation" ;
-    skos:definition "Citation for the dataset." ;
+    skos:definition "Persistent identifier for citing this dataset or publication, given as a URI. Use the DOI as a resolvable URL (https://doi.org/...) where one exists. This is not a formatted citation string. When converting to OSTI, the DOI is taken from this value. The landing page for the record belongs in dataset_url instead." ;
     skos:inScheme brc:brc_schema .
 
 brc:brc a owl:ObjectProperty,
@@ -2115,6 +2296,13 @@ brc:checksum a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "checksum" ;
     skos:definition "Checksum value for the file, if known." ;
+    skos:inScheme brc:brc_schema .
+
+brc:code_repository_url a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "code_repository_url" ;
+    skos:closeMatch schema1:codeRepository ;
+    skos:definition "URL of the public source code repository for software (product_type SW), such as a GitHub or GitLab project. The landing page for the software belongs in dataset_url." ;
     skos:inScheme brc:brc_schema .
 
 brc:conference_date a owl:ObjectProperty,
@@ -2187,13 +2375,13 @@ brc:datasetName a owl:ObjectProperty,
 brc:datasetType a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "datasetType" ;
-    skos:definition "High-level type of the main content of the dataset." ;
+    skos:definition "High-level type of the main content of the dataset. Applies only to datasets (product_type DA or absent); this is the dataset sub-type, not the product type." ;
     skos:inScheme brc:brc_schema .
 
 brc:dataset_url a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "dataset_url" ;
-    skos:definition "URL for the dataset landing page." ;
+    skos:definition "URL of the landing page for this dataset or publication: the page a person should visit to view or obtain it, such as a repository record or a journal article page. This may be the same as the resolved DOI in bibliographicCitation, or a more direct link." ;
     skos:exactMatch osti:site_url ;
     skos:inScheme brc:brc_schema .
 
@@ -2239,6 +2427,14 @@ brc:duration_seconds a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "duration_seconds" ;
     skos:definition "Duration in seconds for audio-visual media." ;
+    skos:inScheme brc:brc_schema .
+
+brc:edition a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "edition" ;
+    skos:definition "Edition of a book or other publication, if applicable." ;
+    skos:exactMatch schema1:bookEdition,
+        osti:edition ;
     skos:inScheme brc:brc_schema .
 
 brc:email a owl:ObjectProperty,
@@ -2410,6 +2606,27 @@ brc:parent_media_file_id a owl:ObjectProperty,
     skos:definition "Identifier of the parent media file, if this file is derived." ;
     skos:inScheme brc:brc_schema .
 
+brc:patent_assignee a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "patent_assignee" ;
+    skos:definition "Holder of the property rights to a patent (product_type P or PA)." ;
+    skos:exactMatch osti:patent_assignee ;
+    skos:inScheme brc:brc_schema .
+
+brc:patent_file_date a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "patent_file_date" ;
+    skos:definition "Date the patent or patent application was filed with the patent office." ;
+    skos:exactMatch osti:patent_file_date ;
+    skos:inScheme brc:brc_schema .
+
+brc:patent_priority_date a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "patent_priority_date" ;
+    skos:definition "Priority date of the patent: the filing date of the earliest application the patent claims priority from." ;
+    skos:exactMatch osti:patent_priority_date ;
+    skos:inScheme brc:brc_schema .
+
 brc:pdf_version a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "pdf_version" ;
@@ -2434,6 +2651,13 @@ brc:pdfua_part a owl:ObjectProperty,
     skos:definition "PDF/UA part number, if applicable." ;
     skos:inScheme brc:brc_schema .
 
+brc:peer_reviewed_flag a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "peer_reviewed_flag" ;
+    skos:definition "Indicates whether the work was peer reviewed, as for a journal article or conference paper. Leave empty when not known." ;
+    skos:exactMatch osti:peer_reviewed_flag ;
+    skos:inScheme brc:brc_schema .
+
 brc:preferred_name a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "preferred_name" ;
@@ -2444,6 +2668,13 @@ brc:primaryContact a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "primaryContact" ;
     skos:definition "Indicates if the individual is a primary contact." ;
+    skos:inScheme brc:brc_schema .
+
+brc:product_size a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "product_size" ;
+    skos:definition "Size of the product, such as the page count of a report, thesis, or book. Free text, up to 50 characters, as in OSTI." ;
+    skos:exactMatch osti:product_size ;
     skos:inScheme brc:brc_schema .
 
 brc:publication_date_text a owl:ObjectProperty,
@@ -2496,6 +2727,13 @@ brc:scientificName a owl:ObjectProperty,
     skos:definition "Scientific name of the organism." ;
     skos:inScheme brc:brc_schema .
 
+brc:software_version a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "software_version" ;
+    skos:closeMatch schema1:softwareVersion ;
+    skos:definition "Version of the software (product_type SW) that this record describes." ;
+    skos:inScheme brc:brc_schema .
+
 brc:subtitle_tracks a owl:ObjectProperty,
         linkml:SlotDefinition ;
     rdfs:label "subtitle_tracks" ;
@@ -2539,45 +2777,85 @@ brc:wikidata_id a owl:ObjectProperty,
     skos:definition "Wikidata identifier for the organization." ;
     skos:inScheme brc:brc_schema .
 
+IAO:0000010 a owl:Class,
+        brc:CitedItemType,
+        brc:ProductTypeEnum ;
+    rdfs:label "SW",
+        "Software" ;
+    rdfs:subClassOf brc:CitedItemType,
+        brc:ProductTypeEnum ;
+    skos:definition "Software",
+        "Software: source code or a software package, such as an entry in DOE CODE (https://www.osti.gov/doecode/). This is a BRC addition: OSTI E-Link 2.0 has no product type for software, which OSTI handles through the separate DOE CODE service. The BRC to OSTI transform keeps SW as is rather than relabel it. The public OSTI.GOV search lists DOE CODE entries with the product type name \"Software\"." ;
+    brc:osti_elink_code "false" .
+
+IAO:0000013 a owl:Class,
+        brc:CitedItemType,
+        brc:ProductTypeEnum ;
+    rdfs:label "JA",
+        "JournalArticle" ;
+    rdfs:subClassOf brc:CitedItemType,
+        brc:ProductTypeEnum ;
+    skos:definition "Journal Article",
+        "Journal article" .
+
+IAO:0000088 a owl:Class,
+        brc:CitedItemType,
+        brc:ProductTypeEnum ;
+    rdfs:label "Report",
+        "TR" ;
+    rdfs:subClassOf brc:CitedItemType,
+        brc:ProductTypeEnum ;
+    skos:definition "Report",
+        "Technical Report" .
+
+IAO:0000313 a owl:Class,
+        brc:CitedItemType,
+        brc:ProductTypeEnum ;
+    rdfs:label "P",
+        "Patent" ;
+    rdfs:subClassOf brc:CitedItemType,
+        brc:ProductTypeEnum ;
+    skos:definition "Patent" .
+
 brc:BRCOrganization a owl:Class,
         linkml:ClassDefinition ;
     rdfs:label "BRCOrganization" ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:wikidata_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty brc:parentOrganization ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:ror_identifier ;
-            owl:onProperty brc:ror_id ],
-        [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:parentOrganization ],
         [ a owl:Restriction ;
             owl:allValuesFrom linkml:String ;
             owl:onProperty brc:organizationName ],
         [ a owl:Restriction ;
-            owl:minCardinality 0 ;
+            owl:allValuesFrom brc:wikidata_identifier ;
             owl:onProperty brc:wikidata_id ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
+            owl:onProperty brc:ror_id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
             owl:onProperty brc:organizationName ],
         [ a owl:Restriction ;
-            owl:allValuesFrom brc:wikidata_identifier ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:wikidata_id ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:ror_id ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty brc:ror_id ],
+            owl:onProperty brc:organizationName ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:wikidata_id ],
         [ a owl:Restriction ;
             owl:allValuesFrom brc:BRCOrganization ;
             owl:onProperty brc:parentOrganization ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:organizationName ] ;
+            owl:onProperty brc:parentOrganization ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:ror_identifier ;
+            owl:onProperty brc:ror_id ] ;
     skos:definition "An organization involved in the dataset, such as a funder, an affiliation, or an organizational author. This may be any organization (a university, national laboratory, consortium, or agency), not only a Bioenergy Research Center. The name denotes that this is the BRC schema's model of an organization, rather than the one defined by OSTI, though the classes are similar." ;
     skos:inScheme brc:brc_schema .
 
@@ -2589,53 +2867,68 @@ brc:Geolocation a owl:Class,
                     owl:intersectionOf ( linkml:Float [ a rdfs:Datatype ;
                                 owl:onDatatype xsd:integer ;
                                 owl:withRestrictions ( [ xsd:minInclusive 0 ] ) ] ) ] ;
-            owl:onProperty brc:horizontal_accuracy ],
+            owl:onProperty brc:vertical_accuracy ],
         [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
+            owl:minCardinality 0 ;
             owl:onProperty brc:label ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom brc:GeoPoint ;
+            owl:onProperty brc:points ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:geolocation_type ],
+        [ a owl:Restriction ;
+            owl:minCardinality 0 ;
+            owl:onProperty brc:vertical_accuracy ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty brc:horizontal_accuracy ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty brc:points ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom linkml:String ;
+            owl:onProperty brc:label ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty brc:geolocation_type ],
         [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:label ],
-        [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty brc:vertical_accuracy ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom brc:GeoPoint ;
-            owl:onProperty brc:points ],
+            owl:onProperty brc:label ],
         [ a owl:Restriction ;
             owl:allValuesFrom [ a rdfs:Datatype ;
                     owl:intersectionOf ( linkml:Float [ a rdfs:Datatype ;
                                 owl:onDatatype xsd:integer ;
                                 owl:withRestrictions ( [ xsd:minInclusive 0 ] ) ] ) ] ;
-            owl:onProperty brc:vertical_accuracy ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:vertical_accuracy ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
             owl:onProperty brc:horizontal_accuracy ],
         [ a owl:Restriction ;
             owl:allValuesFrom brc:GeolocationTypeEnum ;
             owl:onProperty brc:geolocation_type ],
         [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty brc:label ],
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:horizontal_accuracy ],
         [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty brc:points ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty brc:geolocation_type ] ;
+            owl:maxCardinality 1 ;
+            owl:onProperty brc:vertical_accuracy ] ;
     skos:closeMatch schema1:Place,
         osti:Geolocation ;
     skos:definition "A geographic location associated with a dataset: a single point, a bounding box, or a polygon. Coordinates are WGS 84 decimal degrees. This mirrors the OSTI E-Link 2.0 Geolocation structure, adding optional accuracy values. Many legacy coordinates were backfilled from place names or site descriptions, so leave the accuracy slots empty when the accuracy is not known rather than guessing." ;
     skos:exactMatch dcterms:Location ;
+    skos:inScheme brc:brc_schema .
+
+brc:product_type a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "product_type" ;
+    skos:closeMatch schema1:additionalType ;
+    skos:definition "The type of research product this record describes, using the OSTI E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software, such as an entry in DOE CODE; every other value (for example, JA for a journal article or TR for a technical report) is a publication or other non-dataset product. Optional for compatibility with existing data feeds: when absent, the record is a dataset, as if DA were given. A publication may be linked to the datasets it describes, and the reverse, through relatedItem or has_related_ids." ;
+    skos:exactMatch osti:product_type ;
+    skos:inScheme brc:brc_schema .
+
+brc:product_type_other a owl:ObjectProperty,
+        linkml:SlotDefinition ;
+    rdfs:label "product_type_other" ;
+    skos:definition "Short description of the product type, required when product_type is OT (Other), for example \"Preprint\". Matches product_type_other in OSTI E-Link 2.0, which allows up to 200 characters." ;
+    skos:exactMatch osti:product_type_other ;
     skos:inScheme brc:brc_schema .
 
 brc:points a owl:ObjectProperty,
@@ -2805,6 +3098,28 @@ brc:DatasetTopicEnum a owl:Class,
         <https://w3id.org/brc/DatasetTopicEnum#Process%20Engineering>,
         <https://w3id.org/brc/DatasetTopicEnum#Unknown> .
 
+brc:ProductTypeEnum a owl:Class,
+        linkml:EnumDefinition ;
+    rdfs:label "ProductTypeEnum" ;
+    owl:unionOf ( <https://w3id.org/brc/ProductTypeEnum#AR> <https://w3id.org/brc/ProductTypeEnum#B> <https://w3id.org/brc/ProductTypeEnum#CO> schema1:Dataset <https://w3id.org/brc/ProductTypeEnum#FS> IAO:0000013 <https://w3id.org/brc/ProductTypeEnum#MI> <https://w3id.org/brc/ProductTypeEnum#OT> IAO:0000313 <https://w3id.org/brc/ProductTypeEnum#PA> <https://w3id.org/brc/ProductTypeEnum#PD> <https://w3id.org/brc/ProductTypeEnum#SM> schema1:Thesis IAO:0000088 IAO:0000010 ) ;
+    skos:definition "The type of research product a record describes. Apart from SW, the codes and their meanings match the ProductType of OSTI E-Link 2.0 (https://www.osti.gov/elink2api/). DA is a dataset; SW is software; all other codes are publications or other non-dataset products." ;
+    skos:inScheme brc:brc_schema ;
+    linkml:permissible_values IAO:0000010,
+        IAO:0000013,
+        IAO:0000088,
+        IAO:0000313,
+        schema1:Dataset,
+        schema1:Thesis,
+        <https://w3id.org/brc/ProductTypeEnum#AR>,
+        <https://w3id.org/brc/ProductTypeEnum#B>,
+        <https://w3id.org/brc/ProductTypeEnum#CO>,
+        <https://w3id.org/brc/ProductTypeEnum#FS>,
+        <https://w3id.org/brc/ProductTypeEnum#MI>,
+        <https://w3id.org/brc/ProductTypeEnum#OT>,
+        <https://w3id.org/brc/ProductTypeEnum#PA>,
+        <https://w3id.org/brc/ProductTypeEnum#PD>,
+        <https://w3id.org/brc/ProductTypeEnum#SM> .
+
 brc:ContributorTypeCodes a owl:Class,
         linkml:EnumDefinition ;
     rdfs:label "ContributorTypeCodes" ;
@@ -2885,8 +3200,15 @@ brc:RepositoryEnum a owl:Class,
 brc:brc_schema a owl:Ontology ;
     rdfs:label "brc_schema" ;
     dcterms:title "Bioenergy Research Center Data Schema" ;
-    pav:version "0.2.3" ;
-    skos:definition "This schema defines the structure for biomolecular and -omics datasets, capturing essential metadata including investigators, affiliations, data citation, organism details, analysis type, and more. These are datasets generated by the Bioenergy Research Centers (BRCs), including CABBI, CBI, GLBRC, and JBEI. CBI datasets may include legacy data produced by the BioEnergy Science Center (BESC), the predecessor project to CBI." .
+    pav:version "0.2.4" ;
+    skos:definition "This schema defines the structure for biomolecular and -omics datasets, and for related publications, capturing essential metadata including investigators, affiliations, data citation, organism details, analysis type, and more. These are datasets and publications from the Bioenergy Research Centers (BRCs), including CABBI, CBI, GLBRC, and JBEI. CBI datasets may include legacy data produced by the BioEnergy Science Center (BESC), the predecessor project to CBI." .
+
+[] rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty brc:product_type_other ;
+            owl:someValuesFrom linkml:String ] ;
+    owl:intersectionOf ( [ a owl:Restriction ;
+                owl:onProperty brc:product_type ;
+                owl:someValuesFrom linkml:String ] brc:Dataset ) .
 
 [] rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty brc:points ;

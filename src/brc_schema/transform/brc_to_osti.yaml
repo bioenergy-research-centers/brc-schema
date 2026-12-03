@@ -20,7 +20,9 @@ class_derivations:
       access_limitations:
         expr: "['UNL']"
       product_type:
-        expr: "'DA'"
+        expr: "build_osti_product_type(product_type)"
+      product_type_other:
+        populated_from: product_type_other
       osti_id:
         expr: "identifier.split('/')[-1] if identifier and 'osti.gov/biblio/' in identifier else None"
       title:
@@ -61,6 +63,20 @@ class_derivations:
         populated_from: conference_location
       conference_date:
         populated_from: conference_date
+      peer_reviewed_flag:
+        populated_from: peer_reviewed_flag
+      edition:
+        populated_from: edition
+      product_size:
+        populated_from: product_size
+      languages:
+        populated_from: languages
+      patent_assignee:
+        populated_from: patent_assignee
+      patent_file_date:
+        populated_from: patent_file_date
+      patent_priority_date:
+        populated_from: patent_priority_date
       site_ownership_code:
         populated_from: brc
         expr: "brc if brc else None"

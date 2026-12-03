@@ -1,0 +1,49 @@
+{
+  "datasets": [
+    {
+      "id": "jbei:article-bad-type",
+      "title": "Invalid product_type: ARTICLE is not an OSTI product type code",
+      "date": "2025-06-02",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "product_type": "ARTICLE",
+      "bibliographicCitation": "https://doi.org/10.9999/example.2025.0042",
+      "identifier": "https://www.osti.gov/biblio/9999002",
+      "topic": [
+        "Microbiology"
+      ],
+      "description": "Describes the proteomic response of P. putida to residual ionic liquid in switchgrass hydrolysate.",
+      "relatedItem": [
+        {
+          "title": "Proteomics of Pseudomonas putida grown on ionic-liquid-pretreated switchgrass",
+          "relatedItemType": "Dataset",
+          "relatedItemIdentifier": "https://doi.org/10.11578/9999001"
+        }
+      ],
+      "journal_name": "Journal of Example Bioenergy",
+      "journal_issn": "0000-0000",
+      "volume": "12",
+      "issue": "3",
+      "dataset_url": "https://example.org/articles/jbei-ionic-liquid-2025"
+    }
+  ]
+}

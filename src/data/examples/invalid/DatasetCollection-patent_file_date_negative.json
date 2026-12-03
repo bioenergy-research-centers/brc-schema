@@ -1,0 +1,42 @@
+{
+  "datasets": [
+    {
+      "id": "jbei:patent-bad-date",
+      "title": "Invalid patent_file_date: not a date",
+      "date": "2024-11-05",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "product_type": "P",
+      "identifier": "https://www.osti.gov/biblio/9999003",
+      "topic": [
+        "Genetic Engineering"
+      ],
+      "patent_assignee": "The Regents of the University of California",
+      "patent_file_date": "February 2023",
+      "patent_priority_date": "2022-03-01",
+      "languages": [
+        "English"
+      ],
+      "dataset_url": "https://example.org/patents/jbei-ionic-liquid-2024"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": "0.2.4",
+  "datasets": [
+    {
+      "id": "jbei:dataset-ionic-liquid-2025",
+      "title": "Proteomics of Pseudomonas putida grown on ionic-liquid-pretreated switchgrass",
+      "date": "2025-03-14",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "repository": "PRIDE",
+      "product_type": "DA",
+      "bibliographicCitation": "https://doi.org/10.11578/9999001",
+      "identifier": "JBEI_2025_014",
+      "datasetType": "ND",
+      "topic": [
+        "Microbiology",
+        "Bioenergy Production"
+      ],
+      "description": "Shotgun proteomics measurements of P. putida KT2440 grown on hydrolysate from ionic-liquid-pretreated switchgrass.",
+      "relatedItem": [
+        {
+          "title": "Ionic liquid tolerance in Pseudomonas putida",
+          "relatedItemType": "JournalArticle",
+          "relatedItemIdentifier": "https://doi.org/10.9999/example.2025.0042"
+        }
+      ],
+      "dataset_url": "https://example.org/datasets/jbei-ionic-liquid-2025"
+    },
+    {
+      "id": "jbei:article-ionic-liquid-2025",
+      "title": "Ionic liquid tolerance in Pseudomonas putida",
+      "date": "2025-06-02",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "product_type": "JA",
+      "bibliographicCitation": "https://doi.org/10.9999/example.2025.0042",
+      "identifier": "https://www.osti.gov/biblio/9999002",
+      "topic": [
+        "Microbiology"
+      ],
+      "description": "Describes the proteomic response of P. putida to residual ionic liquid in switchgrass hydrolysate.",
+      "relatedItem": [
+        {
+          "title": "Proteomics of Pseudomonas putida grown on ionic-liquid-pretreated switchgrass",
+          "relatedItemType": "Dataset",
+          "relatedItemIdentifier": "https://doi.org/10.11578/9999001"
+        }
+      ],
+      "journal_name": "Journal of Example Bioenergy",
+      "journal_issn": "0000-0000",
+      "volume": "12",
+      "issue": "3",
+      "dataset_url": "https://example.org/articles/jbei-ionic-liquid-2025",
+      "peer_reviewed_flag": true,
+      "languages": [
+        "English"
+      ],
+      "product_size": "14 pages"
+    },
+    {
+      "id": "jbei:preprint-lignin-2026",
+      "title": "Lignin-derived aromatics as carbon sources for engineered Pseudomonas",
+      "date": "2026-01-20",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "product_type": "OT",
+      "product_type_other": "Preprint",
+      "bibliographicCitation": "https://doi.org/10.9999/example.preprint.0007",
+      "identifier": "JBEI_2026_preprint_007",
+      "topic": [
+        "Genetic Engineering"
+      ],
+      "dataset_url": "https://example.org/preprints/jbei-lignin-2026"
+    },
+    {
+      "id": "jbei:patent-ionic-liquid-2024",
+      "title": "Ionic-liquid-tolerant Pseudomonas strains for conversion of switchgrass hydrolysate",
+      "date": "2024-11-05",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "product_type": "P",
+      "identifier": "https://www.osti.gov/biblio/9999003",
+      "topic": [
+        "Genetic Engineering"
+      ],
+      "patent_assignee": "The Regents of the University of California",
+      "patent_file_date": "2023-02-17",
+      "patent_priority_date": "2022-03-01",
+      "languages": [
+        "English"
+      ],
+      "dataset_url": "https://example.org/patents/jbei-ionic-liquid-2024"
+    },
+    {
+      "id": "jbei:software-ilprot-2025",
+      "title": "ILProt: proteomics analysis pipeline for ionic-liquid stress experiments",
+      "date": "2025-03-01",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "product_type": "SW",
+      "software_version": "1.2.0",
+      "bibliographicCitation": "https://doi.org/10.11578/dc.99999999.1",
+      "identifier": "https://www.osti.gov/doecode/biblio/999999",
+      "topic": [
+        "Computational Biology & Modeling"
+      ],
+      "description": "Scripts and workflows used to process the proteomics measurements in the companion dataset.",
+      "code_repository_url": "https://github.com/example-jbei/ilprot",
+      "programming_languages": [
+        "Python",
+        "R"
+      ],
+      "licenses": [
+        "BSD 3-clause \"New\" or \"Revised\" License"
+      ],
+      "relatedItem": [
+        {
+          "title": "Proteomics of Pseudomonas putida grown on ionic-liquid-pretreated switchgrass",
+          "relatedItemType": "Dataset",
+          "relatedItemIdentifier": "https://doi.org/10.11578/9999001"
+        }
+      ],
+      "dataset_url": "https://www.osti.gov/doecode/biblio/999999"
+    }
+  ]
+}

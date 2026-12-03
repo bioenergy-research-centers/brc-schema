@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    {
+      "id": "jbei:software-bad-languages",
+      "title": "Invalid programming_languages: must be a list, not a single string",
+      "date": "2025-03-01",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "product_type": "SW",
+      "software_version": "1.2.0",
+      "bibliographicCitation": "https://doi.org/10.11578/dc.99999999.1",
+      "identifier": "https://www.osti.gov/doecode/biblio/999999",
+      "topic": [
+        "Computational Biology & Modeling"
+      ],
+      "description": "Scripts and workflows used to process the proteomics measurements in the companion dataset.",
+      "code_repository_url": "https://github.com/example-jbei/ilprot",
+      "programming_languages": "Python",
+      "licenses": [
+        "BSD 3-clause \"New\" or \"Revised\" License"
+      ],
+      "relatedItem": [
+        {
+          "title": "Proteomics of Pseudomonas putida grown on ionic-liquid-pretreated switchgrass",
+          "relatedItemType": "Dataset",
+          "relatedItemIdentifier": "https://doi.org/10.11578/9999001"
+        }
+      ],
+      "dataset_url": "https://www.osti.gov/doecode/biblio/999999"
+    }
+  ]
+}
