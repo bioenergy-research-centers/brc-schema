@@ -164,6 +164,30 @@ def read_ids_from_file(file_path: Path) -> List[str]:
         ]
 
 
+def load_json_input(json_file_path: str, wrap_in_records: bool = True):
+    """
+    Load a JSON input file, optionally wrapping list data in a records container.
+
+    The same data as convert_json_to_yaml writes, but in memory: no file is written.
+
+    Args:
+        json_file_path: Path to the input JSON file
+        wrap_in_records: If True and data is a list, wraps it in {"records": [...]}
+
+    Returns:
+        The loaded (and possibly wrapped) object
+    """
+    import yaml
+
+    # yaml.safe_load also reads JSON, as convert_json_to_yaml does
+    with open(json_file_path, encoding="utf-8") as file:
+        input_obj = yaml.safe_load(file)
+
+    if wrap_in_records and isinstance(input_obj, list):
+        return {"records": input_obj}
+    return input_obj
+
+
 def convert_json_to_yaml(json_file_path: str, wrap_in_records: bool = True) -> str:
     """
     Convert a JSON file to YAML format, optionally wrapping list data in a records container.

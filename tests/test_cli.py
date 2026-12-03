@@ -1,7 +1,9 @@
 """Tests for CLI error handling."""
 
 import json
+from pathlib import Path
 
+import yaml
 from click.testing import CliRunner
 
 from brc_schema.cli import main
@@ -276,3 +278,37 @@ def test_retrieve_osti_site_warns_for_explicit_public_without_auth(tmp_path, mon
 
     assert result.exit_code == 0, result.output
     assert "No OSTI authentication provided" in result.output
+
+
+def test_transform_json_input_leaves_its_folder_unchanged(tmp_path):
+    """transform reads a JSON input without writing a YAML copy beside it."""
+    fixture = Path(__file__).parent / "fixtures" / "2439925.json"
+    input_dir = tmp_path / "input"
+    input_dir.mkdir()
+    input_file = input_dir / "2439925.json"
+    input_file.write_text(fixture.read_text(encoding="utf-8"), encoding="utf-8")
+    # A YAML file with the same base name must not be replaced
+    existing = input_dir / "2439925.yaml"
+    existing.write_text("keep: me\n", encoding="utf-8")
+    output_file = tmp_path / "out.yaml"
+
+    runner = CliRunner()
+    result = runner.invoke(
+        main, ["transform", "-T", "osti_to_brc", "-o", str(output_file), str(input_file)]
+    )
+
+    assert result.exit_code == 0, result.output
+    assert sorted(p.name for p in input_dir.iterdir()) == ["2439925.json", "2439925.yaml"]
+    assert existing.read_text(encoding="utf-8") == "keep: me\n"
+    assert yaml.safe_load(output_file.read_text(encoding="utf-8"))
+
+
+def test_transmit_osti_json_input_leaves_its_folder_unchanged(tmp_path):
+    """transmit-osti reads a JSON input without writing a YAML copy beside it."""
+    input_file = tmp_path / "invalid.json"
+    input_file.write_text(json.dumps({"foo": []}), encoding="utf-8")
+
+    result = CliRunner().invoke(main, ["transmit-osti", str(input_file)])
+
+    assert result.exit_code != 0
+    assert [p.name for p in tmp_path.iterdir()] == ["invalid.json"]
