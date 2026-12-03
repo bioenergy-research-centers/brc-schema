@@ -502,7 +502,7 @@
 
 
 <h1 id="slot-datasets">Slot: datasets</h1>
-<p><em>List of datasets in the collection.</em></p>
+<p><em>List of research products in the collection. Each entry is a dataset unless its product_type says otherwise (for example, JA for a journal article).</em></p>
 <div data-search-exclude markdown="1">
 
 
@@ -520,7 +520,7 @@ Alias: datasets
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [DatasetCollection](DatasetCollection.md) | Container class for defining a collection of datasets |  no  |
+| [DatasetCollection](DatasetCollection.md) | Container class for defining a collection of research products: datasets and ... |  no  |
 
 
 
@@ -587,7 +587,8 @@ Alias: datasets
 <details>
 
 <pre><code class="language-yaml">name: datasets
-description: List of datasets in the collection.
+description: List of research products in the collection. Each entry is a dataset
+  unless its product_type says otherwise (for example, JA for a journal article).
 from_schema: https://w3id.org/brc/brc_schema
 rank: 1000
 alias: datasets

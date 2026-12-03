@@ -502,7 +502,7 @@
 
 
 <h1 id="slot-datasettype">Slot: datasetType</h1>
-<p><em>High-level type of the main content of the dataset.</em></p>
+<p><em>High-level type of the main content of the dataset. Applies only to datasets (product_type DA or absent); this is the dataset sub-type, not the product type.</em></p>
 <div data-search-exclude markdown="1">
 
 
@@ -520,7 +520,7 @@ Alias: datasetType
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Dataset](Dataset.md) | A body of structured information describing some topic or topics of interest |  no  |
+| [Dataset](Dataset.md) | A research product from a Bioenergy Research Center, with its metadata |  no  |
 
 
 
@@ -593,7 +593,8 @@ Alias: datasetType
 <details>
 
 <pre><code class="language-yaml">name: datasetType
-description: High-level type of the main content of the dataset.
+description: High-level type of the main content of the dataset. Applies only to datasets
+  (product_type DA or absent); this is the dataset sub-type, not the product type.
 examples:
 - value: GD
 from_schema: https://w3id.org/brc/brc_schema

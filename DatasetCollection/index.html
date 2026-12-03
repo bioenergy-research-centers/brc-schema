@@ -240,7 +240,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-datasetcollection">Class: DatasetCollection</h1>
-<p><em>Container class for defining a collection of datasets.</em></p>
+<p><em>Container class for defining a collection of research products: datasets and publications. The class and its datasets slot keep their historical names for compatibility with existing data feeds.</em></p>
 <div data-search-exclude="" markdown="1">
 
 
@@ -283,7 +283,7 @@ URI: [brc:DatasetCollection](https://w3id.org/brc/DatasetCollection)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [datasets](datasets.md) | * <br/> [Dataset](Dataset.md) | List of datasets in the collection | direct |
+| [datasets](datasets.md) | * <br/> [Dataset](Dataset.md) | List of research products in the collection | direct |
 | [schema_version](schema_version.md) | 0..1 <br/> [String](String.md) | Version of the schema used for the collection | direct |
 
 
@@ -334,12 +334,15 @@ URI: [brc:DatasetCollection](https://w3id.org/brc/DatasetCollection)
 
 <details>
 <pre><code class="language-yaml">name: DatasetCollection
-description: Container class for defining a collection of datasets.
+description: 'Container class for defining a collection of research products: datasets
+  and publications. The class and its datasets slot keep their historical names for
+  compatibility with existing data feeds.'
 from_schema: https://w3id.org/brc/brc_schema
 attributes:
   datasets:
     name: datasets
-    description: List of datasets in the collection.
+    description: List of research products in the collection. Each entry is a dataset
+      unless its product_type says otherwise (for example, JA for a journal article).
     from_schema: https://w3id.org/brc/brc_schema
     rank: 1000
     domain_of:
@@ -367,12 +370,15 @@ tree_root: true
 
 <details>
 <pre><code class="language-yaml">name: DatasetCollection
-description: Container class for defining a collection of datasets.
+description: 'Container class for defining a collection of research products: datasets
+  and publications. The class and its datasets slot keep their historical names for
+  compatibility with existing data feeds.'
 from_schema: https://w3id.org/brc/brc_schema
 attributes:
   datasets:
     name: datasets
-    description: List of datasets in the collection.
+    description: List of research products in the collection. Each entry is a dataset
+      unless its product_type says otherwise (for example, JA for a journal article).
     from_schema: https://w3id.org/brc/brc_schema
     rank: 1000
     alias: datasets

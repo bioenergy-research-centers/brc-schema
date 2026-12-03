@@ -410,6 +410,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#datasets-and-publications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasets and Publications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#osti-to-xbrc" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -492,6 +503,17 @@
     <span class="md-ellipsis">
       
         Related Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doe-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOE CODE
       
     </span>
   </a>
@@ -652,6 +674,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#datasets-and-publications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasets and Publications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#osti-to-xbrc" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -740,6 +773,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#doe-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOE CODE
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -785,6 +829,26 @@ submission or update workflows:</p>
 </code></pre>
 <p>Input files may be JSON or YAML. Output format is selected from the output file
 extension.</p>
+<h2 id="datasets-and-publications">Datasets and Publications</h2>
+<p>An xBRC <code>DatasetCollection</code> can hold publications and software as well as
+datasets. Like an OSTI E-Link 2.0 record, each xBRC record says what it is in
+<code>product_type</code>, using the OSTI product type codes plus one of its own: <code>DA</code> is
+a dataset, <code>SW</code> is software (code), and every other code (<code>JA</code> for a journal
+article, <code>TR</code> for a technical report, <code>OT</code> for other, and so on) is a
+publication or other non-dataset product. OSTI E-Link has no product type for
+software, which OSTI handles through the separate DOE CODE service, so <code>SW</code> is
+an xBRC addition. <code>product_type</code> is
+optional; a record without it is a dataset. A record with <code>OT</code> must describe
+its type in <code>product_type_other</code>, such as <code>Preprint</code>.</p>
+<p>The class and list keep their names, <code>Dataset</code> and <code>datasets</code>, for
+compatibility with existing data feeds. Journal, conference, book, report, and
+patent details have their own optional fields (<code>journal_name</code>, <code>volume</code>,
+<code>conference_title</code>, <code>edition</code>, <code>product_size</code>, <code>peer_reviewed_flag</code>,
+<code>patent_assignee</code>, and so on), which apply when the record is that kind of
+product. Software records have <code>code_repository_url</code>, <code>programming_languages</code>,
+<code>licenses</code>, and <code>software_version</code>. Publications, software, and datasets can point to
+each other through <code>relatedItem</code> or <code>has_related_ids</code>. <code>datasetType</code>
+(<code>GD</code>, <code>ND</code>, ...) is the dataset sub-type and applies only to datasets.</p>
 <h2 id="osti-to-xbrc">OSTI to xBRC</h2>
 <p>The <code>osti_to_brc</code> transform expects an OSTI-style wrapper object with a
 <code>records</code> array and produces an xBRC <code>DatasetCollection</code> with <code>datasets</code>.</p>
@@ -822,6 +886,11 @@ extension.</p>
 <td><code>osti_id</code></td>
 <td><code>identifier</code></td>
 <td>Rendered as <code>https://www.osti.gov/biblio/&lt;osti_id&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>product_type</code>, <code>product_type_other</code></td>
+<td><code>product_type</code>, <code>product_type_other</code></td>
+<td>OSTI codes (<code>DA</code>, <code>JA</code>, ...) are kept; names such as <code>Journal Article</code>, as given by the public OSTI.GOV API, are converted to codes. The public API's <code>Software</code> (DOE CODE entries) becomes <code>SW</code>. Any other unrecognized type becomes <code>OT</code>, with its original text in <code>product_type_other</code>. A record with only the deprecated <code>article_type</code> is a journal article (<code>JA</code>). A record with neither is left without a type, which xBRC reads as a dataset.</td>
 </tr>
 <tr>
 <td><code>doi</code></td>
@@ -877,6 +946,21 @@ extension.</p>
 <td><code>site_url</code> or first <code>links</code> entry</td>
 <td><code>dataset_url</code></td>
 <td><code>site_url</code> is preferred.</td>
+</tr>
+<tr>
+<td><code>peer_reviewed_flag</code>, <code>edition</code>, <code>product_size</code>, <code>patent_assignee</code></td>
+<td>same names</td>
+<td>Publication fields. <code>peer_reviewed_flag</code> accepts <code>true</code>/<code>false</code> or <code>Y</code>/<code>N</code>.</td>
+</tr>
+<tr>
+<td><code>languages</code> or legacy <code>language</code></td>
+<td><code>languages</code></td>
+<td><code>languages</code> is preferred; duplicates are dropped.</td>
+</tr>
+<tr>
+<td><code>patent_file_date</code>, <code>patent_priority_date</code></td>
+<td>same names</td>
+<td>Kept as <code>YYYY-MM-DD</code>; a value that is not an ISO date is dropped.</td>
 </tr>
 <tr>
 <td><code>workflow_status</code></td>
@@ -976,6 +1060,16 @@ OSTI-style object with a <code>records</code> array.</p>
 <td>Only extracted when the identifier contains <code>osti.gov/biblio/</code>.</td>
 </tr>
 <tr>
+<td><code>product_type</code>, <code>product_type_other</code></td>
+<td><code>product_type</code>, <code>product_type_other</code></td>
+<td>Direct mapping. A record with no <code>product_type</code> is exported as <code>DA</code> (Dataset). <code>SW</code> is kept as is rather than relabeled; E-Link has no software type, and how to send software records onward is open (#154).</td>
+</tr>
+<tr>
+<td><code>peer_reviewed_flag</code>, <code>edition</code>, <code>product_size</code>, <code>languages</code>, <code>patent_assignee</code>, <code>patent_file_date</code>, <code>patent_priority_date</code></td>
+<td>same names</td>
+<td>Direct mapping of publication fields.</td>
+</tr>
+<tr>
 <td><code>bibliographicCitation</code></td>
 <td><code>doi</code></td>
 <td>Supports <code>https://doi.org/...</code> and <code>doi:...</code> forms.</td>
@@ -1040,7 +1134,7 @@ OSTI-style object with a <code>records</code> array.</p>
 <p>The transform also sets these OSTI defaults:</p>
 <ul>
 <li><code>access_limitations</code>: <code>["UNL"]</code></li>
-<li><code>product_type</code>: <code>DA</code></li>
+<li><code>product_type</code>: <code>DA</code>, when the xBRC record has no <code>product_type</code></li>
 </ul>
 <h3 id="brc-derived-osti-fields">BRC-Derived OSTI Fields</h3>
 <p>When xBRC <code>brc</code> is present, the transform emits BRC-specific OSTI metadata:</p>
@@ -1083,6 +1177,15 @@ round trip. Several fields are normalized, inferred, defaulted, or omitted.</p>
 <li><a href="../osti_elink_integration/">OSTI E-Link Integration</a></li>
 <li><a href="../update_schema/">Updating the Schema</a></li>
 </ul>
+<h2 id="doe-code">DOE CODE</h2>
+<p>Software is catalogued by DOE CODE (https://www.osti.gov/doecode/), whose API
+is separate from OSTI E-Link and has no plans to merge with it.
+<code>src/brc_schema/schema/doecode_schema.yaml</code> is a first, loose LinkML model of
+DOE CODE records, written from the public search results. There is no
+retrieval command or DOE CODE to xBRC transform yet (issue #154). A BRC entry
+in DOE CODE names the BRC among its <code>research_organizations</code> (for example,
+"Joint BioEnergy Institute (JBEI)"); its <code>site_ownership_code</code> is the host
+laboratory, such as <code>LBNL</code>.</p>
 
 
 

@@ -502,7 +502,7 @@
 
 
 <h1 id="slot-bibliographiccitation">Slot: bibliographicCitation</h1>
-<p><em>Citation for the dataset.</em></p>
+<p><em>Persistent identifier for citing this dataset or publication, given as a URI. Use the DOI as a resolvable URL (https://doi.org/...) where one exists. This is not a formatted citation string. When converting to OSTI, the DOI is taken from this value. The landing page for the record belongs in dataset_url instead.</em></p>
 <div data-search-exclude markdown="1">
 
 
@@ -520,7 +520,7 @@ Alias: bibliographicCitation
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Dataset](Dataset.md) | A body of structured information describing some topic or topics of interest |  no  |
+| [Dataset](Dataset.md) | A research product from a Bioenergy Research Center, with its metadata |  no  |
 
 
 
@@ -557,6 +557,13 @@ Alias: bibliographicCitation
 
 
 
+## Examples
+
+| Value |
+| --- |
+| https://doi.org/10.11578/2439925 |
+
+
 
 ## Identifier and Mapping Information
 
@@ -587,7 +594,12 @@ Alias: bibliographicCitation
 <details>
 
 <pre><code class="language-yaml">name: bibliographicCitation
-description: Citation for the dataset.
+description: Persistent identifier for citing this dataset or publication, given as
+  a URI. Use the DOI as a resolvable URL (https://doi.org/...) where one exists. This
+  is not a formatted citation string. When converting to OSTI, the DOI is taken from
+  this value. The landing page for the record belongs in dataset_url instead.
+examples:
+- value: https://doi.org/10.11578/2439925
 from_schema: https://w3id.org/brc/brc_schema
 rank: 1000
 slot_uri: dcterms:bibliographicCitation

@@ -240,7 +240,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-dataset">Class: Dataset</h1>
-<p><em>A body of structured information describing some topic or topics of interest. This includes metadata about the dataset.</em></p>
+<p><em>A research product from a Bioenergy Research Center, with its metadata. Most are datasets: bodies of structured information describing some topic or topics of interest. A record may instead describe a publication, such as a journal article, report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type slot tells them apart: a record with no product_type, or with product_type DA, is a dataset; SW is software; and any other product_type is a publication or other non-dataset product. The class keeps the name Dataset for compatibility with existing data feeds.</em></p>
 <div data-search-exclude="" markdown="1">
 
 
@@ -288,6 +288,8 @@ URI: [schema:Dataset](http://schema.org/Dataset)
 
 
       Dataset : category
+
+      Dataset : code_repository_url
 
       Dataset : conference_date
 
@@ -344,6 +346,8 @@ URI: [schema:Dataset](http://schema.org/Dataset)
 
       Dataset : description
 
+      Dataset : edition
+
       Dataset : funding
 
 
@@ -386,6 +390,10 @@ URI: [schema:Dataset](http://schema.org/Dataset)
 
       Dataset : keywords
 
+      Dataset : languages
+
+      Dataset : licenses
+
       Dataset : media
 
 
@@ -419,6 +427,14 @@ URI: [schema:Dataset](http://schema.org/Dataset)
 
 
 
+      Dataset : patent_assignee
+
+      Dataset : patent_file_date
+
+      Dataset : patent_priority_date
+
+      Dataset : peer_reviewed_flag
+
       Dataset : plasmid_features
 
 
@@ -429,6 +445,23 @@ URI: [schema:Dataset](http://schema.org/Dataset)
         click Plasmid href "../Plasmid/"
 
 
+
+      Dataset : product_size
+
+      Dataset : product_type
+
+
+
+
+
+        Dataset --&gt; "0..1" ProductTypeEnum : product_type
+        click ProductTypeEnum href "../ProductTypeEnum/"
+
+
+
+      Dataset : product_type_other
+
+      Dataset : programming_languages
 
       Dataset : publication_date_text
 
@@ -455,6 +488,8 @@ URI: [schema:Dataset](http://schema.org/Dataset)
         click RepositoryEnum href "../RepositoryEnum/"
 
 
+
+      Dataset : software_version
 
       Dataset : species
 
@@ -519,8 +554,10 @@ URI: [schema:Dataset](http://schema.org/Dataset)
 | [brc](brc.md) | 1 <br/> [BRCEnum](BRCEnum.md) | The primary Bioenergy Research Center affiliation | direct |
 | [additional_brcs](additional_brcs.md) | * <br/> [BRCEnum](BRCEnum.md) | Additional Bioenergy Research Center affiliations | direct |
 | [repository](repository.md) | 0..1 <br/> [RepositoryEnum](RepositoryEnum.md) | The repository where the dataset is stored | direct |
-| [bibliographicCitation](bibliographicCitation.md) | 0..1 <br/> [Uri](Uri.md) | Citation for the dataset | direct |
+| [bibliographicCitation](bibliographicCitation.md) | 0..1 <br/> [Uri](Uri.md) | Persistent identifier for citing this dataset or publication, given as a URI | direct |
 | [identifier](identifier.md) | 1 <br/> [String](String.md) | Unique identifier for the dataset | direct |
+| [product_type](product_type.md) | 0..1 <br/> [ProductTypeEnum](ProductTypeEnum.md) | The type of research product this record describes, using the OSTI E-Link 2 | direct |
+| [product_type_other](product_type_other.md) | 0..1 <br/> [String](String.md) | Short description of the product type, required when product_type is OT (Othe... | direct |
 | [has_related_ids](has_related_ids.md) | * <br/> [Uriorcurie](Uriorcurie.md) | "Related identifiers for the dataset | direct |
 | [species](species.md) | * <br/> [Organism](Organism.md) | Species information for the organism(s) studied | direct |
 | [plasmid_features](plasmid_features.md) | * <br/> [Plasmid](Plasmid.md) | Description of plasmid features, if applicable | direct |
@@ -536,7 +573,7 @@ URI: [schema:Dataset](http://schema.org/Dataset)
 | [ontology_annotations](ontology_annotations.md) | * <br/> [OntologyAnnotation](OntologyAnnotation.md) | Structured ontology term annotations that align this dataset with controlled ... | direct |
 | [datasetName](datasetName.md) | 0..1 <br/> [String](String.md) | "Name of a overall dataset to which this data entry belongs | direct |
 | [funding](funding.md) | * <br/> [Funding](Funding.md) | Funding source(s) for the dataset | direct |
-| [dataset_url](dataset_url.md) | 0..1 <br/> [Uri](Uri.md) | URL for the dataset landing page | direct |
+| [dataset_url](dataset_url.md) | 0..1 <br/> [Uri](Uri.md) | URL of the landing page for this dataset or publication: the page a person sh... | direct |
 | [issue](issue.md) | 0..1 <br/> [String](String.md) | Issue number for a journal or other venue, if applicable | direct |
 | [journal_license_url](journal_license_url.md) | 0..1 <br/> [String](String.md) | URL for information regarding the journal license | direct |
 | [journal_name](journal_name.md) | 0..1 <br/> [String](String.md) | Name of the journal publishing this information | direct |
@@ -553,6 +590,17 @@ URI: [schema:Dataset](http://schema.org/Dataset)
 | [conference_title](conference_title.md) | 0..1 <br/> [String](String.md) | Title of the conference | direct |
 | [conference_location](conference_location.md) | 0..1 <br/> [String](String.md) | Location of the conference | direct |
 | [conference_date](conference_date.md) | 0..1 <br/> [String](String.md) | Date or date range for the conference | direct |
+| [peer_reviewed_flag](peer_reviewed_flag.md) | 0..1 <br/> [Boolean](Boolean.md) | Indicates whether the work was peer reviewed, as for a journal article or con... | direct |
+| [edition](edition.md) | 0..1 <br/> [String](String.md) | Edition of a book or other publication, if applicable | direct |
+| [product_size](product_size.md) | 0..1 <br/> [String](String.md) | Size of the product, such as the page count of a report, thesis, or book | direct |
+| [languages](languages.md) | * <br/> [String](String.md) | Languages of the dataset or publication, by name or code, as given in the OST... | direct |
+| [patent_assignee](patent_assignee.md) | 0..1 <br/> [String](String.md) | Holder of the property rights to a patent (product_type P or PA) | direct |
+| [patent_file_date](patent_file_date.md) | 0..1 <br/> [date](date.md) | Date the patent or patent application was filed with the patent office | direct |
+| [patent_priority_date](patent_priority_date.md) | 0..1 <br/> [date](date.md) | Priority date of the patent: the filing date of the earliest application the ... | direct |
+| [code_repository_url](code_repository_url.md) | 0..1 <br/> [Uri](Uri.md) | URL of the public source code repository for software (product_type SW), such... | direct |
+| [programming_languages](programming_languages.md) | * <br/> [String](String.md) | Programming languages the software (product_type SW) is written in, as named ... | direct |
+| [licenses](licenses.md) | * <br/> [String](String.md) | Licenses under which the software (product_type SW) is released, by name or S... | direct |
+| [software_version](software_version.md) | 0..1 <br/> [String](String.md) | Version of the software (product_type SW) that this record describes | direct |
 | [media](media.md) | * <br/> [MediaSet](MediaSet.md) | Media bundles and file-package metadata associated with the dataset | direct |
 | [geolocations](geolocations.md) | * <br/> [Geolocation](Geolocation.md) | Geographic locations associated with the dataset, such as field sites, sampli... | direct |
 
@@ -579,6 +627,18 @@ The class must satisfy at least one of:
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
 | [DatasetCollection](DatasetCollection.md) | [datasets](datasets.md) | range | [Dataset](Dataset.md) |
+
+
+
+
+## Rules
+
+
+### 
+
+| Rule Applied | Preconditions | Postconditions | Elseconditions |
+|--------------|---------------|----------------|----------------|
+| slot_conditions |```{'product_type': {'equals_string': 'OT'}}``` |```{'product_type_other': {'required': True}}``` | |
 
 
 
@@ -646,8 +706,14 @@ id_prefixes:
 - cbi
 - glbrc
 - jbei
-description: A body of structured information describing some topic or topics of interest.
-  This includes metadata about the dataset.
+description: 'A research product from a Bioenergy Research Center, with its metadata.
+  Most are datasets: bodies of structured information describing some topic or topics
+  of interest. A record may instead describe a publication, such as a journal article,
+  report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type
+  slot tells them apart: a record with no product_type, or with product_type DA, is
+  a dataset; SW is software; and any other product_type is a publication or other
+  non-dataset product. The class keeps the name Dataset for compatibility with existing
+  data feeds.'
 from_schema: https://w3id.org/brc/brc_schema
 exact_mappings:
 - dcat:Dataset
@@ -797,7 +863,13 @@ attributes:
     range: RepositoryEnum
   bibliographicCitation:
     name: bibliographicCitation
-    description: Citation for the dataset.
+    description: Persistent identifier for citing this dataset or publication, given
+      as a URI. Use the DOI as a resolvable URL (https://doi.org/...) where one exists.
+      This is not a formatted citation string. When converting to OSTI, the DOI is
+      taken from this value. The landing page for the record belongs in dataset_url
+      instead.
+    examples:
+    - value: https://doi.org/10.11578/2439925
     from_schema: https://w3id.org/brc/brc_schema
     rank: 1000
     slot_uri: dcterms:bibliographicCitation
@@ -814,6 +886,42 @@ attributes:
     - Dataset
     range: string
     required: true
+  product_type:
+    name: product_type
+    description: 'The type of research product this record describes, using the OSTI
+      E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software,
+      such as an entry in DOE CODE; every other value (for example, JA for a journal
+      article or TR for a technical report) is a publication or other non-dataset
+      product. Optional for compatibility with existing data feeds: when absent, the
+      record is a dataset, as if DA were given. A publication may be linked to the
+      datasets it describes, and the reverse, through relatedItem or has_related_ids.'
+    examples:
+    - value: JA
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:product_type
+    close_mappings:
+    - schema:additionalType
+    rank: 1000
+    ifabsent: string(DA)
+    domain_of:
+    - Dataset
+    range: ProductTypeEnum
+  product_type_other:
+    name: product_type_other
+    description: Short description of the product type, required when product_type
+      is OT (Other), for example "Preprint". Matches product_type_other in OSTI E-Link
+      2.0, which allows up to 200 characters.
+    examples:
+    - value: Preprint
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:product_type_other
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+    pattern: ^.{1,200}$
   has_related_ids:
     name: has_related_ids
     id_prefixes:
@@ -863,7 +971,9 @@ attributes:
     - range: string
   datasetType:
     name: datasetType
-    description: High-level type of the main content of the dataset.
+    description: High-level type of the main content of the dataset. Applies only
+      to datasets (product_type DA or absent); this is the dataset sub-type, not the
+      product type.
     examples:
     - value: GD
     from_schema: https://w3id.org/brc/brc_schema
@@ -981,7 +1091,10 @@ attributes:
     multivalued: true
   dataset_url:
     name: dataset_url
-    description: URL for the dataset landing page.
+    description: 'URL of the landing page for this dataset or publication: the page
+      a person should visit to view or obtain it, such as a repository record or a
+      journal article page. This may be the same as the resolved DOI in bibliographicCitation,
+      or a more direct link.'
     from_schema: https://w3id.org/brc/brc_schema
     exact_mappings:
     - osti:site_url
@@ -1150,6 +1263,152 @@ attributes:
     domain_of:
     - Dataset
     range: string
+  peer_reviewed_flag:
+    name: peer_reviewed_flag
+    description: Indicates whether the work was peer reviewed, as for a journal article
+      or conference paper. Leave empty when not known.
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:peer_reviewed_flag
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: boolean
+  edition:
+    name: edition
+    description: Edition of a book or other publication, if applicable.
+    examples:
+    - value: '2'
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:edition
+    - schema:bookEdition
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+    pattern: ^.{1,10}$
+  product_size:
+    name: product_size
+    description: Size of the product, such as the page count of a report, thesis,
+      or book. Free text, up to 50 characters, as in OSTI.
+    examples:
+    - value: 227 pages
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:product_size
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+    pattern: ^.{1,50}$
+  languages:
+    name: languages
+    description: Languages of the dataset or publication, by name or code, as given
+      in the OSTI record.
+    examples:
+    - value: English
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:languages
+    - schema:inLanguage
+    rank: 1000
+    slot_uri: dcterms:language
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  patent_assignee:
+    name: patent_assignee
+    description: Holder of the property rights to a patent (product_type P or PA).
+    examples:
+    - value: The Regents of the University of California
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:patent_assignee
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+  patent_file_date:
+    name: patent_file_date
+    description: Date the patent or patent application was filed with the patent office.
+    examples:
+    - value: '2018-04-08'
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:patent_file_date
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: date
+  patent_priority_date:
+    name: patent_priority_date
+    description: 'Priority date of the patent: the filing date of the earliest application
+      the patent claims priority from.'
+    examples:
+    - value: '2017-07-12'
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:patent_priority_date
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: date
+  code_repository_url:
+    name: code_repository_url
+    description: URL of the public source code repository for software (product_type
+      SW), such as a GitHub or GitLab project. The landing page for the software belongs
+      in dataset_url.
+    examples:
+    - value: https://github.com/shih-lab/ADhunter
+    from_schema: https://w3id.org/brc/brc_schema
+    close_mappings:
+    - schema:codeRepository
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: uri
+  programming_languages:
+    name: programming_languages
+    description: Programming languages the software (product_type SW) is written in,
+      as named by its source, such as DOE CODE.
+    examples:
+    - value: Python
+    from_schema: https://w3id.org/brc/brc_schema
+    close_mappings:
+    - schema:programmingLanguage
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  licenses:
+    name: licenses
+    description: Licenses under which the software (product_type SW) is released,
+      by name or SPDX identifier, as given by its source, such as DOE CODE.
+    examples:
+    - value: BSD 3-clause "New" or "Revised" License
+    from_schema: https://w3id.org/brc/brc_schema
+    close_mappings:
+    - schema:license
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  software_version:
+    name: software_version
+    description: Version of the software (product_type SW) that this record describes.
+    examples:
+    - value: '2.0'
+    from_schema: https://w3id.org/brc/brc_schema
+    close_mappings:
+    - schema:softwareVersion
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
   media:
     name: media
     description: Media bundles and file-package metadata associated with the dataset.
@@ -1184,6 +1443,19 @@ attributes:
     inlined: true
     inlined_as_list: true
 class_uri: schema:Dataset
+rules:
+- preconditions:
+    slot_conditions:
+      product_type:
+        name: product_type
+        equals_string: OT
+  postconditions:
+    slot_conditions:
+      product_type_other:
+        name: product_type_other
+        required: true
+  description: A record with product_type OT (Other) must describe its type in product_type_other,
+    as OSTI E-Link 2.0 requires.
 any_of:
 - slot_conditions:
     creator:
@@ -1206,8 +1478,14 @@ id_prefixes:
 - cbi
 - glbrc
 - jbei
-description: A body of structured information describing some topic or topics of interest.
-  This includes metadata about the dataset.
+description: 'A research product from a Bioenergy Research Center, with its metadata.
+  Most are datasets: bodies of structured information describing some topic or topics
+  of interest. A record may instead describe a publication, such as a journal article,
+  report, or thesis, or software (code). As in an OSTI E-Link 2.0 record, the product_type
+  slot tells them apart: a record with no product_type, or with product_type DA, is
+  a dataset; SW is software; and any other product_type is a publication or other
+  non-dataset product. The class keeps the name Dataset for compatibility with existing
+  data feeds.'
 from_schema: https://w3id.org/brc/brc_schema
 exact_mappings:
 - dcat:Dataset
@@ -1379,7 +1657,13 @@ attributes:
     range: RepositoryEnum
   bibliographicCitation:
     name: bibliographicCitation
-    description: Citation for the dataset.
+    description: Persistent identifier for citing this dataset or publication, given
+      as a URI. Use the DOI as a resolvable URL (https://doi.org/...) where one exists.
+      This is not a formatted citation string. When converting to OSTI, the DOI is
+      taken from this value. The landing page for the record belongs in dataset_url
+      instead.
+    examples:
+    - value: https://doi.org/10.11578/2439925
     from_schema: https://w3id.org/brc/brc_schema
     rank: 1000
     slot_uri: dcterms:bibliographicCitation
@@ -1400,6 +1684,46 @@ attributes:
     - Dataset
     range: string
     required: true
+  product_type:
+    name: product_type
+    description: 'The type of research product this record describes, using the OSTI
+      E-Link 2.0 product type codes plus SW for software. DA is a dataset; SW is software,
+      such as an entry in DOE CODE; every other value (for example, JA for a journal
+      article or TR for a technical report) is a publication or other non-dataset
+      product. Optional for compatibility with existing data feeds: when absent, the
+      record is a dataset, as if DA were given. A publication may be linked to the
+      datasets it describes, and the reverse, through relatedItem or has_related_ids.'
+    examples:
+    - value: JA
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:product_type
+    close_mappings:
+    - schema:additionalType
+    rank: 1000
+    ifabsent: string(DA)
+    alias: product_type
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: ProductTypeEnum
+  product_type_other:
+    name: product_type_other
+    description: Short description of the product type, required when product_type
+      is OT (Other), for example "Preprint". Matches product_type_other in OSTI E-Link
+      2.0, which allows up to 200 characters.
+    examples:
+    - value: Preprint
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:product_type_other
+    rank: 1000
+    alias: product_type_other
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    pattern: ^.{1,200}$
   has_related_ids:
     name: has_related_ids
     id_prefixes:
@@ -1458,7 +1782,9 @@ attributes:
     - range: string
   datasetType:
     name: datasetType
-    description: High-level type of the main content of the dataset.
+    description: High-level type of the main content of the dataset. Applies only
+      to datasets (product_type DA or absent); this is the dataset sub-type, not the
+      product type.
     examples:
     - value: GD
     from_schema: https://w3id.org/brc/brc_schema
@@ -1598,7 +1924,10 @@ attributes:
     multivalued: true
   dataset_url:
     name: dataset_url
-    description: URL for the dataset landing page.
+    description: 'URL of the landing page for this dataset or publication: the page
+      a person should visit to view or obtain it, such as a repository record or a
+      journal article page. This may be the same as the resolved DOI in bibliographicCitation,
+      or a more direct link.'
     from_schema: https://w3id.org/brc/brc_schema
     exact_mappings:
     - osti:site_url
@@ -1801,6 +2130,174 @@ attributes:
     domain_of:
     - Dataset
     range: string
+  peer_reviewed_flag:
+    name: peer_reviewed_flag
+    description: Indicates whether the work was peer reviewed, as for a journal article
+      or conference paper. Leave empty when not known.
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:peer_reviewed_flag
+    rank: 1000
+    alias: peer_reviewed_flag
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: boolean
+  edition:
+    name: edition
+    description: Edition of a book or other publication, if applicable.
+    examples:
+    - value: '2'
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:edition
+    - schema:bookEdition
+    rank: 1000
+    alias: edition
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    pattern: ^.{1,10}$
+  product_size:
+    name: product_size
+    description: Size of the product, such as the page count of a report, thesis,
+      or book. Free text, up to 50 characters, as in OSTI.
+    examples:
+    - value: 227 pages
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:product_size
+    rank: 1000
+    alias: product_size
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    pattern: ^.{1,50}$
+  languages:
+    name: languages
+    description: Languages of the dataset or publication, by name or code, as given
+      in the OSTI record.
+    examples:
+    - value: English
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:languages
+    - schema:inLanguage
+    rank: 1000
+    slot_uri: dcterms:language
+    alias: languages
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  patent_assignee:
+    name: patent_assignee
+    description: Holder of the property rights to a patent (product_type P or PA).
+    examples:
+    - value: The Regents of the University of California
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:patent_assignee
+    rank: 1000
+    alias: patent_assignee
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  patent_file_date:
+    name: patent_file_date
+    description: Date the patent or patent application was filed with the patent office.
+    examples:
+    - value: '2018-04-08'
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:patent_file_date
+    rank: 1000
+    alias: patent_file_date
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: date
+  patent_priority_date:
+    name: patent_priority_date
+    description: 'Priority date of the patent: the filing date of the earliest application
+      the patent claims priority from.'
+    examples:
+    - value: '2017-07-12'
+    from_schema: https://w3id.org/brc/brc_schema
+    exact_mappings:
+    - osti:patent_priority_date
+    rank: 1000
+    alias: patent_priority_date
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: date
+  code_repository_url:
+    name: code_repository_url
+    description: URL of the public source code repository for software (product_type
+      SW), such as a GitHub or GitLab project. The landing page for the software belongs
+      in dataset_url.
+    examples:
+    - value: https://github.com/shih-lab/ADhunter
+    from_schema: https://w3id.org/brc/brc_schema
+    close_mappings:
+    - schema:codeRepository
+    rank: 1000
+    alias: code_repository_url
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: uri
+  programming_languages:
+    name: programming_languages
+    description: Programming languages the software (product_type SW) is written in,
+      as named by its source, such as DOE CODE.
+    examples:
+    - value: Python
+    from_schema: https://w3id.org/brc/brc_schema
+    close_mappings:
+    - schema:programmingLanguage
+    rank: 1000
+    alias: programming_languages
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  licenses:
+    name: licenses
+    description: Licenses under which the software (product_type SW) is released,
+      by name or SPDX identifier, as given by its source, such as DOE CODE.
+    examples:
+    - value: BSD 3-clause "New" or "Revised" License
+    from_schema: https://w3id.org/brc/brc_schema
+    close_mappings:
+    - schema:license
+    rank: 1000
+    alias: licenses
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  software_version:
+    name: software_version
+    description: Version of the software (product_type SW) that this record describes.
+    examples:
+    - value: '2.0'
+    from_schema: https://w3id.org/brc/brc_schema
+    close_mappings:
+    - schema:softwareVersion
+    rank: 1000
+    alias: software_version
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
   media:
     name: media
     description: Media bundles and file-package metadata associated with the dataset.
@@ -1839,6 +2336,19 @@ attributes:
     inlined: true
     inlined_as_list: true
 class_uri: schema:Dataset
+rules:
+- preconditions:
+    slot_conditions:
+      product_type:
+        name: product_type
+        equals_string: OT
+  postconditions:
+    slot_conditions:
+      product_type_other:
+        name: product_type_other
+        required: true
+  description: A record with product_type OT (Other) must describe its type in product_type_other,
+    as OSTI E-Link 2.0 requires.
 any_of:
 - slot_conditions:
     creator:
