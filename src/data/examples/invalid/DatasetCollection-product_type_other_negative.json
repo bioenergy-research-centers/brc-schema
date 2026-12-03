@@ -1,0 +1,37 @@
+{
+  "datasets": [
+    {
+      "id": "jbei:preprint-no-other",
+      "title": "Invalid product_type_other: OT requires product_type_other",
+      "date": "2026-01-20",
+      "creator": [
+        {
+          "name": "Morgan Ellis",
+          "email": "morgan.ellis@example.org",
+          "primaryContact": true,
+          "affiliations": [
+            {
+              "organizationName": "Joint BioEnergy Institute",
+              "ror_id": "ror:03ww55028"
+            }
+          ],
+          "orcid": "https://orcid.org/0000-0002-4455-6677",
+          "individual_roles": [
+            "FirstAuthor",
+            "CorrespondingAuthor"
+          ]
+        }
+      ],
+      "brc": "JBEI",
+      "active": true,
+      "alert": false,
+      "product_type": "OT",
+      "bibliographicCitation": "https://doi.org/10.9999/example.preprint.0007",
+      "identifier": "JBEI_2026_preprint_007",
+      "topic": [
+        "Genetic Engineering"
+      ],
+      "dataset_url": "https://example.org/preprints/jbei-lignin-2026"
+    }
+  ]
+}

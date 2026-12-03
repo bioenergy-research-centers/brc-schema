@@ -34,6 +34,25 @@ uv run brcschema transform -T brc_to_osti -o osti_records.yaml brc_datasets.yaml
 Input files may be JSON or YAML. Output format is selected from the output file
 extension.
 
+## Datasets and Publications
+
+An xBRC `DatasetCollection` can hold publications as well as datasets. Like an
+OSTI E-Link 2.0 record, each xBRC record says what it is in `product_type`,
+using the OSTI product type codes: `DA` is a dataset, and every other code
+(`JA` for a journal article, `TR` for a technical report, `OT` for other, and
+so on) is a publication or other non-dataset product. `product_type` is
+optional; a record without it is a dataset. A record with `OT` must describe
+its type in `product_type_other`, such as `Preprint`.
+
+The class and list keep their names, `Dataset` and `datasets`, for
+compatibility with existing data feeds. Journal, conference, book, report, and
+patent details have their own optional fields (`journal_name`, `volume`,
+`conference_title`, `edition`, `product_size`, `peer_reviewed_flag`,
+`patent_assignee`, and so on), which apply when the record is that kind of
+product. Publications and datasets can point to
+each other through `relatedItem` or `has_related_ids`. `datasetType`
+(`GD`, `ND`, ...) is the dataset sub-type and applies only to datasets.
+
 ## OSTI to xBRC
 
 The `osti_to_brc` transform expects an OSTI-style wrapper object with a
@@ -48,6 +67,7 @@ Key mappings include:
 | `description` | `description`, `abstract` | OSTI description is copied into both xBRC fields. |
 | `publication_date` or `entry_date` | `date` | Publication date is preferred. |
 | `osti_id` | `identifier` | Rendered as `https://www.osti.gov/biblio/<osti_id>`. |
+| `product_type`, `product_type_other` | `product_type`, `product_type_other` | OSTI codes (`DA`, `JA`, ...) are kept; names such as `Journal Article`, as given by the public OSTI.GOV API, are converted to codes. An unrecognized type, such as the public API's `Software`, becomes `OT`, with its original text in `product_type_other`. A record with only the deprecated `article_type` is a journal article (`JA`). A record with neither is left without a type, which xBRC reads as a dataset. |
 | `doi` | `bibliographicCitation` | Rendered as `https://doi.org/<doi>`. |
 | `keywords` or `subjects` | `keywords` | Comma-separated strings are split into individual keywords. |
 | `persons`, `authors` | `creator`, `contributors` | Structured `persons` are preferred; legacy author strings are fallback input. Every person affiliation is kept, in order, in `affiliations` (`name` → `organizationName`, `ror_id` → `ror:` CURIE); the deprecated `affiliation` field receives the first affiliation name. Creator order follows OSTI author order; OSTI has no author-role metadata, so roles are positional: the first author gets `individual_roles: [FirstAuthor]`, all others `[ContributingAuthor]`. `primaryContact` goes to the author matching an OSTI `CONTACT` person (by ORCID, email, or name), else the first author. |
@@ -59,6 +79,9 @@ Key mappings include:
 | `media` | `media` | OSTI media package metadata is preserved. |
 | `geolocations` | `geolocations` | Points, boxes, and polygons are kept with their labels; OSTI `type` → `geolocation_type`. A missing type is inferred from the point count (1 → POINT, 2 → BOX, 3 or more → POLYGON), and an open polygon is closed on its first point. A geolocation with an out-of-range coordinate or a point count that does not fit its type is dropped. |
 | `site_url` or first `links` entry | `dataset_url` | `site_url` is preferred. |
+| `peer_reviewed_flag`, `edition`, `product_size`, `patent_assignee` | same names | Publication fields. `peer_reviewed_flag` accepts `true`/`false` or `Y`/`N`. |
+| `languages` or legacy `language` | `languages` | `languages` is preferred; duplicates are dropped. |
+| `patent_file_date`, `patent_priority_date` | same names | Kept as `YYYY-MM-DD`; a value that is not an ISO date is dropped. |
 | `workflow_status` | `active` | `R` maps to `true`; missing status maps to `false`. |
 
 ### xBRC Affiliation
@@ -112,6 +135,8 @@ Key mappings include:
 | `description` | `description` | Direct mapping. |
 | `date` | `publication_date`, `released_to_osti_date` | The same xBRC date is used for both OSTI fields. |
 | `identifier` | `osti_id` | Only extracted when the identifier contains `osti.gov/biblio/`. |
+| `product_type`, `product_type_other` | `product_type`, `product_type_other` | Direct mapping. A record with no `product_type` is exported as `DA` (Dataset). |
+| `peer_reviewed_flag`, `edition`, `product_size`, `languages`, `patent_assignee`, `patent_file_date`, `patent_priority_date` | same names | Direct mapping of publication fields. |
 | `bibliographicCitation` | `doi` | Supports `https://doi.org/...` and `doi:...` forms. |
 | `brc` | `site_ownership_code` | Direct BRC code passthrough. |
 | `keywords` | `keywords` | Direct mapping. |
@@ -128,7 +153,7 @@ Key mappings include:
 The transform also sets these OSTI defaults:
 
 - `access_limitations`: `["UNL"]`
-- `product_type`: `DA`
+- `product_type`: `DA`, when the xBRC record has no `product_type`
 
 ### BRC-Derived OSTI Fields
 

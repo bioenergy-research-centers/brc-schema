@@ -64,3 +64,57 @@ def test_dataset_url_spaces_are_percent_encoded():
         "https://labkey.ornl.gov/CBI/Public Data/begin.view?", None
     ) == "https://labkey.ornl.gov/CBI/Public%20Data/begin.view?"
     assert build_brc_dataset_url(None, ["https://a.org/p?x=1&y=a%20b#f"]) == "https://a.org/p?x=1&y=a%20b#f"
+
+
+def test_product_type_helpers_accept_codes_and_names():
+    """OSTI product types may arrive as codes or names; unknown ones become OT."""
+    from brc_schema.transform import (
+        build_brc_product_type,
+        build_brc_product_type_other,
+        build_osti_product_type,
+    )
+
+    assert build_brc_product_type("ja") == "JA"
+    assert build_brc_product_type("Journal Article") == "JA"
+    assert build_brc_product_type("Thesis/Dissertation") == "TD"
+    assert build_brc_product_type(" Dataset ") == "DA"
+    assert build_brc_product_type("Poster") == "OT"
+    assert build_brc_product_type(None) is None
+    assert build_brc_product_type("") is None
+    # Names as the public OSTI.GOV API gives them, including HTML escapes.
+    assert build_brc_product_type("S&amp;T Accomplishment Report") == "AR"
+    assert build_brc_product_type("Software") == "OT"
+    # Older records may carry only the journal-article-only article_type.
+    assert build_brc_product_type(None, "Accepted Manuscript") == "JA"
+    assert build_brc_product_type("TR", "Accepted Manuscript") == "TR"
+
+    assert build_brc_product_type_other("Poster", None) == "Poster"
+    assert build_brc_product_type_other("Software", None) == "Software"
+    assert build_brc_product_type_other("OT", "Preprint") == "Preprint"
+    assert build_brc_product_type_other("JA", None) is None
+
+    assert build_osti_product_type(None) == "DA"
+    assert build_osti_product_type("TR") == "TR"
+
+
+def test_publication_field_helpers():
+    """Flags, languages, and optional dates are normalized from OSTI values."""
+    from brc_schema.transform import (
+        build_brc_flag,
+        build_brc_languages,
+        build_brc_optional_date,
+    )
+
+    assert build_brc_flag(True) is True
+    assert build_brc_flag("Y") is True
+    assert build_brc_flag("false") is False
+    assert build_brc_flag("") is None
+    assert build_brc_flag(None) is None
+
+    assert build_brc_languages(["English", "English"], None) == ["English"]
+    assert build_brc_languages(None, "English") == ["English"]
+    assert build_brc_languages([], []) is None
+
+    assert build_brc_optional_date("2023-02-17T00:00:00Z") == "2023-02-17"
+    assert build_brc_optional_date("7/6/2022") is None
+    assert build_brc_optional_date(None) is None

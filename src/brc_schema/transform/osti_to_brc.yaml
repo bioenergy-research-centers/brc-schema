@@ -72,6 +72,20 @@ class_derivations:
         populated_from: conference_location
       conference_date:
         populated_from: conference_date
+      peer_reviewed_flag:
+        expr: "build_brc_flag(peer_reviewed_flag)"
+      edition:
+        populated_from: edition
+      product_size:
+        populated_from: product_size
+      languages:
+        expr: "build_brc_languages(languages, language)"
+      patent_assignee:
+        populated_from: patent_assignee
+      patent_file_date:
+        expr: "build_brc_optional_date(patent_file_date)"
+      patent_priority_date:
+        expr: "build_brc_optional_date(patent_priority_date)"
       creator:
         expr: "build_brc_creators(persons, authors)"
       organizational_creators:
@@ -86,8 +100,10 @@ class_derivations:
         populated_from: media
       geolocations:
         expr: "build_brc_geolocations(geolocations)"
-      #datasetType:
-      #  populated_from: product_type
+      product_type:
+        expr: "build_brc_product_type(product_type, article_type)"
+      product_type_other:
+        expr: "build_brc_product_type_other(product_type, product_type_other)"
       dataset_url:
         expr: "build_brc_dataset_url(site_url, links)"
       active:

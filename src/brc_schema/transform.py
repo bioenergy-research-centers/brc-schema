@@ -1,5 +1,6 @@
 '''Transform OSTI metadata to BRC schema or vice-versa'''
 
+import html
 from pathlib import Path
 import re
 from urllib.parse import quote
@@ -387,6 +388,35 @@ def build_brc_date(publication_date, entry_date):
     return _normalize_date(publication_date) or _normalize_date(entry_date)
 
 
+def build_brc_optional_date(value):
+    """Return an ISO date (YYYY-MM-DD) from an OSTI date, or None.
+
+    Unlike build_brc_date, a value that is not an ISO date is dropped rather
+    than passed through, since these optional slots must hold real dates.
+    """
+    match = re.match(r"^(\d{4}-\d{2}-\d{2})", str(value).strip()) if value else None
+    return match.group(1) if match else None
+
+
+def build_brc_flag(value):
+    """Return a boolean from an OSTI flag (true/false, Y/N), or None."""
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower() if value is not None else ""
+    if text in ("true", "y", "yes", "1"):
+        return True
+    if text in ("false", "n", "no", "0"):
+        return False
+    return None
+
+
+def build_brc_languages(languages, language=None):
+    """Return the record's languages, falling back to the legacy field."""
+    values = [str(v).strip() for v in _as_list(languages) or _as_list(language)]
+    values = _dedupe([v for v in values if v])
+    return values or None
+
+
 def build_brc_value(
     site_ownership_code,
     doe_contract_number,
@@ -691,6 +721,90 @@ def build_brc_dataset_url(site_url, links):
         return _encode_url(site_url)
     link_values = [link for link in _as_list(links) if link]
     return _encode_url(link_values[0]) if link_values else None
+
+
+# OSTI E-Link 2.0 product type codes and their names. The public OSTI.GOV
+# API gives the name (e.g. "Journal Article") rather than the code, so both
+# are accepted when reading OSTI records. Public API names seen so far:
+# Journal Article, Dataset, Technical Report, Conference, Program Document,
+# Thesis/Dissertation, Book, Other, "S&amp;T Accomplishment Report" (HTML
+# escaped), and Software, which has no E-Link 2.0 code and so becomes OT.
+OSTI_PRODUCT_TYPES = {
+    "AR": "Accomplishment Report",
+    "B": "Book",
+    "CO": "Conference",
+    "DA": "Dataset",
+    "FS": "Factsheet",
+    "JA": "Journal Article",
+    "MI": "Miscellaneous",
+    "OT": "Other",
+    "P": "Patent",
+    "PA": "Patent Application",
+    "PD": "Program Document",
+    "SM": "Software Manual",
+    "TD": "Thesis/Dissertation",
+    "TR": "Technical Report",
+}
+
+_PRODUCT_TYPE_ALIASES = {
+    **{name.lower(): code for code, name in OSTI_PRODUCT_TYPES.items()},
+    "datasets": "DA",
+    "s&t accomplishment report": "AR",
+    "fact sheet": "FS",
+    "thesis": "TD",
+    "dissertation": "TD",
+}
+
+# A dataset is the default product type, matching the BRC schema, where a
+# record with no product_type is a dataset.
+DEFAULT_PRODUCT_TYPE = "DA"
+
+
+def _product_type_code(value):
+    """Return the OSTI product type code for a code or name, else None."""
+    if value is None:
+        return None
+    text = html.unescape(str(value)).strip()
+    if not text:
+        return None
+    if text.upper() in OSTI_PRODUCT_TYPES:
+        return text.upper()
+    return _PRODUCT_TYPE_ALIASES.get(text.lower())
+
+
+def build_brc_product_type(product_type, article_type=None):
+    """Build the BRC product_type code from an OSTI product type.
+
+    Accepts the OSTI code (``JA``) or name (``Journal Article``). A value
+    that matches no known type becomes ``OT`` (Other), and
+    build_brc_product_type_other keeps the original text. Older records
+    may have only the deprecated article_type, which OSTI gives only to
+    journal articles, so such a record is a journal article. Otherwise a
+    missing value stays missing, which the BRC schema reads as a dataset.
+    """
+    if product_type is None or not str(product_type).strip():
+        if article_type and str(article_type).strip():
+            return "JA"
+        return None
+    return _product_type_code(product_type) or "OT"
+
+
+def build_brc_product_type_other(product_type, product_type_other):
+    """Build the BRC product_type_other text from an OSTI record.
+
+    Keeps OSTI's product_type_other when given. When the product type itself
+    was not recognized, its original text describes the type instead.
+    """
+    if product_type_other and str(product_type_other).strip():
+        return str(product_type_other).strip()
+    if product_type and str(product_type).strip() and not _product_type_code(product_type):
+        return html.unescape(str(product_type)).strip()
+    return None
+
+
+def build_osti_product_type(product_type):
+    """Build the OSTI product_type code from a BRC record, defaulting to DA."""
+    return _product_type_code(product_type) or DEFAULT_PRODUCT_TYPE
 
 
 def build_brc_has_related_ids(
@@ -1264,11 +1378,17 @@ def _register_transform_functions():
             "build_brc_contributors": build_brc_contributors,
             "build_brc_funding": build_brc_funding,
             "build_brc_dataset_url": build_brc_dataset_url,
+            "build_brc_optional_date": build_brc_optional_date,
+            "build_brc_flag": build_brc_flag,
+            "build_brc_languages": build_brc_languages,
+            "build_brc_product_type": build_brc_product_type,
+            "build_brc_product_type_other": build_brc_product_type_other,
             "build_brc_has_related_ids": build_brc_has_related_ids,
             "build_brc_species": build_brc_species,
             "build_brc_geolocations": build_brc_geolocations,
             "build_osti_site_url": build_osti_site_url,
             "build_osti_links": build_osti_links,
+            "build_osti_product_type": build_osti_product_type,
             "build_osti_authors": build_osti_authors,
             "build_osti_persons": build_osti_persons,
             "build_osti_organizations": build_osti_organizations,
