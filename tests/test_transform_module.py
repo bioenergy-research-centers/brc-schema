@@ -83,18 +83,23 @@ def test_product_type_helpers_accept_codes_and_names():
     assert build_brc_product_type("") is None
     # Names as the public OSTI.GOV API gives them, including HTML escapes.
     assert build_brc_product_type("S&amp;T Accomplishment Report") == "AR"
-    assert build_brc_product_type("Software") == "OT"
+    # DOE CODE entries in the public API; SW is a BRC-only code.
+    assert build_brc_product_type("Software") == "SW"
+    assert build_brc_product_type("sw") == "SW"
     # Older records may carry only the journal-article-only article_type.
     assert build_brc_product_type(None, "Accepted Manuscript") == "JA"
     assert build_brc_product_type("TR", "Accepted Manuscript") == "TR"
 
     assert build_brc_product_type_other("Poster", None) == "Poster"
-    assert build_brc_product_type_other("Software", None) == "Software"
+    assert build_brc_product_type_other("Software", None) is None
+    assert build_brc_product_type_other("Grant Proposal", None) == "Grant Proposal"
     assert build_brc_product_type_other("OT", "Preprint") == "Preprint"
     assert build_brc_product_type_other("JA", None) is None
 
     assert build_osti_product_type(None) == "DA"
     assert build_osti_product_type("TR") == "TR"
+    # SW passes through so transmit-osti can skip it, not send it as DA.
+    assert build_osti_product_type("SW") == "SW"
 
 
 def test_publication_field_helpers():
@@ -118,3 +123,11 @@ def test_publication_field_helpers():
     assert build_brc_optional_date("2023-02-17T00:00:00Z") == "2023-02-17"
     assert build_brc_optional_date("7/6/2022") is None
     assert build_brc_optional_date(None) is None
+
+
+def test_brc_only_product_types_match_transmit_skip_list():
+    """transmit-osti must skip exactly the product types OSTI E-Link lacks."""
+    from brc_schema.transform import BRC_ONLY_PRODUCT_TYPES
+    from brc_schema.util.elink import BRC_ONLY_PRODUCT_TYPES as SKIPPED
+
+    assert set(BRC_ONLY_PRODUCT_TYPES) == set(SKIPPED)

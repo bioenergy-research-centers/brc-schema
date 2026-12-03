@@ -89,12 +89,12 @@ classes:
       A research product from a Bioenergy Research Center, with its
       metadata. Most are datasets: bodies of structured information
       describing some topic or topics of interest. A record may instead
-      describe a publication, such as a journal article, report, or thesis.
-      As in an OSTI E-Link 2.0 record, the product_type slot tells the two
-      apart: a record with no product_type, or with product_type DA, is a
-      dataset, and any other product_type is a publication or other
-      non-dataset product. The class keeps the name Dataset for
-      compatibility with existing data feeds.
+      describe a publication, such as a journal article, report, or thesis,
+      or software (code). As in an OSTI E-Link 2.0 record, the product_type
+      slot tells them apart: a record with no product_type, or with
+      product_type DA, is a dataset; SW is software; and any other
+      product_type is a publication or other non-dataset product. The class
+      keeps the name Dataset for compatibility with existing data feeds.
     class_uri: schema:Dataset
     exact_mappings:
       - dcat:Dataset
@@ -246,7 +246,8 @@ classes:
         range: ProductTypeEnum
         description: >-
           The type of research product this record describes, using the
-          OSTI E-Link 2.0 product type codes. DA is a dataset; every other
+          OSTI E-Link 2.0 product type codes plus SW for software. DA is a
+          dataset; SW is software, such as an entry in DOE CODE; every other
           value (for example, JA for a journal article or TR for a
           technical report) is a publication or other non-dataset product.
           Optional for compatibility with existing data feeds: when absent,
@@ -528,6 +529,46 @@ classes:
           - osti:patent_priority_date
         examples:
           - value: "2017-07-12"
+      code_repository_url:
+        range: uri
+        description: >-
+          URL of the public source code repository for software (product_type
+          SW), such as a GitHub or GitLab project. The landing page for the
+          software belongs in dataset_url.
+        close_mappings:
+          - schema:codeRepository
+        examples:
+          - value: https://github.com/shih-lab/ADhunter
+      programming_languages:
+        range: string
+        multivalued: true
+        description: >-
+          Programming languages the software (product_type SW) is written
+          in, as named by its source, such as DOE CODE.
+        close_mappings:
+          - schema:programmingLanguage
+        examples:
+          - value: Python
+      licenses:
+        range: string
+        multivalued: true
+        description: >-
+          Licenses under which the software (product_type SW) is released,
+          by name or SPDX identifier, as given by its source, such as DOE
+          CODE.
+        close_mappings:
+          - schema:license
+        examples:
+          - value: BSD 3-clause "New" or "Revised" License
+      software_version:
+        range: string
+        description: >-
+          Version of the software (product_type SW) that this record
+          describes.
+        close_mappings:
+          - schema:softwareVersion
+        examples:
+          - value: "2.0"
       media:
         range: MediaSet
         multivalued: true
@@ -1067,10 +1108,10 @@ classes:
 enums:
   ProductTypeEnum:
     description: >-
-      The type of research product a record describes. The codes and
-      their meanings match the ProductType of OSTI E-Link 2.0
-      (https://www.osti.gov/elink2api/). DA is a dataset; all other codes
-      are publications or other non-dataset products.
+      The type of research product a record describes. Apart from SW, the
+      codes and their meanings match the ProductType of OSTI E-Link 2.0
+      (https://www.osti.gov/elink2api/). DA is a dataset; SW is software;
+      all other codes are publications or other non-dataset products.
     permissible_values:
       AR:
         description: Accomplishment Report
@@ -1108,6 +1149,17 @@ enums:
       TR:
         description: Technical Report
         meaning: IAO:0000088
+      SW:
+        description: >-
+          Software: source code or a software package, such as an entry in
+          DOE CODE (https://www.osti.gov/doecode/). This is a BRC addition:
+          OSTI E-Link 2.0 has no product type for software, which OSTI
+          handles through the separate DOE CODE service, so SW records are
+          not sent to E-Link. The public OSTI.GOV search lists DOE CODE
+          entries with the product type name "Software".
+        meaning: IAO:0000010
+        annotations:
+          osti_elink_code: "false"
   AnalysisType:
     description: Type of analysis performed on the dataset.
     permissible_values:

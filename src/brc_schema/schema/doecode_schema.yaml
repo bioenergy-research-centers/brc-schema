@@ -1,0 +1,379 @@
+id: https://w3id.org/brc/doecode_schema
+name: doecode_schema
+title: LinkML schema of DOE CODE software records (stub)
+description: >-
+  A first, deliberately loose LinkML model of the software records served by
+  the public DOE CODE API (https://www.osti.gov/doecodeapi/), OSTI's service
+  for DOE-funded software. DOE CODE is separate from OSTI E-Link, with its
+  own record shape, so it gets its own schema rather than sharing
+  osti_schema.
+
+  This is a stub. It was written from the public search results on
+  2026-12-03: 500 of the 7,862 records then available, plus single-record
+  lookups. Field names and types follow what those records contained.
+  Allowed values are listed in descriptions where seen but are enforced only
+  for project_type and software_type, whose meanings were checked against
+  the records. Almost nothing is required. Tighten it once a full import of
+  BRC entries (issue #154) shows what they contain.
+
+  Endpoints verified on 2026-12-03, all public, needing no login:
+  POST https://www.osti.gov/doecodeapi/services/search with a JSON body
+  (for example {"all_fields": "Joint BioEnergy Institute", "rows": 100,
+  "start": 0}) returns a SearchResults object; GET
+  https://www.osti.gov/doecodeapi/services/search/{code_id} returns a
+  SingleRecordResult. A GET search ignores its q= parameter. The
+  services/metadata endpoints require a login.
+version: "0.0.1"
+prefixes:
+  linkml: https://w3id.org/linkml/
+  doecode: https://www.osti.gov/doecode/biblio/
+
+default_prefix: doecode
+default_range: string
+
+imports:
+  - linkml:types
+
+classes:
+  SearchResults:
+    description: >-
+      The response of the DOE CODE search endpoint: one page of matching
+      records.
+    tree_root: true
+    attributes:
+      num_found:
+        range: integer
+        description: Total number of records matching the search.
+      start:
+        range: integer
+        description: Offset of the first record on this page.
+      docs:
+        range: SoftwareRecord
+        multivalued: true
+        inlined_as_list: true
+        description: The records on this page.
+
+  SingleRecordResult:
+    description: >-
+      The response of the DOE CODE single-record endpoint
+      (services/search/{code_id}).
+    attributes:
+      metadata:
+        range: SoftwareRecord
+        inlined: true
+        description: The record.
+
+  SoftwareRecord:
+    description: >-
+      Metadata for one software project in DOE CODE.
+    attributes:
+      code_id:
+        range: integer
+        required: true
+        description: >-
+          DOE CODE identifier for the record. The record's page is
+          https://www.osti.gov/doecode/biblio/{code_id}, and the public
+          OSTI.GOV API lists it with osti_id "code-{code_id}".
+      software_title:
+        range: string
+        description: Title of the software.
+      acronym:
+        range: string
+        description: Short title or acronym.
+      description:
+        range: string
+        description: Description of the software.
+      doi:
+        range: string
+        description: >-
+          DOI of the software record, without a resolver prefix, such as
+          10.11578/dc.20251017.6.
+      release_date:
+        range: date
+        description: Date the software was released.
+      version_number:
+        range: string
+        description: Version of the software, such as 1.0.0.
+      software_type:
+        range: SoftwareTypeEnum
+        description: Whether the software is scientific or business software.
+      project_type:
+        range: ProjectTypeEnum
+        description: Whether and how the source code is openly available.
+      open_source:
+        range: boolean
+        description: >-
+          Whether the software is open source. True for project types OS and
+          ON, false for CS, in every sampled record.
+      repository_link:
+        range: string
+        description: >-
+          URL of the public source code repository. Present for project type
+          OS.
+      landing_page:
+        range: string
+        description: >-
+          URL of a landing page for software without a public repository
+          (project types ON and CS).
+      landing_contact:
+        range: string
+        description: Contact address given in place of a landing page.
+      documentation_url:
+        range: string
+        description: URL of the software's documentation.
+      proprietary_url:
+        range: string
+        description: URL of a proprietary or other license not in licenses.
+      file_name:
+        range: string
+        description: Name of an uploaded source code archive, if any.
+      programming_languages:
+        range: string
+        multivalued: true
+        description: Programming languages the software uses.
+      licenses:
+        range: string
+        multivalued: true
+        description: >-
+          Names of the licenses the software is released under, such as
+          BSD 3-clause "New" or "Revised" License.
+      keywords:
+        range: string
+        description: >-
+          Keywords as one semicolon-separated string (a single string, not a
+          list, in the sampled records).
+      project_keywords:
+        range: string
+        multivalued: true
+        description: Program or project keywords, such as SciDAC.
+      developers:
+        range: Developer
+        multivalued: true
+        inlined_as_list: true
+        description: Developers (authors) of the software, in order.
+      contributors:
+        range: Contributor
+        multivalued: true
+        inlined_as_list: true
+        description: People who contributed in a role other than developer.
+      sponsoring_organizations:
+        range: SponsoringOrganization
+        multivalued: true
+        inlined_as_list: true
+        description: Organizations that funded the work, with award numbers.
+      research_organizations:
+        range: Organization
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          Organizations where the research was done. A BRC appears here by
+          name, such as "Joint BioEnergy Institute (JBEI)"; the
+          site_ownership_code is the host laboratory (e.g. LBNL), never a
+          BRC code.
+      contributing_organizations:
+        range: Organization
+        multivalued: true
+        inlined_as_list: true
+        description: Other contributing organizations, with a contributor_type.
+      developing_organizations:
+        range: Organization
+        multivalued: true
+        inlined_as_list: true
+        description: Organizations credited with developing the software.
+      related_identifiers:
+        range: RelatedIdentifier
+        multivalued: true
+        inlined_as_list: true
+        description: Identifiers of related works, with their relation.
+      award_dois:
+        range: string
+        multivalued: true
+        description: >-
+          DOIs of awards. Empty in every sampled record, so the shape of an
+          entry is unknown.
+      site_ownership_code:
+        range: string
+        description: >-
+          Code of the DOE site that owns the record, such as LBNL or ORNL.
+      site_accession_number:
+        range: string
+        description: The owning site's own number for the software.
+      recipient_org:
+        range: string
+        description: Organization that received the submission.
+      country_of_origin:
+        range: string
+        description: Country where the software was developed.
+      other_special_requirements:
+        range: string
+        description: Other requirements for using the software.
+      comment:
+        range: string
+        description: Free-text comment on the record.
+      official_use_only:
+        range: OfficialUseOnly
+        inlined: true
+        description: >-
+          Official-use-only access details. An empty object in every sampled
+          record.
+      is_limited:
+        range: boolean
+        description: Whether access to the record is limited.
+      is_file_certified:
+        range: boolean
+        description: Whether an uploaded file has been certified.
+      date_record_added:
+        range: date
+        description: Date the record was added to DOE CODE.
+      date_record_updated:
+        range: date
+        description: Date the record was last updated.
+      last_editor:
+        range: string
+        description: Email address of the last person to edit the record.
+      links:
+        range: Link
+        multivalued: true
+        inlined_as_list: true
+        description: Links for the record, such as its citation page.
+
+  Person:
+    description: A person named on a DOE CODE record.
+    abstract: true
+    attributes:
+      first_name:
+        range: string
+      middle_name:
+        range: string
+      last_name:
+        range: string
+      email:
+        range: string
+      orcid:
+        range: string
+        description: ORCID iD, without a resolver prefix, or empty.
+      affiliations:
+        range: string
+        multivalued: true
+        description: Affiliations, as organization names.
+
+  Developer:
+    is_a: Person
+    description: A developer (author) of the software.
+
+  Contributor:
+    is_a: Person
+    description: A person who contributed in a role other than developer.
+    attributes:
+      contributor_type:
+        range: string
+        description: >-
+          The contributor's role. Values seen: ProjectMember, Researcher,
+          DataCollector, Supervisor, Editor, ProjectLeader, ContactPerson,
+          ProjectManager, Other (the same vocabulary as OSTI contributor
+          types).
+
+  Organization:
+    description: An organization named on a DOE CODE record.
+    attributes:
+      organization_name:
+        range: string
+        description: Name of the organization.
+      DOE:
+        range: boolean
+        description: Whether the organization is part of DOE.
+      contributor_type:
+        range: string
+        description: >-
+          The organization's role, on contributing and developing
+          organizations. Values seen: Developer, HostingInstitution,
+          RightsHolder, ContactPerson, Distributor, ResearchGroup, Other.
+
+  SponsoringOrganization:
+    is_a: Organization
+    description: An organization that funded the work.
+    attributes:
+      primary_award:
+        range: string
+        description: >-
+          The primary award or contract number, such as AC02-05CH11231.
+          This is often a laboratory's management contract rather than a
+          BRC award.
+      funding_identifiers:
+        range: FundingIdentifier
+        multivalued: true
+        inlined_as_list: true
+        description: Further award identifiers.
+
+  FundingIdentifier:
+    description: An award identifier from a sponsoring organization.
+    attributes:
+      identifier_type:
+        range: string
+        description: >-
+          Kind of identifier. Values seen: FWPNumber, BRCode, AwardNumber.
+      identifier_value:
+        range: string
+        description: The identifier.
+
+  RelatedIdentifier:
+    description: An identifier of a work related to the software.
+    attributes:
+      identifier_type:
+        range: string
+        description: >-
+          Kind of identifier. Values seen: DOI, URL.
+      identifier_value:
+        range: string
+        description: The identifier.
+      relation_type:
+        range: string
+        description: >-
+          How the software relates to the work (DataCite relation types).
+          Values seen: IsNewVersionOf, IsPreviousVersionOf, Documents,
+          References, Describes, IsCitedBy.
+      source:
+        range: string
+        description: Where the related identifier came from.
+
+  Link:
+    description: A link for the record.
+    attributes:
+      rel:
+        range: string
+        description: Kind of link. Only "citation" was seen.
+      href:
+        range: string
+        description: The URL.
+
+  OfficialUseOnly:
+    description: >-
+      Official-use-only access details. Always empty in the sample, so its
+      contents are not modeled yet; validation of this object is open.
+    class_uri: linkml:Any
+
+enums:
+  ProjectTypeEnum:
+    description: >-
+      Whether and how the source code is openly available. Meanings checked
+      against 500 sampled records: every OS record had a repository_link,
+      every ON record a landing_page and no repository_link, and every CS
+      record had open_source false.
+    permissible_values:
+      OS:
+        description: Open source, with a publicly available repository.
+      "ON":
+        description: Open source, with no publicly available repository.
+      CS:
+        description: Closed source.
+
+  SoftwareTypeEnum:
+    description: >-
+      Kind of software. S was on 499 of the 500 sampled records and B on
+      one; the meanings below are the usual DOE CODE ones but were not
+      confirmed from the records themselves.
+    permissible_values:
+      S:
+        description: Scientific software.
+      B:
+        description: Business software.

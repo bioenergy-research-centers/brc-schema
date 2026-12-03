@@ -728,7 +728,8 @@ def build_brc_dataset_url(site_url, links):
 # are accepted when reading OSTI records. Public API names seen so far:
 # Journal Article, Dataset, Technical Report, Conference, Program Document,
 # Thesis/Dissertation, Book, Other, "S&amp;T Accomplishment Report" (HTML
-# escaped), and Software, which has no E-Link 2.0 code and so becomes OT.
+# escaped), and Software, which has no E-Link 2.0 code (DOE CODE entries)
+# and becomes the BRC-only code SW.
 OSTI_PRODUCT_TYPES = {
     "AR": "Accomplishment Report",
     "B": "Book",
@@ -746,8 +747,16 @@ OSTI_PRODUCT_TYPES = {
     "TR": "Technical Report",
 }
 
+# Product types the BRC schema adds to OSTI's list. These records are not
+# sent to OSTI E-Link: software is handled by the separate DOE CODE service.
+BRC_ONLY_PRODUCT_TYPES = {
+    "SW": "Software",
+}
+
+BRC_PRODUCT_TYPES = {**OSTI_PRODUCT_TYPES, **BRC_ONLY_PRODUCT_TYPES}
+
 _PRODUCT_TYPE_ALIASES = {
-    **{name.lower(): code for code, name in OSTI_PRODUCT_TYPES.items()},
+    **{name.lower(): code for code, name in BRC_PRODUCT_TYPES.items()},
     "datasets": "DA",
     "s&t accomplishment report": "AR",
     "fact sheet": "FS",
@@ -767,7 +776,7 @@ def _product_type_code(value):
     text = html.unescape(str(value)).strip()
     if not text:
         return None
-    if text.upper() in OSTI_PRODUCT_TYPES:
+    if text.upper() in BRC_PRODUCT_TYPES:
         return text.upper()
     return _PRODUCT_TYPE_ALIASES.get(text.lower())
 
@@ -803,7 +812,11 @@ def build_brc_product_type_other(product_type, product_type_other):
 
 
 def build_osti_product_type(product_type):
-    """Build the OSTI product_type code from a BRC record, defaulting to DA."""
+    """Build the OSTI product_type code from a BRC record, defaulting to DA.
+
+    BRC-only codes such as SW pass through unchanged, so that transmit-osti
+    can recognize and skip those records rather than send them as datasets.
+    """
     return _product_type_code(product_type) or DEFAULT_PRODUCT_TYPE
 
 

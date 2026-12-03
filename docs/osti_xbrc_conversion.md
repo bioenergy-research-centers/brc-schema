@@ -36,11 +36,14 @@ extension.
 
 ## Datasets and Publications
 
-An xBRC `DatasetCollection` can hold publications as well as datasets. Like an
-OSTI E-Link 2.0 record, each xBRC record says what it is in `product_type`,
-using the OSTI product type codes: `DA` is a dataset, and every other code
-(`JA` for a journal article, `TR` for a technical report, `OT` for other, and
-so on) is a publication or other non-dataset product. `product_type` is
+An xBRC `DatasetCollection` can hold publications and software as well as
+datasets. Like an OSTI E-Link 2.0 record, each xBRC record says what it is in
+`product_type`, using the OSTI product type codes plus one of its own: `DA` is
+a dataset, `SW` is software (code), and every other code (`JA` for a journal
+article, `TR` for a technical report, `OT` for other, and so on) is a
+publication or other non-dataset product. OSTI E-Link has no product type for
+software, which OSTI handles through the separate DOE CODE service, so `SW` is
+an xBRC addition. `product_type` is
 optional; a record without it is a dataset. A record with `OT` must describe
 its type in `product_type_other`, such as `Preprint`.
 
@@ -49,7 +52,8 @@ compatibility with existing data feeds. Journal, conference, book, report, and
 patent details have their own optional fields (`journal_name`, `volume`,
 `conference_title`, `edition`, `product_size`, `peer_reviewed_flag`,
 `patent_assignee`, and so on), which apply when the record is that kind of
-product. Publications and datasets can point to
+product. Software records have `code_repository_url`, `programming_languages`,
+`licenses`, and `software_version`. Publications, software, and datasets can point to
 each other through `relatedItem` or `has_related_ids`. `datasetType`
 (`GD`, `ND`, ...) is the dataset sub-type and applies only to datasets.
 
@@ -67,7 +71,7 @@ Key mappings include:
 | `description` | `description`, `abstract` | OSTI description is copied into both xBRC fields. |
 | `publication_date` or `entry_date` | `date` | Publication date is preferred. |
 | `osti_id` | `identifier` | Rendered as `https://www.osti.gov/biblio/<osti_id>`. |
-| `product_type`, `product_type_other` | `product_type`, `product_type_other` | OSTI codes (`DA`, `JA`, ...) are kept; names such as `Journal Article`, as given by the public OSTI.GOV API, are converted to codes. An unrecognized type, such as the public API's `Software`, becomes `OT`, with its original text in `product_type_other`. A record with only the deprecated `article_type` is a journal article (`JA`). A record with neither is left without a type, which xBRC reads as a dataset. |
+| `product_type`, `product_type_other` | `product_type`, `product_type_other` | OSTI codes (`DA`, `JA`, ...) are kept; names such as `Journal Article`, as given by the public OSTI.GOV API, are converted to codes. The public API's `Software` (DOE CODE entries) becomes `SW`. Any other unrecognized type becomes `OT`, with its original text in `product_type_other`. A record with only the deprecated `article_type` is a journal article (`JA`). A record with neither is left without a type, which xBRC reads as a dataset. |
 | `doi` | `bibliographicCitation` | Rendered as `https://doi.org/<doi>`. |
 | `keywords` or `subjects` | `keywords` | Comma-separated strings are split into individual keywords. |
 | `persons`, `authors` | `creator`, `contributors` | Structured `persons` are preferred; legacy author strings are fallback input. Every person affiliation is kept, in order, in `affiliations` (`name` → `organizationName`, `ror_id` → `ror:` CURIE); the deprecated `affiliation` field receives the first affiliation name. Creator order follows OSTI author order; OSTI has no author-role metadata, so roles are positional: the first author gets `individual_roles: [FirstAuthor]`, all others `[ContributingAuthor]`. `primaryContact` goes to the author matching an OSTI `CONTACT` person (by ORCID, email, or name), else the first author. |
@@ -135,7 +139,7 @@ Key mappings include:
 | `description` | `description` | Direct mapping. |
 | `date` | `publication_date`, `released_to_osti_date` | The same xBRC date is used for both OSTI fields. |
 | `identifier` | `osti_id` | Only extracted when the identifier contains `osti.gov/biblio/`. |
-| `product_type`, `product_type_other` | `product_type`, `product_type_other` | Direct mapping. A record with no `product_type` is exported as `DA` (Dataset). |
+| `product_type`, `product_type_other` | `product_type`, `product_type_other` | Direct mapping. A record with no `product_type` is exported as `DA` (Dataset). `SW` is kept as is, and `transmit-osti` skips `SW` records with a warning, since E-Link has no software type. |
 | `peer_reviewed_flag`, `edition`, `product_size`, `languages`, `patent_assignee`, `patent_file_date`, `patent_priority_date` | same names | Direct mapping of publication fields. |
 | `bibliographicCitation` | `doi` | Supports `https://doi.org/...` and `doi:...` forms. |
 | `brc` | `site_ownership_code` | Direct BRC code passthrough. |
@@ -202,3 +206,14 @@ make test
 - [CLI Usage](cli.md)
 - [OSTI E-Link Integration](osti_elink_integration.md)
 - [Updating the Schema](update_schema.md)
+
+## DOE CODE
+
+Software is catalogued by DOE CODE (https://www.osti.gov/doecode/), whose API
+is separate from OSTI E-Link and has no plans to merge with it.
+`src/brc_schema/schema/doecode_schema.yaml` is a first, loose LinkML model of
+DOE CODE records, written from the public search results. There is no
+retrieval command or DOE CODE to xBRC transform yet (issue #154). A BRC entry
+in DOE CODE names the BRC among its `research_organizations` (for example,
+"Joint BioEnergy Institute (JBEI)"); its `site_ownership_code` is the host
+laboratory, such as `LBNL`.

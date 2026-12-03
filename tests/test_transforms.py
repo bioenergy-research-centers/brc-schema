@@ -1508,11 +1508,16 @@ class TestTransformations:
                 {**base, "title": "Preprint", "product_type": "OT",
                  "product_type_other": "Preprint"},
                 {**base, "title": "Untyped"},
+                {**base, "title": "Code", "product_type": "SW",
+                 "code_repository_url": "https://github.com/example/code",
+                 "programming_languages": ["Python"], "licenses": ["MIT"],
+                 "software_version": "1.0"},
             ]
         })
 
         records = result['records']
-        assert [r['product_type'] for r in records] == ['JA', 'OT', 'DA']
+        # SW is kept as is, so transmit-osti can skip it rather than send DA.
+        assert [r['product_type'] for r in records] == ['JA', 'OT', 'DA', 'SW']
         assert records[1]['product_type_other'] == 'Preprint'
         assert 'product_type_other' not in records[0]
 

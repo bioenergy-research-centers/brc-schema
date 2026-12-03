@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "code_id": 167404,
+    "site_ownership_code": "LBNL",
+    "open_source": true,
+    "repository_link": "https://github.com/shih-lab/ADhunter",
+    "project_type": "OS",
+    "software_type": "S",
+    "official_use_only": {},
+    "developers": [
+      {
+        "email": "",
+        "orcid": "",
+        "first_name": "Lucas",
+        "last_name": "Waldburger",
+        "middle_name": "",
+        "affiliations": [
+          "Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)",
+          "University of California, Berkeley (UCB)",
+          "EGSB"
+        ]
+      },
+      {
+        "email": "",
+        "orcid": "",
+        "first_name": "Patrick",
+        "last_name": "Shih",
+        "middle_name": "M.",
+        "affiliations": [
+          "Joint BioEnergy Institute (JBEI), Emeryville, CA (United States)",
+          "Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)",
+          "National Technology and Engineering Solutions of Sandia LLC (NTESS) - Sandia National Laboratories (SNL)",
+          "University of California, Berkeley (UCB)",
+          "University of California, Davis (UCD)"
+        ]
+      },
+      {
+        "email": "",
+        "orcid": "",
+        "first_name": "Max",
+        "last_name": "Staller",
+        "middle_name": "",
+        "affiliations": [
+          "University of California, Berkeley (UCB)"
+        ]
+      },
+      {
+        "email": "",
+        "orcid": "",
+        "first_name": "Angelica",
+        "last_name": "Lam",
+        "middle_name": "",
+        "affiliations": [
+          "University of California, Berkeley (UCB)"
+        ]
+      },
+      {
+        "email": "",
+        "orcid": "",
+        "first_name": "Hunter",
+        "last_name": "Nisonoff",
+        "middle_name": "",
+        "affiliations": [
+          "University of California, Berkeley (UCB)"
+        ]
+      }
+    ],
+    "contributors": [],
+    "sponsoring_organizations": [
+      {
+        "organization_name": "USDOE",
+        "funding_identifiers": [
+          {
+            "identifier_type": "AwardNumber",
+            "identifier_value": "National Science Foundation (NSF) No. 2112057"
+          },
+          {
+            "identifier_type": "AwardNumber",
+            "identifier_value": "NIH - National Institutes of Health No. R35 GM150813"
+          },
+          {
+            "identifier_type": "AwardNumber",
+            "identifier_value": "Simons Foundation No. 1018719"
+          }
+        ],
+        "primary_award": "AC02-05CH11231",
+        "DOE": true
+      }
+    ],
+    "contributing_organizations": [],
+    "research_organizations": [
+      {
+        "organization_name": "University of California, Davis (UCD)",
+        "DOE": true
+      },
+      {
+        "organization_name": "Joint BioEnergy Institute (JBEI)",
+        "DOE": true
+      },
+      {
+        "organization_name": "EGSB",
+        "DOE": true
+      },
+      {
+        "organization_name": "National Technology and Engineering Solutions of Sandia LLC (NTESS) - Sandia National Laboratories (SNL)",
+        "DOE": true
+      },
+      {
+        "organization_name": "Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)",
+        "DOE": true
+      },
+      {
+        "organization_name": "University of California, Berkeley (UCB)",
+        "DOE": true
+      }
+    ],
+    "related_identifiers": [],
+    "award_dois": [],
+    "release_date": "2025-09-29",
+    "software_title": "Activation Domain Hunter (ADhunter) v2.0",
+    "acronym": "ADhunter v2.0",
+    "doi": "10.11578/dc.20251017.6",
+    "description": "ADhunter is a software program that enables accurate identification and quantification of transcriptional activation domains. Unlike previous software, ADhunter uses protein representations from a pre-trained protein language model, model ensembling, and a training dataset from a diverse sampling of protein sequence space for state-of-the-art performance. These advantages enable improved perception of transcriptional activation domains across sequence space that can be used for mapping natural genetic circuits and engineering synthetic genetic circuits. In particular, ADhunter enables fine-tuned control of gene expression through synthetic transcription factors that can be used for complex control of cellular programs.",
+    "programming_languages": [],
+    "country_of_origin": "United States",
+    "project_keywords": [],
+    "licenses": [
+      "BSD 3-clause \"New\" or \"Revised\" License"
+    ],
+    "recipient_org": "LBNL",
+    "site_accession_number": "2025-070",
+    "date_record_added": "2025-10-17",
+    "date_record_updated": "2025-10-17",
+    "is_file_certified": false,
+    "last_editor": "",
+    "is_limited": false,
+    "links": [
+      {
+        "rel": "citation",
+        "href": "https://www.osti.gov/doecode/biblio/167404"
+      }
+    ]
+  }
+}

@@ -341,6 +341,22 @@ class TestOSTIRecordTransmitter:
         assert summary.skip_count == 0
         assert "expected dict, got NoneType" in summary.fail_records[0]["error"]
 
+    def test_post_records_skips_software_records(self, monkeypatch):
+        """Software (SW) has no OSTI E-Link product type, so it is skipped."""
+        transmitter = OSTIRecordTransmitter(dry_run=True)
+        sent = []
+        monkeypatch.setattr(
+            transmitter, "transmit_osti_record",
+            lambda record, idx: sent.append(record["title"]) or True)
+
+        summary = transmitter.post_records([
+            {"title": "Code", "product_type": "SW"},
+            {"title": "Article", "product_type": "JA"},
+        ])
+
+        assert summary.skip_count == 1
+        assert sent == ["Article"]
+
     def test_post_records_handles_non_dict_record_with_skip_filter(self):
         """Non-dict records should fail cleanly instead of crashing."""
         transmitter = OSTIRecordTransmitter(dry_run=True)
