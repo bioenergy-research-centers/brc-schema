@@ -101,11 +101,10 @@ uv run brcschema transform -T <transformation_type> -o <output_file> <input_file
 
 **Options:**
 - `-T, --tx-type`: Type of transformation. Either `osti_to_brc` or `brc_to_osti` (required)
-- `-o, --output PATH`: Output YAML file path (required)
+- `-o, --output PATH`: Output file path; `.json` gives JSON, otherwise YAML (required)
 - `--taxon-lookup / --no-taxon-lookup`: Look up organism names from keywords in NCBI Taxonomy (default: on; `osti_to_brc` only)
 - `--taxon-adapter TEXT`: oaklib adapter selector for those lookups (default: `ols:ncbitaxon`)
-- `-v, --verbose`: Enable verbose logging (can be repeated for more verbosity)
-- `-q, --quiet`: Suppress output except errors
+- Global `-v` / `-vv` (before the command name): INFO / DEBUG logging
 
 **Species and taxon identifiers:**
 
@@ -148,7 +147,6 @@ uv run brcschema retrieve-osti [OPTIONS] -o <output_file>
 - `-o, --output PATH`: Output JSON file path (required)
 - `--api-key TEXT`: OSTI API key for authentication
 - `--no-pretty`: Disable pretty-printing of JSON output
-- `-v, --verbose`: Enable verbose logging
 
 **Note:** DOIs must be in OSTI format (e.g., `10.11578/2584700`). The OSTI ID is extracted from the DOI. Non-OSTI DOIs will be skipped.
 

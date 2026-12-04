@@ -41,7 +41,7 @@ Shell-based integration checks:
 ```bash
 cd tests && ./test_formats.sh
 cd tests && ./validation_test.sh
-cd tests && ./test_skip_demo.sh
+./tests/test_skip_demo.sh   # run from the repository root
 ```
 
 Notes:

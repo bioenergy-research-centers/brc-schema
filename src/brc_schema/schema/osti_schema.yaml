@@ -670,7 +670,7 @@ classes:
           - value: "2023-07-23"
       availability:
         description: >-
-          Describes record's availibility information.
+          Describes record's availability information.
         range: string
         examples:
           - value: "Also available at https://sample.com/document/report.pdf"
@@ -1461,7 +1461,7 @@ classes:
         # readOnly: true
       status:
         description: >-
-          Indiciates current processing status for this MEDIA FILE.
+          Indicates current processing status for this MEDIA FILE.
           Other values may indicate awaiting additional processing,
           such as 'OCR', pending text processing.
         range: string
