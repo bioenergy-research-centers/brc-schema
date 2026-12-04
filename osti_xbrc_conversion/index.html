@@ -433,6 +433,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#records-from-the-public-ostigov-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records from the Public OSTI.GOV API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#xbrc-affiliation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -697,6 +708,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#records-from-the-public-ostigov-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records from the Public OSTI.GOV API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#xbrc-affiliation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -890,7 +912,7 @@ each other through <code>relatedItem</code> or <code>has_related_ids</code>. <co
 <tr>
 <td><code>product_type</code>, <code>product_type_other</code></td>
 <td><code>product_type</code>, <code>product_type_other</code></td>
-<td>OSTI codes (<code>DA</code>, <code>JA</code>, ...) are kept; names such as <code>Journal Article</code>, as given by the public OSTI.GOV API, are converted to codes. The public API's <code>Software</code> (DOE CODE entries) becomes <code>SW</code>. Any other unrecognized type becomes <code>OT</code>, with its original text in <code>product_type_other</code>. A record with only the deprecated <code>article_type</code> is a journal article (<code>JA</code>). A record with neither is left without a type, which xBRC reads as a dataset.</td>
+<td>OSTI codes (<code>DA</code>, <code>JA</code>, ...) are kept; names such as <code>Journal Article</code>, as given by the public OSTI.GOV API, are converted to codes. The public API's <code>Software</code> (DOE CODE entries) becomes <code>SW</code>. Any other unrecognized type becomes <code>OT</code>, with its original text in <code>product_type_other</code>; so does the public API's <code>Other</code>, which comes with no further description. A record with only the deprecated <code>article_type</code> is a journal article (<code>JA</code>). A record with neither is left without a type, which xBRC reads as a dataset.</td>
 </tr>
 <tr>
 <td><code>doi</code></td>
@@ -905,7 +927,7 @@ each other through <code>relatedItem</code> or <code>has_related_ids</code>. <co
 <tr>
 <td><code>persons</code>, <code>authors</code></td>
 <td><code>creator</code>, <code>contributors</code></td>
-<td>Structured <code>persons</code> are preferred; legacy author strings are fallback input. Every person affiliation is kept, in order, in <code>affiliations</code> (<code>name</code> → <code>organizationName</code>, <code>ror_id</code> → <code>ror:</code> CURIE); the deprecated <code>affiliation</code> field receives the first affiliation name. Creator order follows OSTI author order; OSTI has no author-role metadata, so roles are positional: the first author gets <code>individual_roles: [FirstAuthor]</code>, all others <code>[ContributingAuthor]</code>. <code>primaryContact</code> goes to the author matching an OSTI <code>CONTACT</code> person (by ORCID, email, or name), else the first author.</td>
+<td>Structured <code>persons</code> are preferred; legacy author strings are fallback input. In author strings from the public OSTI.GOV API (<code>Last, First [Affiliation; Affiliation] (ORCID:0000000179204708)</code>), the bracketed affiliations and the ORCID are split off the name; the ORCID becomes an <code>https://orcid.org/</code> URI. Every person affiliation is kept, in order, in <code>affiliations</code> (<code>name</code> → <code>organizationName</code>, <code>ror_id</code> → <code>ror:</code> CURIE); the deprecated <code>affiliation</code> field receives the first affiliation name. Creator order follows OSTI author order; OSTI has no author-role metadata, so roles are positional: the first author gets <code>individual_roles: [FirstAuthor]</code>, all others <code>[ContributingAuthor]</code>. <code>primaryContact</code> goes to the author matching an OSTI <code>CONTACT</code> person (by ORCID, email, or name), else the first author.</td>
 </tr>
 <tr>
 <td><code>organizations</code> with <code>type: AUTHOR</code></td>
@@ -925,7 +947,7 @@ each other through <code>relatedItem</code> or <code>has_related_ids</code>. <co
 <tr>
 <td><code>identifiers</code>, <code>related_identifiers</code>, and legacy identifier fields</td>
 <td><code>has_related_ids</code></td>
-<td>Contract numbers and taxon identifiers are excluded; BioProject URLs and IDs are normalized where possible.</td>
+<td>Contract numbers and taxon identifiers are excluded, including contract numbers the public OSTI.GOV API repeats in <code>identifier</code>; BioProject URLs and IDs are normalized where possible.</td>
 </tr>
 <tr>
 <td>taxon URLs in <code>related_identifiers</code>, and organism names in <code>keywords</code></td>
@@ -943,14 +965,34 @@ each other through <code>relatedItem</code> or <code>has_related_ids</code>. <co
 <td>Points, boxes, and polygons are kept with their labels; OSTI <code>type</code> → <code>geolocation_type</code>. A missing type is inferred from the point count (1 → POINT, 2 → BOX, 3 or more → POLYGON), and an open polygon is closed on its first point. A geolocation with an out-of-range coordinate or a point count that does not fit its type is dropped.</td>
 </tr>
 <tr>
-<td><code>site_url</code> or first <code>links</code> entry</td>
+<td><code>site_url</code> or <code>links</code></td>
 <td><code>dataset_url</code></td>
-<td><code>site_url</code> is preferred.</td>
+<td><code>site_url</code> is preferred. Otherwise the first legacy link URL, or, for public OSTI.GOV API links (<code>{"rel": ..., "href": ...}</code>), the <code>citation</code> link (the OSTI.GOV landing page).</td>
 </tr>
 <tr>
 <td><code>peer_reviewed_flag</code>, <code>edition</code>, <code>product_size</code>, <code>patent_assignee</code></td>
 <td>same names</td>
 <td>Publication fields. <code>peer_reviewed_flag</code> accepts <code>true</code>/<code>false</code> or <code>Y</code>/<code>N</code>.</td>
+</tr>
+<tr>
+<td>public API <code>format</code></td>
+<td><code>product_size</code></td>
+<td>Used only when there is no <code>product_size</code> and <code>format</code> is a size (<code>23 p.</code>, <code>79.17 MB</code>), not a page range or article number (<code>15195-15204</code>, <code>e2024JF007855</code>).</td>
+</tr>
+<tr>
+<td>public API <code>assignee</code></td>
+<td><code>patent_assignee</code></td>
+<td>Used when there is no <code>patent_assignee</code>.</td>
+</tr>
+<tr>
+<td>public API <code>availability</code></td>
+<td><code>code_repository_url</code></td>
+<td>The <code>Repository Link:</code> URL of a DOE CODE entry.</td>
+</tr>
+<tr>
+<td>public API <code>rights</code></td>
+<td><code>licenses</code></td>
+<td>Software only; several licenses are separated by semicolons. For patents, <code>rights</code> names the rights holder and is not mapped.</td>
 </tr>
 <tr>
 <td><code>languages</code> or legacy <code>language</code></td>
@@ -969,6 +1011,21 @@ each other through <code>relatedItem</code> or <code>has_related_ids</code>. <co
 </tr>
 </tbody>
 </table>
+<h3 id="records-from-the-public-ostigov-api">Records from the Public OSTI.GOV API</h3>
+<p><code>retrieve-osti-site</code> can read the public OSTI.GOV API
+(<code>https://www.osti.gov/api/v1/records</code>), and uses only it when no OSTI
+credentials are given. Its records use most of the legacy E-Link field names
+(<code>authors</code>, <code>contract_number</code>, <code>language</code>, <code>links</code>, <code>research_orgs</code>, ...),
+plus a few of its own (<code>format</code>, <code>rights</code>, <code>doe_code_id</code>,
+<code>nondoe_contract_number</code>, ...). <code>osti_schema.yaml</code> defines all of them, so
+these records transform as retrieved; the rows above marked "public API"
+show which of them are mapped. DOE CODE software entries appear with an
+<code>osti_id</code> such as <code>code-167404</code> and product type <code>Software</code>.</p>
+<p>Public records do not fully validate against <code>osti_schema.yaml</code>: they lack
+fields E-Link requires on submission (such as <code>access_limitations</code>), give
+product type names rather than codes, give <code>osti_id</code> as a string, and give
+single strings for some list fields (<code>language</code>, <code>identifier</code>,
+<code>report_number</code>, <code>other_number</code>). The transform accepts all of these.</p>
 <h3 id="xbrc-affiliation">xBRC Affiliation</h3>
 <p>The xBRC <code>brc</code> field is derived from OSTI metadata in this order:</p>
 <ol>
