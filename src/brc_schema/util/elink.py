@@ -287,7 +287,12 @@ class OSTIRecordRetriever:
         rows: int = 500,
         limit: Optional[int] = None,
     ) -> tuple[list[dict], dict]:
-        """Query public OSTI.GOV records using legacy-shaped public record fields."""
+        """Query public OSTI.GOV records.
+
+        Public records use mostly legacy E-Link field names, plus a few of
+        their own; osti_schema models all of them, so the records are kept
+        as returned and transform as they are.
+        """
         params = {
             "site_ownership_code": site_code,
             "rows": rows,
