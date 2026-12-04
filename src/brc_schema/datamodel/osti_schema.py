@@ -1,9 +1,9 @@
 # Auto generated from osti_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-06-22T16:46:13
+# Generation date: 2026-12-03T16:45:38
 # Schema: osti_schema
 #
 # id: https://w3id.org/brc/osti_schema
-# description: This schema is a LinkML representation of the OSTI Submission Metadata schema, as described here: https://www.osti.gov/elink2api/ and here: https://www.osti.gov/elink2api/record-schema OSTI uses the E-Link API infrastructure. This schema corresponds to the E-Link 2.0 API (2.13.0). It also contains some deprecated fields to support backward compatibility with older records (e.g., article_type has been replaced by product_type, but some records still use the former).
+# description: This schema is a LinkML representation of OSTI record metadata. It is a single model of records from the OSTI interfaces in use: the E-Link 2.0 API (version 2.16.0), described here: https://www.osti.gov/elink2api/ and here: https://www.osti.gov/elink2api/record-schema the legacy E-Link 1 API, whose deprecated fields are kept for backward compatibility with older records (e.g., article_type has been replaced by product_type, but some records still use the former); and the public OSTI.GOV API, described here: https://www.osti.gov/api/v1/docs which uses many of the legacy field names and adds a few of its own. Fields given by only one interface say so in their descriptions.
 # license: https://creativecommons.org/publicdomain/zero/1.0/
 
 import dataclasses
@@ -60,7 +60,7 @@ from linkml_runtime.linkml_model.types import Boolean, Date, Datetime, Float, In
 from linkml_runtime.utils.metamodelcore import Bool, XSDDate, XSDDateTime
 
 metamodel_version = "1.7.0"
-version = "2.13.0"
+version = "2.16.0"
 
 # Namespaces
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
@@ -87,12 +87,10 @@ class Records(YAMLRoot):
     class_name: ClassVar[str] = "records"
     class_model_uri: ClassVar[URIRef] = OSTI.Records
 
-    records: Optional[Union[Union[int, RecordOstiId], list[Union[int, RecordOstiId]]]] = empty_list()
+    records: Optional[Union[dict[Union[int, RecordOstiId], Union[dict, "Record"]], list[Union[dict, "Record"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.records, list):
-            self.records = [self.records] if self.records is not None else []
-        self.records = [v if isinstance(v, RecordOstiId) else RecordOstiId(v) for v in self.records]
+        self._normalize_inlined_as_list(slot_name="records", slot_type=Record, key_name="osti_id", keyed=True)
 
         super().__post_init__(**kwargs)
 
@@ -126,6 +124,8 @@ class Record(YAMLRoot):
     cui_basic_categories: Optional[Union[str, list[str]]] = empty_list()
     cui_specified_categories: Optional[Union[str, list[str]]] = empty_list()
     cui_limited_dissemination_controls: Optional[Union[str, list[str]]] = empty_list()
+    cui_rel_to: Optional[str] = None
+    cui_display_only: Optional[str] = None
     added_by: Optional[int] = None
     added_by_email: Optional[str] = None
     added_by_name: Optional[str] = None
@@ -224,7 +224,7 @@ class Record(YAMLRoot):
     entry_date: Optional[Union[str, XSDDateTime]] = None
     identifier: Optional[Union[str, list[str]]] = empty_list()
     language: Optional[Union[str, list[str]]] = empty_list()
-    links: Optional[Union[str, list[str]]] = empty_list()
+    links: Optional[Union[Union[dict, "Any"], list[Union[dict, "Any"]]]] = empty_list()
     other_identifiers: Optional[Union[str, list[str]]] = empty_list()
     other_number: Optional[Union[str, list[str]]] = empty_list()
     report_number: Optional[Union[str, list[str]]] = empty_list()
@@ -236,6 +236,19 @@ class Record(YAMLRoot):
     journal_volume: Optional[str] = None
     publisher: Optional[str] = None
     relation: Optional[str] = None
+    application_number: Optional[str] = None
+    assignee: Optional[str] = None
+    contributing_org: Optional[str] = None
+    doe_code_id: Optional[str] = None
+    format: Optional[str] = None
+    journal_sunset_date: Optional[str] = None
+    nondoe_contract_number: Optional[str] = None
+    nsa_number: Optional[str] = None
+    patent_number: Optional[str] = None
+    rights: Optional[str] = None
+    sbir_sttr_flag: Optional[str] = None
+    sbir_sttr_release_date: Optional[str] = None
+    software_project_type: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.osti_id):
@@ -298,6 +311,12 @@ class Record(YAMLRoot):
         if not isinstance(self.cui_limited_dissemination_controls, list):
             self.cui_limited_dissemination_controls = [self.cui_limited_dissemination_controls] if self.cui_limited_dissemination_controls is not None else []
         self.cui_limited_dissemination_controls = [v if isinstance(v, str) else str(v) for v in self.cui_limited_dissemination_controls]
+
+        if self.cui_rel_to is not None and not isinstance(self.cui_rel_to, str):
+            self.cui_rel_to = str(self.cui_rel_to)
+
+        if self.cui_display_only is not None and not isinstance(self.cui_display_only, str):
+            self.cui_display_only = str(self.cui_display_only)
 
         if self.added_by is not None and not isinstance(self.added_by, int):
             self.added_by = int(self.added_by)
@@ -605,10 +624,6 @@ class Record(YAMLRoot):
             self.language = [self.language] if self.language is not None else []
         self.language = [v if isinstance(v, str) else str(v) for v in self.language]
 
-        if not isinstance(self.links, list):
-            self.links = [self.links] if self.links is not None else []
-        self.links = [v if isinstance(v, str) else str(v) for v in self.links]
-
         if not isinstance(self.other_identifiers, list):
             self.other_identifiers = [self.other_identifiers] if self.other_identifiers is not None else []
         self.other_identifiers = [v if isinstance(v, str) else str(v) for v in self.other_identifiers]
@@ -647,6 +662,72 @@ class Record(YAMLRoot):
 
         if self.relation is not None and not isinstance(self.relation, str):
             self.relation = str(self.relation)
+
+        if self.application_number is not None and not isinstance(self.application_number, str):
+            self.application_number = str(self.application_number)
+
+        if self.assignee is not None and not isinstance(self.assignee, str):
+            self.assignee = str(self.assignee)
+
+        if self.contributing_org is not None and not isinstance(self.contributing_org, str):
+            self.contributing_org = str(self.contributing_org)
+
+        if self.doe_code_id is not None and not isinstance(self.doe_code_id, str):
+            self.doe_code_id = str(self.doe_code_id)
+
+        if self.format is not None and not isinstance(self.format, str):
+            self.format = str(self.format)
+
+        if self.journal_sunset_date is not None and not isinstance(self.journal_sunset_date, str):
+            self.journal_sunset_date = str(self.journal_sunset_date)
+
+        if self.nondoe_contract_number is not None and not isinstance(self.nondoe_contract_number, str):
+            self.nondoe_contract_number = str(self.nondoe_contract_number)
+
+        if self.nsa_number is not None and not isinstance(self.nsa_number, str):
+            self.nsa_number = str(self.nsa_number)
+
+        if self.patent_number is not None and not isinstance(self.patent_number, str):
+            self.patent_number = str(self.patent_number)
+
+        if self.rights is not None and not isinstance(self.rights, str):
+            self.rights = str(self.rights)
+
+        if self.sbir_sttr_flag is not None and not isinstance(self.sbir_sttr_flag, str):
+            self.sbir_sttr_flag = str(self.sbir_sttr_flag)
+
+        if self.sbir_sttr_release_date is not None and not isinstance(self.sbir_sttr_release_date, str):
+            self.sbir_sttr_release_date = str(self.sbir_sttr_release_date)
+
+        if self.software_project_type is not None and not isinstance(self.software_project_type, str):
+            self.software_project_type = str(self.software_project_type)
+
+        super().__post_init__(**kwargs)
+
+
+Any = Any
+
+@dataclass(repr=False)
+class Link(YAMLRoot):
+    """
+    A typed link to a page or file for a record, as given in the links of records from the public OSTI.GOV API.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = OSTI["Link"]
+    class_class_curie: ClassVar[str] = "osti:Link"
+    class_name: ClassVar[str] = "Link"
+    class_model_uri: ClassVar[URIRef] = OSTI.Link
+
+    rel: Optional[str] = None
+    href: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.rel is not None and not isinstance(self.rel, str):
+            self.rel = str(self.rel)
+
+        if self.href is not None and not isinstance(self.href, str):
+            self.href = str(self.href)
 
         super().__post_init__(**kwargs)
 
@@ -1201,6 +1282,12 @@ class ContributorType(EnumDefinitionImpl):
     RelatedPerson = PermissibleValue(
         text="RelatedPerson",
         description="""Person with no specifically defined role in the development of the resource, but who is someone the author wishes to recognize.""")
+    Researcher = PermissibleValue(
+        text="Researcher",
+        description="""A person involved in analysing data or the results of an experiment or formal study. May indicate an intern or assistant to one of the authors who helped with research but was not so key as to be listed as an author. Added in E-Link 2.16.0.""")
+    ResearchGroup = PermissibleValue(
+        text="ResearchGroup",
+        description="""Typically refers to a group of individuals with a lab, department, or division that has a specifically defined focus of activity. Added in E-Link 2.16.0.""")
     Reviewer = PermissibleValue(text="Reviewer")
     ReviewAssistant = PermissibleValue(text="ReviewAssistant")
     ReviewerExternal = PermissibleValue(text="ReviewerExternal")
@@ -1906,7 +1993,7 @@ class slots:
     pass
 
 slots.records__records = Slot(uri=OSTI.records, name="records__records", curie=OSTI.curie('records'),
-                   model_uri=OSTI.records__records, domain=None, range=Optional[Union[Union[int, RecordOstiId], list[Union[int, RecordOstiId]]]])
+                   model_uri=OSTI.records__records, domain=None, range=Optional[Union[dict[Union[int, RecordOstiId], Union[dict, Record]], list[Union[dict, Record]]]])
 
 slots.record__osti_id = Slot(uri=OSTI.osti_id, name="record__osti_id", curie=OSTI.curie('osti_id'),
                    model_uri=OSTI.record__osti_id, domain=None, range=URIRef)
@@ -1955,6 +2042,12 @@ slots.record__cui_specified_categories = Slot(uri=OSTI.cui_specified_categories,
 
 slots.record__cui_limited_dissemination_controls = Slot(uri=OSTI.cui_limited_dissemination_controls, name="record__cui_limited_dissemination_controls", curie=OSTI.curie('cui_limited_dissemination_controls'),
                    model_uri=OSTI.record__cui_limited_dissemination_controls, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.record__cui_rel_to = Slot(uri=OSTI.cui_rel_to, name="record__cui_rel_to", curie=OSTI.curie('cui_rel_to'),
+                   model_uri=OSTI.record__cui_rel_to, domain=None, range=Optional[str])
+
+slots.record__cui_display_only = Slot(uri=OSTI.cui_display_only, name="record__cui_display_only", curie=OSTI.curie('cui_display_only'),
+                   model_uri=OSTI.record__cui_display_only, domain=None, range=Optional[str])
 
 slots.record__added_by = Slot(uri=OSTI.added_by, name="record__added_by", curie=OSTI.curie('added_by'),
                    model_uri=OSTI.record__added_by, domain=None, range=Optional[int])
@@ -2281,7 +2374,7 @@ slots.record__language = Slot(uri=OSTI.language, name="record__language", curie=
                    model_uri=OSTI.record__language, domain=None, range=Optional[Union[str, list[str]]])
 
 slots.record__links = Slot(uri=OSTI.links, name="record__links", curie=OSTI.curie('links'),
-                   model_uri=OSTI.record__links, domain=None, range=Optional[Union[str, list[str]]])
+                   model_uri=OSTI.record__links, domain=None, range=Optional[Union[Union[dict, Any], list[Union[dict, Any]]]])
 
 slots.record__other_identifiers = Slot(uri=OSTI.other_identifiers, name="record__other_identifiers", curie=OSTI.curie('other_identifiers'),
                    model_uri=OSTI.record__other_identifiers, domain=None, range=Optional[Union[str, list[str]]])
@@ -2302,8 +2395,7 @@ slots.record__subjects = Slot(uri=OSTI.subjects, name="record__subjects", curie=
                    model_uri=OSTI.record__subjects, domain=None, range=Optional[Union[str, list[str]]])
 
 slots.record__journal_issn = Slot(uri=OSTI.journal_issn, name="record__journal_issn", curie=OSTI.curie('journal_issn'),
-                   model_uri=OSTI.record__journal_issn, domain=None, range=Optional[str],
-                   pattern=re.compile(r'^.{0,9}$'))
+                   model_uri=OSTI.record__journal_issn, domain=None, range=Optional[str])
 
 slots.record__journal_issue = Slot(uri=OSTI.journal_issue, name="record__journal_issue", curie=OSTI.curie('journal_issue'),
                    model_uri=OSTI.record__journal_issue, domain=None, range=Optional[str],
@@ -2318,8 +2410,52 @@ slots.record__publisher = Slot(uri=OSTI.publisher, name="record__publisher", cur
                    pattern=re.compile(r'^.{0,400}$'))
 
 slots.record__relation = Slot(uri=OSTI.relation, name="record__relation", curie=OSTI.curie('relation'),
-                   model_uri=OSTI.record__relation, domain=None, range=Optional[str],
-                   pattern=re.compile(r'^.{0,20}$'))
+                   model_uri=OSTI.record__relation, domain=None, range=Optional[str])
+
+slots.record__application_number = Slot(uri=OSTI.application_number, name="record__application_number", curie=OSTI.curie('application_number'),
+                   model_uri=OSTI.record__application_number, domain=None, range=Optional[str])
+
+slots.record__assignee = Slot(uri=OSTI.assignee, name="record__assignee", curie=OSTI.curie('assignee'),
+                   model_uri=OSTI.record__assignee, domain=None, range=Optional[str])
+
+slots.record__contributing_org = Slot(uri=OSTI.contributing_org, name="record__contributing_org", curie=OSTI.curie('contributing_org'),
+                   model_uri=OSTI.record__contributing_org, domain=None, range=Optional[str])
+
+slots.record__doe_code_id = Slot(uri=OSTI.doe_code_id, name="record__doe_code_id", curie=OSTI.curie('doe_code_id'),
+                   model_uri=OSTI.record__doe_code_id, domain=None, range=Optional[str])
+
+slots.record__format = Slot(uri=OSTI.format, name="record__format", curie=OSTI.curie('format'),
+                   model_uri=OSTI.record__format, domain=None, range=Optional[str])
+
+slots.record__journal_sunset_date = Slot(uri=OSTI.journal_sunset_date, name="record__journal_sunset_date", curie=OSTI.curie('journal_sunset_date'),
+                   model_uri=OSTI.record__journal_sunset_date, domain=None, range=Optional[str])
+
+slots.record__nondoe_contract_number = Slot(uri=OSTI.nondoe_contract_number, name="record__nondoe_contract_number", curie=OSTI.curie('nondoe_contract_number'),
+                   model_uri=OSTI.record__nondoe_contract_number, domain=None, range=Optional[str])
+
+slots.record__nsa_number = Slot(uri=OSTI.nsa_number, name="record__nsa_number", curie=OSTI.curie('nsa_number'),
+                   model_uri=OSTI.record__nsa_number, domain=None, range=Optional[str])
+
+slots.record__patent_number = Slot(uri=OSTI.patent_number, name="record__patent_number", curie=OSTI.curie('patent_number'),
+                   model_uri=OSTI.record__patent_number, domain=None, range=Optional[str])
+
+slots.record__rights = Slot(uri=OSTI.rights, name="record__rights", curie=OSTI.curie('rights'),
+                   model_uri=OSTI.record__rights, domain=None, range=Optional[str])
+
+slots.record__sbir_sttr_flag = Slot(uri=OSTI.sbir_sttr_flag, name="record__sbir_sttr_flag", curie=OSTI.curie('sbir_sttr_flag'),
+                   model_uri=OSTI.record__sbir_sttr_flag, domain=None, range=Optional[str])
+
+slots.record__sbir_sttr_release_date = Slot(uri=OSTI.sbir_sttr_release_date, name="record__sbir_sttr_release_date", curie=OSTI.curie('sbir_sttr_release_date'),
+                   model_uri=OSTI.record__sbir_sttr_release_date, domain=None, range=Optional[str])
+
+slots.record__software_project_type = Slot(uri=OSTI.software_project_type, name="record__software_project_type", curie=OSTI.curie('software_project_type'),
+                   model_uri=OSTI.record__software_project_type, domain=None, range=Optional[str])
+
+slots.link__rel = Slot(uri=OSTI.rel, name="link__rel", curie=OSTI.curie('rel'),
+                   model_uri=OSTI.link__rel, domain=None, range=Optional[str])
+
+slots.link__href = Slot(uri=OSTI.href, name="link__href", curie=OSTI.curie('href'),
+                   model_uri=OSTI.link__href, domain=None, range=Optional[str])
 
 slots.relatedIdentifier__type = Slot(uri=OSTI.type, name="relatedIdentifier__type", curie=OSTI.curie('type'),
                    model_uri=OSTI.relatedIdentifier__type, domain=None, range=Union[str, "RelatedIdentifierType"])
