@@ -71,22 +71,44 @@ Key mappings include:
 | `description` | `description`, `abstract` | OSTI description is copied into both xBRC fields. |
 | `publication_date` or `entry_date` | `date` | Publication date is preferred. |
 | `osti_id` | `identifier` | Rendered as `https://www.osti.gov/biblio/<osti_id>`. |
-| `product_type`, `product_type_other` | `product_type`, `product_type_other` | OSTI codes (`DA`, `JA`, ...) are kept; names such as `Journal Article`, as given by the public OSTI.GOV API, are converted to codes. The public API's `Software` (DOE CODE entries) becomes `SW`. Any other unrecognized type becomes `OT`, with its original text in `product_type_other`. A record with only the deprecated `article_type` is a journal article (`JA`). A record with neither is left without a type, which xBRC reads as a dataset. |
+| `product_type`, `product_type_other` | `product_type`, `product_type_other` | OSTI codes (`DA`, `JA`, ...) are kept; names such as `Journal Article`, as given by the public OSTI.GOV API, are converted to codes. The public API's `Software` (DOE CODE entries) becomes `SW`. Any other unrecognized type becomes `OT`, with its original text in `product_type_other`; so does the public API's `Other`, which comes with no further description. A record with only the deprecated `article_type` is a journal article (`JA`). A record with neither is left without a type, which xBRC reads as a dataset. |
 | `doi` | `bibliographicCitation` | Rendered as `https://doi.org/<doi>`. |
 | `keywords` or `subjects` | `keywords` | Comma-separated strings are split into individual keywords. |
-| `persons`, `authors` | `creator`, `contributors` | Structured `persons` are preferred; legacy author strings are fallback input. Every person affiliation is kept, in order, in `affiliations` (`name` → `organizationName`, `ror_id` → `ror:` CURIE); the deprecated `affiliation` field receives the first affiliation name. Creator order follows OSTI author order; OSTI has no author-role metadata, so roles are positional: the first author gets `individual_roles: [FirstAuthor]`, all others `[ContributingAuthor]`. `primaryContact` goes to the author matching an OSTI `CONTACT` person (by ORCID, email, or name), else the first author. |
+| `persons`, `authors` | `creator`, `contributors` | Structured `persons` are preferred; legacy author strings are fallback input. In author strings from the public OSTI.GOV API (`Last, First [Affiliation; Affiliation] (ORCID:0000000179204708)`), the bracketed affiliations and the ORCID are split off the name; the ORCID becomes an `https://orcid.org/` URI. Every person affiliation is kept, in order, in `affiliations` (`name` → `organizationName`, `ror_id` → `ror:` CURIE); the deprecated `affiliation` field receives the first affiliation name. Creator order follows OSTI author order; OSTI has no author-role metadata, so roles are positional: the first author gets `individual_roles: [FirstAuthor]`, all others `[ContributingAuthor]`. `primaryContact` goes to the author matching an OSTI `CONTACT` person (by ORCID, email, or name), else the first author. |
 | `organizations` with `type: AUTHOR` | `organizational_creators` | Consortium, collaboration, and institutional authors, in order. Kept alongside individual `creator` entries rather than replacing them. A dataset needs `creator`, `organizational_creators`, or both. |
 | sponsor `organizations` or `sponsor_orgs` | `funding` | Award identifiers are copied when available. |
 | `related_identifiers` | `relatedItem` | OSTI related identifiers become xBRC related items. |
-| `identifiers`, `related_identifiers`, and legacy identifier fields | `has_related_ids` | Contract numbers and taxon identifiers are excluded; BioProject URLs and IDs are normalized where possible. |
+| `identifiers`, `related_identifiers`, and legacy identifier fields | `has_related_ids` | Contract numbers and taxon identifiers are excluded, including contract numbers the public OSTI.GOV API repeats in `identifier`; BioProject URLs and IDs are normalized where possible. |
 | taxon URLs in `related_identifiers`, and organism names in `keywords` | `species` | NCBI Taxonomy IDs go to `NCBITaxID`, JGI GOLD and IMG IDs to `taxon_ids`. See [Species and Taxonomy Identifiers](species_and_taxonomy.md). |
 | `media` | `media` | OSTI media package metadata is preserved. |
 | `geolocations` | `geolocations` | Points, boxes, and polygons are kept with their labels; OSTI `type` → `geolocation_type`. A missing type is inferred from the point count (1 → POINT, 2 → BOX, 3 or more → POLYGON), and an open polygon is closed on its first point. A geolocation with an out-of-range coordinate or a point count that does not fit its type is dropped. |
-| `site_url` or first `links` entry | `dataset_url` | `site_url` is preferred. |
+| `site_url` or `links` | `dataset_url` | `site_url` is preferred. Otherwise the first legacy link URL, or, for public OSTI.GOV API links (`{"rel": ..., "href": ...}`), the `citation` link (the OSTI.GOV landing page). |
 | `peer_reviewed_flag`, `edition`, `product_size`, `patent_assignee` | same names | Publication fields. `peer_reviewed_flag` accepts `true`/`false` or `Y`/`N`. |
+| public API `format` | `product_size` | Used only when there is no `product_size` and `format` is a size (`23 p.`, `79.17 MB`), not a page range or article number (`15195-15204`, `e2024JF007855`). |
+| public API `assignee` | `patent_assignee` | Used when there is no `patent_assignee`. |
+| public API `availability` | `code_repository_url` | The `Repository Link:` URL of a DOE CODE entry. |
+| public API `rights` | `licenses` | Software only; several licenses are separated by semicolons. For patents, `rights` names the rights holder and is not mapped. |
 | `languages` or legacy `language` | `languages` | `languages` is preferred; duplicates are dropped. |
 | `patent_file_date`, `patent_priority_date` | same names | Kept as `YYYY-MM-DD`; a value that is not an ISO date is dropped. |
 | `workflow_status` | `active` | `R` maps to `true`; missing status maps to `false`. |
+
+### Records from the Public OSTI.GOV API
+
+`retrieve-osti-site` can read the public OSTI.GOV API
+(`https://www.osti.gov/api/v1/records`), and uses only it when no OSTI
+credentials are given. Its records use most of the legacy E-Link field names
+(`authors`, `contract_number`, `language`, `links`, `research_orgs`, ...),
+plus a few of its own (`format`, `rights`, `doe_code_id`,
+`nondoe_contract_number`, ...). `osti_schema.yaml` defines all of them, so
+these records transform as retrieved; the rows above marked "public API"
+show which of them are mapped. DOE CODE software entries appear with an
+`osti_id` such as `code-167404` and product type `Software`.
+
+Public records do not fully validate against `osti_schema.yaml`: they lack
+fields E-Link requires on submission (such as `access_limitations`), give
+product type names rather than codes, give `osti_id` as a string, and give
+single strings for some list fields (`language`, `identifier`,
+`report_number`, `other_number`). The transform accepts all of these.
 
 ### xBRC Affiliation
 

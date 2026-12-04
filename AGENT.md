@@ -51,7 +51,7 @@ Notes:
 
 ## High-level architecture
 
-- The source of truth is the LinkML schema in `src/brc_schema/schema/`. `brc_schema.yaml` is the xBRC/BRC dataset model used by bioenergy.org, `osti_schema.yaml` models OSTI records, `doecode_schema.yaml` is a stub model of DOE CODE software records (standalone, not imported, no generated datamodel), and `brc_repositories.yaml` is imported into the BRC schema.
+- The source of truth is the LinkML schema in `src/brc_schema/schema/`. `brc_schema.yaml` is the xBRC/BRC dataset model used by bioenergy.org, `osti_schema.yaml` models OSTI records as one schema covering E-Link 2.0, legacy E-Link 1, and the public OSTI.GOV API (fields from only one interface say so in their descriptions), `doecode_schema.yaml` is a stub model of DOE CODE software records (standalone, not imported, no generated datamodel), and `brc_repositories.yaml` is imported into the BRC schema.
 - This repository is the authoritative schema source for the separate `bioenergy.org` repository. That downstream repo consumes generated JSON schema artifacts from this repo and has its own `AGENT.md` with repo-specific integration guidance.
 - `src/brc_schema/cli.py` is the main entrypoint behind `brcschema`. The key commands are `transform`, `retrieve-osti`, `retrieve-osti-site`, and `transmit-osti`.
 - OSTI/BRC conversion is split between declarative transform specs in `src/brc_schema/transform/` and helper/inference code in `src/brc_schema/transform.py`. The YAML files define field mappings; `transform.py` handles BRC inference, DOI/contract normalization, person/org reshaping, and package-relative schema loading.

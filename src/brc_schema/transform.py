@@ -612,19 +612,78 @@ def build_brc_creators(persons, authors):
         creators[contact_index or 0]["primaryContact"] = True
         return creators
 
-    author_list = [author for author in _as_list(authors) if author]
-    if author_list:
-        return [
-            {
-                "name": author,
-                "primaryContact": idx == 0,
-                "individual_roles": [
-                    "FirstAuthor" if idx == 0 else "ContributingAuthor"
-                ],
-            }
-            for idx, author in enumerate(author_list)
+    creators = []
+    for author in _as_list(authors):
+        name, affiliation_names, orcid = _parse_author_text(author)
+        if not name:
+            continue
+        creator = {
+            "name": name,
+            "primaryContact": not creators,
+            "individual_roles": [
+                "FirstAuthor" if not creators else "ContributingAuthor"
+            ],
+        }
+        if orcid:
+            creator["orcid"] = orcid
+        _apply_brc_affiliations(
+            creator, {"affiliations": [{"name": n} for n in affiliation_names]}
+        )
+        creators.append(creator)
+    return creators or None
+
+
+# Legacy and public OSTI.GOV API author strings: "Last, First", optionally
+# followed by "[affiliation; affiliation]" and "(ORCID:0000000179204708)".
+# The ORCID label is sometimes missing: "(0000000212907262)".
+_AUTHOR_TEXT_RE = re.compile(
+    r"^(?P<name>[^\[\]]*?)\s*(?:\[(?P<affiliations>.*)\])?\s*"
+    r"(?:\((?:ORCID:)?\s*(?P<orcid>[0-9]{4}-?[0-9]{4}-?[0-9]{4}-?[0-9]{3}[0-9Xx])\))?\s*$",
+    re.DOTALL,
+)
+
+
+def _format_orcid(value):
+    """Return an ORCID as an https://orcid.org/ URI, or None if malformed."""
+    digits = re.sub(r"[^0-9Xx]", "", str(value or "")).upper()
+    if not re.fullmatch(r"[0-9]{15}[0-9X]", digits):
+        return None
+    return "https://orcid.org/" + "-".join(digits[i:i + 4] for i in range(0, 16, 4))
+
+
+def _clean_affiliation(text):
+    """Tidy a public OSTI.GOV API affiliation, dropping empty address parts.
+
+    "Harvard University , , 12 Oxford Street , , ," becomes
+    "Harvard University, 12 Oxford Street".
+    """
+    parts = [" ".join(part.split()) for part in str(text).split(",")]
+    return ", ".join(part for part in parts if part) or None
+
+
+def _parse_author_text(text):
+    """Split an OSTI author string into (name, affiliation names, ORCID URI).
+
+    A string that does not follow the "name [affiliations] (ORCID)" pattern
+    is kept whole as the name.
+    """
+    text = " ".join(str(text or "").split())
+    if not text:
+        return None, [], None
+    match = _AUTHOR_TEXT_RE.match(text)
+    if not match or not match.group("name").strip():
+        return text, [], None
+    affiliations = _dedupe(
+        [
+            name
+            for name in (
+                _clean_affiliation(part)
+                for part in (match.group("affiliations") or "").split(";")
+            )
+            if name
         ]
-    return None
+    )
+    return match.group("name").strip(), affiliations, _format_orcid(match.group("orcid"))
 
 
 def build_brc_organizational_creators(organizations):
@@ -717,10 +776,83 @@ def _encode_url(url):
 
 
 def build_brc_dataset_url(site_url, links):
+    """Build the BRC dataset_url (landing page) from an OSTI record.
+
+    Uses site_url when given. Otherwise uses the record's links: legacy
+    records give URL strings, and the first is used; the public OSTI.GOV API
+    gives Link objects ({"rel": ..., "href": ...}), and the "citation" link
+    (the OSTI.GOV landing page) is preferred over the first link.
+    """
     if site_url:
         return _encode_url(site_url)
-    link_values = [link for link in _as_list(links) if link]
-    return _encode_url(link_values[0]) if link_values else None
+    urls = []
+    for link in _as_list(links):
+        if isinstance(link, str):
+            url, rel = link, None
+        else:
+            url, rel = _attr(link, "href"), _attr(link, "rel")
+        if url and str(url).strip():
+            urls.append((rel, url))
+    for rel, url in urls:
+        if rel == "citation":
+            return _encode_url(url)
+    return _encode_url(urls[0][1]) if urls else None
+
+
+# The public OSTI.GOV API packs DOE CODE links into availability as
+# "|"-separated labeled parts, e.g. "Repository Link: https://...|||" or
+# "||Landing Page: https://...|".
+_REPOSITORY_LINK_RE = re.compile(r"Repository Link:\s*(\S+?)\s*(?:\||$)")
+
+
+def build_brc_code_repository_url(availability):
+    """Return the source code repository URL from an OSTI availability text."""
+    match = _REPOSITORY_LINK_RE.search(str(availability or ""))
+    return _encode_url(match.group(1)) if match else None
+
+
+def build_brc_licenses(rights, product_type=None):
+    """Return the software licenses from public OSTI.GOV API rights text.
+
+    Only software records give licenses in rights; patents give the rights
+    holder there instead, so other product types return None. Several
+    licenses are separated by semicolons.
+    """
+    if _product_type_code(product_type) != "SW":
+        return None
+    values = [part.strip() for part in str(rights or "").split(";")]
+    return _dedupe([v for v in values if v]) or None
+
+
+# A page range, page number, or article number ("15195-15204", "p. 223-237",
+# "e2024JF007855", "140874"), as opposed to a size ("23 p.", "79.17 MB").
+_PAGING_RE = re.compile(r"^(?:pp?\.\s*)?\w*\d+(?:\s*-\s*\w*\d+)?$", re.IGNORECASE)
+BRC_PRODUCT_SIZE_MAX_LENGTH = 50
+
+
+def build_brc_product_size(product_size, format=None):
+    """Build the BRC product_size from an OSTI record.
+
+    Uses E-Link's product_size when given. Otherwise falls back to the
+    public OSTI.GOV API's format field, but only when it is a size: format
+    may instead hold a page range or article number, which is not a size.
+    Values longer than the BRC limit of 50 characters are dropped.
+    """
+    text = build_brc_first_text(product_size)
+    if not text:
+        text = build_brc_first_text(format)
+        if not text or _PAGING_RE.match(text):
+            return None
+    return text if len(text) <= BRC_PRODUCT_SIZE_MAX_LENGTH else None
+
+
+def build_brc_first_text(*values):
+    """Return the first non-blank value, with whitespace trimmed, or None."""
+    for value in values:
+        text = " ".join(str(value or "").split())
+        if text:
+            return text
+    return None
 
 
 # OSTI E-Link 2.0 product type codes and their names. The public OSTI.GOV
@@ -802,13 +934,19 @@ def build_brc_product_type(product_type, article_type=None):
 def build_brc_product_type_other(product_type, product_type_other):
     """Build the BRC product_type_other text from an OSTI record.
 
-    Keeps OSTI's product_type_other when given. When the product type itself
-    was not recognized, its original text describes the type instead.
+    Keeps OSTI's product_type_other when given. Otherwise, when the product
+    type was not recognized, or is Other (OT) with no further description
+    (the public OSTI.GOV API gives none), the original product type text
+    describes the type instead: the BRC schema requires product_type_other
+    for OT.
     """
     if product_type_other and str(product_type_other).strip():
         return str(product_type_other).strip()
-    if product_type and str(product_type).strip() and not _product_type_code(product_type):
-        return html.unescape(str(product_type)).strip()
+    text = html.unescape(str(product_type or "")).strip()
+    if text:
+        code = _product_type_code(text)
+        if code is None or (code == "OT" and text.upper() != "OT"):
+            return text
     return None
 
 
@@ -829,7 +967,21 @@ def build_brc_has_related_ids(
     other_identifiers,
     other_number,
     report_number,
+    contract_numbers=None,
 ):
+    """Build BRC has_related_ids from OSTI identifiers.
+
+    contract_numbers holds the record's contract number fields. A legacy
+    identifier value made up only of those contract numbers is skipped: the
+    public OSTI.GOV API repeats them in identifier, and contract numbers
+    are funding information, not related identifiers.
+    """
+    contracts = {
+        part.strip().upper()
+        for value in _as_list(contract_numbers)
+        for part in str(value or "").split(";")
+        if part.strip()
+    }
     related_ids = []
     for item in _as_list(identifiers):
         item_type = _attr(item, "type")
@@ -866,6 +1018,9 @@ def build_brc_has_related_ids(
             if not value or str(value).lower() == "none":
                 continue
             value = str(value)
+            parts = {part.strip().upper() for part in value.split(";") if part.strip()}
+            if contracts and parts <= contracts:
+                continue
             related_ids.append(f"BIOPROJECT:{value}" if value.startswith("PRJNA") else value)
 
     return _dedupe(related_ids) or None
@@ -1393,6 +1548,10 @@ def _register_transform_functions():
             "build_brc_contributors": build_brc_contributors,
             "build_brc_funding": build_brc_funding,
             "build_brc_dataset_url": build_brc_dataset_url,
+            "build_brc_code_repository_url": build_brc_code_repository_url,
+            "build_brc_licenses": build_brc_licenses,
+            "build_brc_product_size": build_brc_product_size,
+            "build_brc_first_text": build_brc_first_text,
             "build_brc_optional_date": build_brc_optional_date,
             "build_brc_flag": build_brc_flag,
             "build_brc_languages": build_brc_languages,
@@ -1420,12 +1579,27 @@ class TransformationError(ValueError):
     """Raised when an object transformation cannot be completed."""
 
 
+def _osti_source_schemaview() -> SchemaView:
+    """Load the OSTI schema for reading OSTI records in a transform.
+
+    Record.links holds URL strings (legacy E-Link) or Link objects (public
+    OSTI.GOV API), modeled as range Any with any_of. linkml-map cannot read
+    object values of an Any slot, so here, and only here, links is given
+    the range Link. linkml-map passes string values through unchanged
+    whatever the range, so both forms reach build_brc_dataset_url.
+    """
+    sv = SchemaView(str(OSTI_SCHEMA_PATH))
+    sv.schema.classes["Record"].attributes["links"].range = "Link"
+    sv.set_modified()
+    return sv
+
+
 def set_up_transformer(tr_type: str) -> ObjectTransformer:
     """Instantiate the object transformer."""
     _register_transform_functions()
     obj_tr = ObjectTransformer(unrestricted_eval=True)
     if tr_type == "osti_to_brc":
-        obj_tr.source_schemaview = SchemaView(str(OSTI_SCHEMA_PATH))
+        obj_tr.source_schemaview = _osti_source_schemaview()
         obj_tr.target_schemaview = SchemaView(str(BRC_SCHEMA_PATH))
         obj_tr.load_transformer_specification(OSTI_TO_BRC_TR_PATH)
     elif tr_type == "brc_to_osti":

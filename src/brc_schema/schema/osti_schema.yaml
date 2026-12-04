@@ -2,18 +2,20 @@ id: https://w3id.org/brc/osti_schema
 name: osti_schema
 title: LinkML schema of OSTI Submission Metadata
 description: >-
-  This schema is a LinkML representation of the OSTI Submission Metadata
-  schema, as described here:
+  This schema is a LinkML representation of OSTI record metadata. It is a
+  single model of records from the OSTI interfaces in use:
+  the E-Link 2.0 API (version 2.16.0), described here:
   https://www.osti.gov/elink2api/
   and here:
   https://www.osti.gov/elink2api/record-schema
-  OSTI uses the E-Link API infrastructure.
-  This schema corresponds to the E-Link 2.0 API (2.13.0).
-  It also contains some deprecated fields to support
+  the legacy E-Link 1 API, whose deprecated fields are kept for
   backward compatibility with older records (e.g., article_type
   has been replaced by product_type, but some records still
-  use the former).
-version: "2.13.0"
+  use the former); and the public OSTI.GOV API, described here:
+  https://www.osti.gov/api/v1/docs
+  which uses many of the legacy field names and adds a few of its own.
+  Fields given by only one interface say so in their descriptions.
+version: "2.16.0"
 prefixes:
   linkml: https://w3id.org/linkml/
   osti: https://www.osti.gov/biblio/
@@ -34,6 +36,7 @@ classes:
         description: List of records in the collection.
         range: Record
         multivalued: true
+        inlined_as_list: true
 
   Record:
     description: >-
@@ -44,6 +47,9 @@ classes:
       osti_id:
         description: >-
           Unique identifier for OSTI record, only required for updates.
+          The public OSTI.GOV API gives it as a string, and DOE CODE
+          software records there have IDs of the form "code-<doe_code_id>"
+          (see doe_code_id), which this integer range does not cover.
         range: integer
         identifier: true
         examples:
@@ -145,6 +151,24 @@ classes:
           control code indicators.
         range: string
         multivalued: true
+      cui_rel_to:
+        description: >-
+          For CUI marked records, the Coalition or International Tetragraph
+          Codes and Trigraph Country Codes associated with the "REL TO"
+          limited dissemination control. Only given if "REL TO" is among the
+          CUI limited dissemination markings. Added in E-Link 2.16.0.
+        range: string
+        examples:
+          - value: "USA, GBR"
+      cui_display_only:
+        description: >-
+          For CUI marked records, the Coalition or International Tetragraph
+          Codes and Trigraph Country Codes associated with the "DISPLAY ONLY"
+          limited dissemination control. Only given if "DISPLAY ONLY" is among
+          the CUI limited dissemination markings. Added in E-Link 2.16.0.
+        range: string
+        examples:
+          - value: "USA"
       added_by:
         description: >-
           E-Link user ID that initially entered this record.
@@ -879,8 +903,13 @@ classes:
           Listing of any media and files associated with this record.
           Considered historical or deprecated information, provided for
           access to historical data. This field is NOT recommended for new
-          submissions; use media instead.
-        range: string
+          submissions; use media instead. Legacy E-Link records give each
+          link as a URL string; the public OSTI.GOV API gives each as a Link
+          object with a relation type (rel) and URL (href).
+        range: Any
+        any_of:
+          - range: string
+          - range: Link
         examples:
           - value: "https://www.osti.gov/servlets/purl/1234567"
         multivalued: true
@@ -960,11 +989,12 @@ classes:
           publishing this record.  Considered historical or deprecated
           information, provided for access to historical data. This field
           is NOT recommended for new submissions; use journal_name and
-          identifiers from Identifier class instead.
+          identifiers from Identifier class instead. The public OSTI.GOV API
+          prefixes the value with "ISSN ".
         range: string
         examples:
           - value: "1234-5678"
-        pattern: "^.{0,9}$"
+          - value: "ISSN 1234-5678"
       journal_issue:
         # deprecated: true
         description: >-
@@ -1004,11 +1034,139 @@ classes:
           Identifies other resources that are related in some manner to this record.
           Considered historical or deprecated information, provided for access
           to historical data. This field is NOT recommended for new submissions;
-          use the RelatedIdentifier class instead.
+          use the RelatedIdentifier class instead. The public OSTI.GOV API
+          gives a free-text citation of the related work here instead, such as
+          "Journal Name: Nature Journal Issue: 7 Journal Volume: 12".
         range: string
         examples:
           - value: "IsSupplementTo"
-        pattern: "^.{0,20}$"
+      # The fields below are given only by the public OSTI.GOV API
+      # (https://www.osti.gov/api/v1/docs), not by E-Link. That API also
+      # uses many of the legacy fields above (authors, contract_number,
+      # language, links, research_orgs, sponsor_orgs, subjects, ...).
+      application_number:
+        description: >-
+          Patent application number, for patents. Public OSTI.GOV API only.
+        range: string
+        examples:
+          - value: "17/951,975"
+      assignee:
+        description: >-
+          Holder of the property rights to a patent, with location, for
+          patents. Public OSTI.GOV API only; E-Link uses patent_assignee.
+        range: string
+        examples:
+          - value: "Lawrence Livermore National Security, LLC (Livermore, CA)"
+      contributing_org:
+        description: >-
+          Organizations contributing to the research, if credited, as one
+          text value (several are separated by semicolons). Public OSTI.GOV
+          API only; E-Link uses organizations of type CONTRIBUTING.
+        range: string
+        examples:
+          - value: "University of California, Los Angeles (UCLA)"
+      doe_code_id:
+        description: >-
+          DOE CODE identifier of a software record (product_type
+          "Software"). Such records have an osti_id of the form
+          "code-<doe_code_id>". Public OSTI.GOV API only.
+        range: string
+        examples:
+          - value: "194954"
+      format:
+        description: >-
+          Additional format or paging information. Depending on the product,
+          this is a size (such as "23 p." or "79.17 MB"), a page range, or an
+          article number. Public OSTI.GOV API only; E-Link uses product_size
+          for sizes.
+        range: string
+        examples:
+          - value: "23 p."
+          - value: "15195-15204"
+      journal_sunset_date:
+        description: >-
+          Date on which the journal article's embargo ends, after which the
+          accepted manuscript is publicly available. Public OSTI.GOV API only.
+        range: string
+        examples:
+          - value: "2025-01-25T00:00:00Z"
+      nondoe_contract_number:
+        description: >-
+          Non-DOE contract or award numbers related to this record, as one
+          text value (several are separated by semicolons). Public OSTI.GOV
+          API only; E-Link uses identifiers of type CN_NONDOE.
+        range: string
+        examples:
+          - value: "N00014-25-1-2100"
+      nsa_number:
+        description: >-
+          Nuclear Science Abstracts (NSA) number of the record, if present.
+          Public OSTI.GOV API only; E-Link uses identifiers of type NSA.
+        range: string
+      patent_number:
+        description: >-
+          Patent number, for patents. Public OSTI.GOV API only.
+        range: string
+        examples:
+          - value: "12,266,934"
+      rights:
+        description: >-
+          Rights information, as one text value. For software records
+          (product_type "Software"), the licenses under which the software is
+          released (several are separated by semicolons); for patents, the
+          holder of the patent rights. Public OSTI.GOV API only.
+        range: string
+        examples:
+          - value: "BSD 3-clause \"New\" or \"Revised\" License"
+          - value: "Lawrence Livermore National Security, LLC (Livermore, CA)"
+      sbir_sttr_flag:
+        description: >-
+          Small Business Innovation Research (SBIR) or Small Business
+          Technology Transfer (STTR) program and data rights period, such as
+          "SBIR20". Public OSTI.GOV API only; E-Link uses sbiz_flag.
+        range: string
+        examples:
+          - value: "STTR20"
+      sbir_sttr_release_date:
+        description: >-
+          Date on which SBIR/STTR data protection ends and the record may be
+          released. Public OSTI.GOV API only; E-Link uses sbiz_release_date.
+        range: string
+        examples:
+          - value: "2044-07-22T00:00:00Z"
+      software_project_type:
+        description: >-
+          Type of software project, such as "Closed Source", for software
+          records (product_type "Software"). Public OSTI.GOV API only.
+        range: string
+        examples:
+          - value: "Closed Source"
+
+  Any:
+    description: >-
+      Any value. Used with any_of for slots whose values may take more than
+      one form, such as links.
+    class_uri: linkml:Any
+
+  Link:
+    description: >-
+      A typed link to a page or file for a record, as given in the links of
+      records from the public OSTI.GOV API.
+    attributes:
+      rel:
+        description: >-
+          Relation type of the link, such as "citation" (the OSTI.GOV landing
+          page), "fulltext", "citation_doe_pages", "citation_doe_code",
+          "citation_doe_dataexplorer", or "citation_doe_patents".
+        range: string
+        examples:
+          - value: "citation"
+      href:
+        description: >-
+          URL of the link.
+        range: string
+        examples:
+          - value: "https://www.osti.gov/biblio/17430918"
 
   RelatedIdentifier:
     description: >-
@@ -1651,6 +1809,17 @@ enums:
         description: >-
           Person with no specifically defined role in the development of the
           resource, but who is someone the author wishes to recognize.
+      Researcher:
+        description: >-
+          A person involved in analysing data or the results of an experiment
+          or formal study. May indicate an intern or assistant to one of the
+          authors who helped with research but was not so key as to be listed
+          as an author. Added in E-Link 2.16.0.
+      ResearchGroup:
+        description: >-
+          Typically refers to a group of individuals with a lab, department,
+          or division that has a specifically defined focus of activity.
+          Added in E-Link 2.16.0.
       Reviewer:
       ReviewAssistant:
       ReviewerExternal:

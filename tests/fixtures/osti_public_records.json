@@ -1,0 +1,294 @@
+{
+  "records": [
+    {
+      "language": "English",
+      "entry_date": "2026-11-30T12:55:30Z",
+      "relation": "Journal Name: ACS Synthetic Biology Journal Issue: 9 Journal Volume: 15",
+      "identifier": "AC02-05CH11231",
+      "journal_issue": "9",
+      "nondoe_contract_number": "2448653",
+      "country_publication": "United States",
+      "publisher": "American Chemical Society (ACS)",
+      "journal_type": "AM",
+      "doi": "10.1021/acssynbio.6c00363",
+      "description": "Polyhydroxyalkanoates (PHAs) are bio-based polyesters with the potential to replace petroleum-based products. However, their thermal and mechanical properties are limited by the composition of the monomers used to make them. Current approaches to expanding monomer diversity require individualized pathway engineering for each targeted monomer, limiting the scalability of PHA design. In this work, we establish polyketide synthases (PKSs) as a modular and programmable platform for expanding PHA monomer diversity with variable chain length and branching. Using Pseudomonas putidaas a host, we integrate four engineered PKSs and their variants with heterologous CoA-activating enzymes and short-chain-length PHA polymerases to produce diverse (R)-3-hydroxyacid monomers with defined substitution and branching at the ɑ- and β-positions and enable their in vivo polymerization. We also apply active learning-assisted directed evolution to improve the heterodimeric PHA polymerase CapPhaEC, achieving a 3.6-fold increase in incorporation of α-branched monomers. Leveraging the modularity of PKSs, we demonstrate the biosynthesis and polymerization of linear, branched, and aromatic monomers by exchanging acyltransferase (AT) and ketoreductase (KR) domains to control chain length, branching, and stereochemistry. This study illustrates the utility of using a flexible, programmable PKS platform for rapidly designing and testing new-to-nature PHAs.",
+      "title": "Engineering Novel Polyhydroxyalkanoates Using Polyketide Synthases in <em>Pseudomonas putida</em>",
+      "other_number": "Journal ID: ISSN 2161-5063",
+      "contract_number": "AC02-05CH11231",
+      "publication_date": "2026-08-28T00:00:00Z",
+      "journal_volume": "15",
+      "osti_id": "3895819",
+      "journal_name": "ACS Synthetic Biology",
+      "product_type": "Journal Article",
+      "authors": [
+        "Keiser, Leah S. [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); University of California, Berkeley, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)] (ORCID:000900051098655X)",
+        "Jain, Aalini [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); University of California, Berkeley, CA (United States)]",
+        "Gatenil, Panarai Primrose [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); University of California, Berkeley, CA (United States)]",
+        "Schmidt, Matthias [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); RWTH Aachen University (Germany); University of California, Berkeley, CA (United States)]",
+        "Zhu, Yolanda [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); University of California, Berkeley, CA (United States)]",
+        "Varongchayakul, Cholapat [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); University of California, Berkeley, CA (United States)]",
+        "Len, Amarrah Crysti [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); University of California, Berkeley, CA (United States)]",
+        "Ibrahim, Kyrellos [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); University of California, Berkeley, CA (United States)] (ORCID:0000000308451335)",
+        "Englund, Elias [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); KTH Royal Institute of Technology, Stockholm (Sweden)] (ORCID:0000000201905659)",
+        "Keasling, Jay D. [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); University of California, Berkeley, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)] (ORCID:0000000341706088)"
+      ],
+      "subjects": [
+        "Pseudomonas putida",
+        "acyl-CoA",
+        "metabolic engineering",
+        "polyhydroxyalkanoates",
+        "polyketide synthases",
+        "protein engineering"
+      ],
+      "article_type": "Accepted Manuscript",
+      "format": "p. 3712-3726",
+      "doe_contract_number": "AC02-05CH11231",
+      "sponsor_orgs": [
+        "National Science Foundation (NSF)",
+        "USDOE Office of Science (SC), Biological and Environmental Research (BER)"
+      ],
+      "research_orgs": [
+        "US Department of Energy (USDOE), Washington, DC (United States). Office of Science, Basic Energy Sciences (BES)"
+      ],
+      "journal_issn": "ISSN 2161-5063",
+      "other_identifiers": [
+        "Journal ID: ISSN 2161-5063"
+      ],
+      "links": [
+        {
+          "rel": "citation",
+          "href": "https://www.osti.gov/biblio/3895819"
+        },
+        {
+          "rel": "fulltext",
+          "href": "https://www.osti.gov/servlets/purl/3895819"
+        },
+        {
+          "rel": "citation_doe_pages",
+          "href": "https://www.osti.gov/pages/biblio/3895819"
+        }
+      ]
+    },
+    {
+      "description": "ADhunter is a software program that enables accurate identification and quantification of transcriptional activation domains. Unlike previous software, ADhunter uses protein representations from a pre-trained protein language model, model ensembling, and a training dataset from a diverse sampling of protein sequence space for state-of-the-art performance. These advantages enable improved perception of transcriptional activation domains across sequence space that can be used for mapping natural genetic circuits and engineering synthetic genetic circuits. In particular, ADhunter enables fine-tuned control of gene expression through synthetic transcription factors that can be used for complex control of cellular programs.",
+      "availability": "Repository Link: https://github.com/shih-lab/ADhunter|||",
+      "title": "Activation Domain Hunter (ADhunter) v2.0",
+      "entry_date": "2025-10-17T00:00:00Z",
+      "report_number": "ADhunter v2.0",
+      "contract_number": "AC02-05CH11231",
+      "rights": "BSD 3-clause \"New\" or \"Revised\" License",
+      "publication_date": "2025-09-29T00:00:00Z",
+      "identifier": "2025-070",
+      "osti_id": "code-167404",
+      "product_type": "Software",
+      "country_publication": "United States",
+      "doi": "10.11578/dc.20251017.6",
+      "authors": [
+        "Waldburger, Lucas [Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); University of California, Berkeley (UCB); EGSB]",
+        "Shih, PatrickM. [Joint BioEnergy Institute (JBEI), Emeryville, CA (United States); Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States); National Technology and Engineering Solutions of Sandia LLC (NTESS) - Sandia National Laboratories (SNL); University of California, Berkeley (UCB); University of California, Davis (UCD)]",
+        "Staller, Max [University of California, Berkeley (UCB)]",
+        "Lam, Angelica [University of California, Berkeley (UCB)]",
+        "Nisonoff, Hunter [University of California, Berkeley (UCB)]"
+      ],
+      "doe_contract_number": "AC02-05CH11231",
+      "subjects": [],
+      "sponsor_orgs": [
+        "USDOE"
+      ],
+      "research_orgs": [
+        "University of California, Davis (UCD)",
+        "Joint BioEnergy Institute (JBEI)",
+        "EGSB",
+        "National Technology and Engineering Solutions of Sandia LLC (NTESS) - Sandia National Laboratories (SNL)",
+        "Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States)",
+        "University of California, Berkeley (UCB)"
+      ],
+      "doe_code_id": "167404",
+      "links": [
+        {
+          "rel": "citation",
+          "href": "https://www.osti.gov/biblio/code-167404"
+        },
+        {
+          "rel": "fulltext",
+          "href": "https://www.osti.gov/servlets/purl/code-167404"
+        },
+        {
+          "rel": "citation_doe_code",
+          "href": "https://www.osti.gov/doecode/biblio/167404"
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "entry_date": "2026-09-28T14:33:00Z",
+      "identifier": "SC0018409",
+      "country_publication": "United States",
+      "doi": "10.5061/dryad.m0cfxppjp",
+      "description": "This dataset includes morphological, chemical, and enzymatic characteristics of fine and coarse roots from transgenic and non-transgenic bioenergy sorghum (Sorghum bicolor ) genotypes with varying levels of mixed-linkage β-glucan (MLG). It also contains soil incubation measurements—such as carbon mineralization, microbial biomass carbon (MBC), enzyme activities, and enzymatic stoichiometry parameters—used to evaluate how MLG-enhanced roots influence microbial processes and soil carbon and nutrient dynamics.",
+      "title": "Data from: Transgenic mixed-linkage-glucan enhancement affects root characteristics and decomposition in soils of contrasting vegetation history",
+      "contract_number": "SC0018409; ",
+      "publication_date": "2026-09-01T00:00:00Z",
+      "osti_id": "3992022",
+      "product_type": "Dataset",
+      "authors": [
+        "Mahmoodabadi, Majid [Department of Plant, Soil, and Microbial Sciences, Michigan State University, East Lansing, Michigan, USA]",
+        "Kravchenko, Alexandra N. [Department of Plant, Soil, and Microbial Sciences, Michigan State University, East Lansing, Michigan, USA; Great Lakes Bioenergy Research Center,\nMichigan State University, East Lansing, Michigan, USA] (ORCID:000000015920927X)",
+        "Brandizzi, Federica [Great Lakes Bioenergy Research Center,\nMichigan State University, East Lansing, Michigan, USA; MSU-DOE Plant Research Laboratory, Michigan State University, East Lansing, Michigan, USA; Department of Plant Biology, Michigan State University, East Lansing, Michigan, USA] (ORCID:0000000305808888)"
+      ],
+      "subjects": [
+        "Bioenergy",
+        "Fine roots",
+        "FOS: Agricultural biotechnology",
+        "FOS: Agricultural sciences",
+        "Plant roots"
+      ],
+      "format": "26912 bytes",
+      "doe_contract_number": "SC0018409; ",
+      "sponsor_orgs": [
+        "Great Lakes Bioenergy Research Center",
+        "USDOE Office of Science (SC), Biological and Environmental Research (BER)",
+        "Michigan State University"
+      ],
+      "research_orgs": [
+        "Dryad"
+      ],
+      "links": [
+        {
+          "rel": "citation",
+          "href": "https://www.osti.gov/biblio/3992022"
+        },
+        {
+          "rel": "fulltext",
+          "href": "https://www.osti.gov/servlets/purl/3992022"
+        },
+        {
+          "rel": "citation_doe_dataexplorer",
+          "href": "https://www.osti.gov/dataexplorer/biblio/dataset/3992022"
+        }
+      ]
+    },
+    {
+      "language": "English",
+      "entry_date": "2026-11-24T11:17:47Z",
+      "report_number": "LA-UR-26-30302",
+      "identifier": "89233218CNA000001",
+      "country_publication": "United States",
+      "doi": "10.2172/17430000",
+      "title": "Ergonomic Assessment of 55-0485 Paint Shop",
+      "doe_funded_flag": "Y",
+      "contract_number": "89233218CNA000001; ",
+      "publication_date": "2026-11-16T00:00:00Z",
+      "osti_id": "17430000",
+      "product_type": "Technical Report",
+      "authors": [
+        "Watson, Baron Jason [Los Alamos National Laboratory]"
+      ],
+      "subjects": [
+        "Ergonomics"
+      ],
+      "format": "8 p.",
+      "doe_contract_number": "89233218CNA000001; ",
+      "sponsor_orgs": [
+        "Los Alamos National Laboratory (LANL), Los Alamos, NM (United States)",
+        "USDOE"
+      ],
+      "research_orgs": [
+        "Los Alamos National Laboratory (LANL), Los Alamos, NM (United States)"
+      ],
+      "links": [
+        {
+          "rel": "citation",
+          "href": "https://www.osti.gov/biblio/17430000"
+        },
+        {
+          "rel": "fulltext",
+          "href": "https://www.osti.gov/servlets/purl/17430000"
+        }
+      ]
+    },
+    {
+      "language": "English",
+      "entry_date": "2025-04-03T22:15:35Z",
+      "report_number": "12,077,055",
+      "identifier": "AC05-00OR22725",
+      "country_publication": "United States",
+      "description": "A method for wirelessly or conductively (non-wireless) providing AC or DC power in AC or DC load applications and bidirectional applications.",
+      "title": "Wireless power system",
+      "doe_funded_flag": "Y",
+      "other_number": "18/235,961",
+      "contract_number": "AC05-00OR22725; ",
+      "rights": "UT-Battelle, LLC (Oak Ridge, TN)",
+      "publication_date": "2024-09-03T00:00:00Z",
+      "osti_id": "2542549",
+      "product_type": "Patent",
+      "authors": [
+        "Asa, Erdem",
+        "Galigekere, Veda Prakash",
+        "Onar, Omer C.",
+        "Ozpineci, Burak",
+        "Pries, Jason L.",
+        "Su, Gui-Jia"
+      ],
+      "doe_contract_number": "AC05-00OR22725; ",
+      "subjects": [],
+      "sponsor_orgs": [
+        "USDOE"
+      ],
+      "research_orgs": [
+        "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States)"
+      ],
+      "patent_number": "12,077,055",
+      "application_number": "18/235,961",
+      "assignee": " UT-Battelle, LLC (Oak Ridge, TN)",
+      "links": [
+        {
+          "rel": "citation",
+          "href": "https://www.osti.gov/biblio/2542549"
+        },
+        {
+          "rel": "fulltext",
+          "href": "https://www.osti.gov/servlets/purl/2542549"
+        },
+        {
+          "rel": "citation_doe_patents",
+          "href": "https://www.osti.gov/doepatents/biblio/2542549"
+        }
+      ]
+    },
+    {
+      "language": "English",
+      "entry_date": "2026-08-04T09:32:46Z",
+      "identifier": "EE0011498",
+      "country_publication": "United States",
+      "description": "Seto-Review powerpoint Q3 2026",
+      "title": "Seto-Review ppt Q3 2026",
+      "contract_number": "EE0011498; ",
+      "publication_date": "2026-07-31T00:00:00Z",
+      "osti_id": "3394958",
+      "product_type": "Other",
+      "authors": [
+        "Palacio, Juan",
+        "Willaert, Peter"
+      ],
+      "doe_contract_number": "EE0011498; ",
+      "subjects": [],
+      "sponsor_orgs": [
+        "USDOE Office of Energy Efficiency and Renewable Energy (EERE)"
+      ],
+      "research_orgs": [
+        "FIRESTONE WALKER INC"
+      ],
+      "links": [
+        {
+          "rel": "citation",
+          "href": "https://www.osti.gov/biblio/3394958"
+        },
+        {
+          "rel": "fulltext",
+          "href": "https://www.osti.gov/servlets/purl/3394958"
+        }
+      ]
+    }
+  ]
+}
