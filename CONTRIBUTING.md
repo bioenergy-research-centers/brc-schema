@@ -12,7 +12,7 @@ in a pull request.
 * [Code of Conduct](#code-of-conduct)
 * [Guidelines for Contributions and Requests](#contributions)
   * [Reporting issues and making requests](#reporting-issues)
-  * [Questions and Discussion](#questions-and-discussion)
+  * [Questions and Discussion](#questions-and-discussions)
   * [Adding new elements yourself](#adding-elements)
 * [Best Practices](#best-practices)
   * [How to write a great issue](#great-issues)
@@ -32,7 +32,7 @@ Please carefully read our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 <a id="reporting-issues"></a>
 
-### Reporting problems and suggesting changes to with the data model
+### Reporting problems and suggesting changes to the data model
 
 Please use our [Issue Tracker][issues] for any of the following:
 
@@ -43,7 +43,7 @@ Please use our [Issue Tracker][issues] for any of the following:
 
 ### Questions and Discussions
 
-Please use our [Discussions forum][discussions] to ask general questions or contribute to discussions.
+Please use our [Issue Tracker][issues] to ask general questions or start a discussion.
 
 <a id="adding-elements"></a>
 
@@ -60,7 +60,7 @@ Please submit a [Pull Request][pulls] to submit a new term for consideration.
 ### GitHub Best Practice
 
 - Creating and curating issues
-    - Read ["About Issues"][[about-issues]]
+    - Read ["About Issues"][about-issues]
     - Issues should be focused and actionable
     - Complex issues should be broken down into simpler issues where possible
 - Pull Requests
@@ -102,15 +102,15 @@ Core developers should read the material on the [LinkML site](https://linkml.io/
 - Include examples and counter-examples (intentionally invalid examples)
     - Rationale: these serve as documentation and unit tests
     - These will be used by the automated test suite
-    - All elements of the nmdc-schema must be illustrated with valid and invalid data examples in src/data. New schema elements will not be merged into the main branch until examples are provided
+    - All elements of the brc-schema must be illustrated with valid and invalid data examples in src/data/examples. New schema elements will not be merged into the main branch until examples are provided
     - Invalid example data files should be invalid for one single reason, which should be reflected in the filename. It should be possible to render the invalid example files valid by addressing that single fault.
 - Use enums for categorical values
     - Rationale: Open-ended string ranges encourage multiple values to represent the same entity, like “water”, “H2O” and “HOH”
     - Any slot whose values could be constrained to a finite set should use an Enum
     - Non-categorical values, e.g. descriptive fields like `name` or `description` fall outside of this.
 - Reuse
-    - Existing scheme elements should be reused where appropriate, rather than making duplicative elements
-    - More specific classes can be created by refinining classes using inheritance (`is_a`)
+    - Existing schema elements should be reused where appropriate, rather than making duplicative elements
+    - More specific classes can be created by refining classes using inheritance (`is_a`)
 
 [about-branches]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
 [about-issues]: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues

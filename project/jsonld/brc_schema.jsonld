@@ -1688,7 +1688,7 @@
       "description": "Indicates whether the dataset is active or inactive. This is a boolean field - true indicates active, false indicates inactive.",
       "from_schema": "https://w3id.org/brc/brc_schema",
       "slot_uri": "https://w3id.org/brc/active",
-      "ifabsent": "True",
+      "ifabsent": "true",
       "alias": "active",
       "owner": "Dataset",
       "domain_of": [
@@ -1702,7 +1702,7 @@
       "description": "Indicates whether availability of the dataset has encountered some inconsistency. This is a boolean field - true indicates alert, false indicates no alert. For example, if we have a Dataset object but the Dataset is missing from its source feed, this should be set to true.",
       "from_schema": "https://w3id.org/brc/brc_schema",
       "slot_uri": "https://w3id.org/brc/alert",
-      "ifabsent": "False",
+      "ifabsent": "false",
       "alias": "alert",
       "owner": "Dataset",
       "domain_of": [
@@ -4071,14 +4071,14 @@
         {
           "name": "active",
           "description": "Indicates whether the dataset is active or inactive. This is a boolean field - true indicates active, false indicates inactive.",
-          "ifabsent": "True",
+          "ifabsent": "true",
           "range": "boolean",
           "@type": "SlotDefinition"
         },
         {
           "name": "alert",
           "description": "Indicates whether availability of the dataset has encountered some inconsistency. This is a boolean field - true indicates alert, false indicates no alert. For example, if we have a Dataset object but the Dataset is missing from its source feed, this should be set to true.",
-          "ifabsent": "False",
+          "ifabsent": "false",
           "range": "boolean",
           "@type": "SlotDefinition"
         },
@@ -5708,9 +5708,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "brc_schema.yaml",
-  "source_file_date": "2026-12-03T16:20:26",
-  "source_file_size": 58269,
-  "generation_date": "2026-12-03T16:20:27",
+  "source_file_date": "2026-12-04T11:02:10",
+  "source_file_size": 58273,
+  "generation_date": "2026-12-04T11:02:12",
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/brc_schema.context.jsonld",
