@@ -6,11 +6,10 @@ from pathlib import Path
 from typing import Optional
 
 import click
-import yaml
 
 from brc_schema.transform import TransformationError, set_up_transformer, do_transform
 from brc_schema.util import taxonomy
-from brc_schema.util.io import dump_output, read_ids_from_file, convert_json_to_yaml
+from brc_schema.util.io import dump_output, load_input, read_ids_from_file
 from brc_schema.util.elink import OSTIRecordRetriever, OSTIRecordTransmitter
 
 tx_type_option = click.option(
@@ -71,7 +70,8 @@ def transform(
     """
     Transform input data from OSTI format to BRC schema or vice-versa.
 
-    If input data is not in YAML format, it will be converted to YAML first.
+    Input may be JSON (.json) or YAML. A JSON list of records is wrapped in a
+    records container. Input is read in memory; no file is written beside it.
 
     Output format is determined by the file extension: .json for JSON, otherwise YAML.
 
@@ -90,15 +90,9 @@ def transform(
     taxonomy.configure(enabled=taxon_lookup, adapter=taxon_adapter)
     tr = set_up_transformer(tx_type)
 
-    # We may need to transform the input data to YAML first
-    # If it's in JSON form we may need to wrap it in a records container
-    if input_data.endswith(".yaml") or input_data.endswith(".yml"):
-        pass
-    elif input_data.endswith(".json"):
-        input_data = convert_json_to_yaml(input_data)
-
-    with open(input_data, encoding="utf-8") as file:
-        input_obj = yaml.safe_load(file)
+    # JSON input is loaded in memory (a plain list is wrapped in a records
+    # container); nothing is written beside the input file.
+    input_obj = load_input(input_data)
 
     if tx_type == "osti_to_brc":
         source_type = "records"
@@ -465,7 +459,8 @@ def transmit_osti(
     """
     Transmit input data to OSTI creating new Records.
 
-    If input data is not in YAML format, it will be converted to YAML first.
+    Input may be JSON (.json) or YAML. A JSON list of records is wrapped in a
+    records container. Input is read in memory; no file is written beside it.
 
     Examples:
 
@@ -481,13 +476,7 @@ def transmit_osti(
     if dry_run:
         logger.warning("Dry-run enabled, no data will be sent.")
 
-    if input_data.endswith(".yaml") or input_data.endswith(".yml"):
-        pass
-    elif input_data.endswith(".json"):
-        input_data = convert_json_to_yaml(input_data)
-
-    with open(input_data, encoding="utf-8") as file:
-        input_obj = yaml.safe_load(file)
+    input_obj = load_input(input_data)
 
     if not isinstance(input_obj, dict):
         raise click.ClickException(

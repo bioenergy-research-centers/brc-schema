@@ -1,10 +1,12 @@
 """I/O utilities for brc_schema"""
 
+import json
 import logging
 import sys
 from pathlib import Path
 from typing import Any, List, Optional, Union
 
+import yaml
 from linkml_runtime.dumpers import yaml_dumper, json_dumper
 
 logger = logging.getLogger(__name__)
@@ -164,6 +166,41 @@ def read_ids_from_file(file_path: Path) -> List[str]:
         ]
 
 
+def load_json_input(json_file_path: Union[str, Path], wrap_in_records: bool = True) -> Any:
+    """
+    Load a JSON file, optionally wrapping list data in a records container.
+
+    OSTI API responses may be plain lists; with wrap_in_records, a list
+    becomes {"records": [...]}, the shape the OSTI schema expects. Nothing
+    is written to disk.
+
+    The file is read with json.load rather than a YAML loader: YAML rejects
+    some characters that are valid in JSON strings (such as C1 control
+    characters like U+0093) and does not join escaped surrogate pairs
+    ("\\ud835\\udc41"), both of which occur in real OSTI records. strict=False
+    also accepts raw tabs and newlines inside strings.
+    """
+    with open(json_file_path, encoding="utf-8") as file:
+        input_obj = json.load(file, strict=False)
+
+    if wrap_in_records and isinstance(input_obj, list):
+        return {"records": input_obj}
+    return input_obj
+
+
+def load_input(input_path: Union[str, Path], wrap_in_records: bool = True) -> Any:
+    """
+    Load transform or transmit input from a JSON or YAML file, in memory.
+
+    A .json file is read with load_json_input (and a plain list wrapped in a
+    records container); any other file is read as YAML. No file is written.
+    """
+    if str(input_path).lower().endswith(".json"):
+        return load_json_input(input_path, wrap_in_records=wrap_in_records)
+    with open(input_path, encoding="utf-8") as file:
+        return yaml.safe_load(file)
+
+
 def convert_json_to_yaml(json_file_path: str, wrap_in_records: bool = True) -> str:
     """
     Convert a JSON file to YAML format, optionally wrapping list data in a records container.
@@ -175,21 +212,14 @@ def convert_json_to_yaml(json_file_path: str, wrap_in_records: bool = True) -> s
         json_file_path: Path to the input JSON file
         wrap_in_records: If True and data is a list, wraps it in {"records": [...]}
 
+    The YAML file is written next to the JSON file, with the same base name,
+    replacing any file already there. The transform and transmit-osti
+    commands do not use this; they load input in memory with load_input.
+
     Returns:
         Path to the newly created YAML file
     """
-    import yaml
-
-    # Load JSON data
-    with open(json_file_path) as file:
-        input_obj = yaml.safe_load(file)
-
-    # Wrap the input in a records container only if it's a plain list
-    if wrap_in_records and isinstance(input_obj, list):
-        wrapped_obj = {"records": input_obj}
-    else:
-        # Already wrapped (e.g., {"records": [...]}) or wrapping not requested
-        wrapped_obj = input_obj
+    wrapped_obj = load_json_input(json_file_path, wrap_in_records=wrap_in_records)
 
     # Create output path
     yaml_path = json_file_path.rsplit(".", 1)[0] + ".yaml"

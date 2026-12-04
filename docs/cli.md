@@ -82,7 +82,7 @@ uv run brcschema transform -T osti_to_brc --no-taxon-lookup -o data_out_brc_form
 **Notes:**
 
 - Input files can be in JSON or YAML format
-- JSON input is automatically converted to YAML for processing
+- JSON input is read directly, and a plain list of records is wrapped in a `records` container; no file is written beside the input
 - Output format is determined by the file extension
 - `osti_to_brc` fills `species` from taxon identifiers and organism keywords; see [Species and Taxonomy Identifiers](species_and_taxonomy.md). If OLS cannot be reached, the transform still completes, logs a warning, and uses the vocabulary alone.
 
@@ -252,7 +252,7 @@ uv run brcschema transmit-osti -v --api-key YOUR_API_KEY data_in_osti_form.yaml
 
 - Input files must contain a `records` key with an array of record objects
 - The command checks for existing records using identifiers before creating new ones
-- JSON input is automatically converted to YAML for processing
+- JSON input is read directly, and a plain list of records is wrapped in a `records` container; no file is written beside the input
 - A summary is displayed showing counts of new, updated, failed, and skipped records
 - Failed records are logged with error details
 
